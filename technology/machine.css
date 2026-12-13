@@ -1,0 +1,318 @@
+main a:not(.button) { color: var(--teal); font-weight: 750; }
+main p { text-wrap: pretty; }
+main p:not(.label) + p,
+main :is(h2, h3) + p,
+.lead-in h1 + p { margin-top: 1rem; }
+main code { font: 650 0.91em/1.4 Mono, monospace; overflow-wrap: anywhere; }
+.summary { max-width: 78ch; }
+
+/* Output selector and front panel */
+.console {
+  display: grid;
+  grid-template-columns: 40% 57%;
+  column-gap: 3%;
+  grid-template-rows: auto min-content auto;
+  align-items: center;
+  padding-block: clamp(2.6rem, 4vw, 4.75rem);
+}
+.lead-in { align-self: end; }
+.console h1 { font-size: clamp(3.8rem, 6.3vw, 6rem); }
+.console h1 em { display: block; }
+.console fieldset { border: 0; padding: 0; margin: 1.65rem 0 1.25rem; min-width: 0; }
+.console legend {
+  padding: 0;
+  font: var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+.keys {
+  display: flex;
+  gap: 0.5rem;
+  max-width: 27rem;
+}
+.keys label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  padding: 0.5rem;
+  flex: auto;
+  font-weight: 750;
+  background: #fffdf6;
+  border: var(--rule);
+  border-radius: 5px;
+  box-shadow: 0 4px var(--ink);
+  cursor: pointer;
+}
+.keys label:hover { background: #ffe5a4; }
+.keys label:has(:focus-visible) { outline: 3px dashed var(--teal); outline-offset: 4px; }
+.keys label:has(:checked) {
+  background: var(--yellow);
+  transform: translateY(3px);
+  box-shadow: 0 1px var(--ink);
+}
+.keys input {
+  appearance: none;
+  width: 0.76em;
+  height: 0.76em;
+  border: var(--rule);
+  border-radius: 50%;
+  margin: 0;
+  background: #d2cbad;
+  cursor: pointer;
+  outline: none;
+}
+.keys input:checked { background: #e04917; box-shadow: inset 2px 1px #fff3bf; }
+.readout { align-self: start; min-height: 8em; font-size: 1.05rem; }
+.readout a { display: inline-block; margin-top: 0.6rem; }
+.readout > div { display: none; }
+.console:has([value="browser"]:checked) .browser,
+.console:has([value="terminal"]:checked) .terminal,
+.console:has([value="pdf"]:checked) .pdf {
+  display: block;
+  --lamp: #ff5824;
+  --wire: #ffbf32;
+}
+.diagram { grid-area: 1 / 2 / 4; }
+.diagram svg { display: block; width: 100%; height: auto; }
+.lettering { font-family: Mono, monospace; font-weight: 800; stroke: none; }
+.lettering:not([fill]) { fill: var(--ink); }
+.bulb { fill: var(--lamp, #687874); }
+.signals use { stroke: var(--wire, #819590); }
+@media (prefers-reduced-motion: no-preference) {
+  .console:has([value="browser"]:checked) .signals .browser,
+  .console:has([value="terminal"]:checked) .signals .terminal,
+  .console:has([value="pdf"]:checked) .signals .pdf {
+    stroke-dasharray: 14 10;
+    animation: transmit 0.85s linear infinite;
+  }
+  .spool { transform-origin: 0 0; animation: turn 14s linear infinite; }
+}
+@keyframes transmit { to { stroke-dashoffset: 24; } }
+@keyframes turn { to { transform: rotate(1turn); } }
+.index {
+  background: var(--yellow);
+  border-block: var(--rule);
+  padding: 0.9rem 0;
+}
+.index .wrap { display: flex; justify-content: space-between; gap: 0.8rem; }
+.index a:not(.button) { color: var(--ink); font: var(--mono); text-transform: uppercase; }
+
+/* The service manual */
+.blueprint {
+  background-color: var(--ink);
+  background-image: linear-gradient(#7dd4cd0b 1px, transparent 1px), linear-gradient(90deg, #7dd4cd0b 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--paper);
+}
+.blueprint .label,
+.blueprint a:not(.button) { color: #ffdb7b; }
+.paperwork,
+.reference,
+.layouts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: clamp(1.4rem, 3vw, 3.2rem);
+  margin-top: 2.5rem;
+}
+.paperwork > div,
+.layouts > div {
+  display: flex;
+  flex-direction: column;
+  border-top: 3px solid;
+  padding-top: 1.3rem;
+  font-size: 1.07rem;
+}
+.paperwork > div { border-color: #63bdb1; }
+.paperwork p a { color: inherit; }
+.paperwork p,
+.layouts p { margin-bottom: 1.25rem; }
+.paperwork pre {
+  margin: auto 0 0.85rem;
+  padding: 1rem 0.85rem;
+  background: #fff8e5;
+  color: var(--ink);
+  white-space: pre-wrap;
+  border-left: 5px dotted #b1bcb2;
+  min-height: 8.8em;
+  font-size: clamp(0.83rem, 1.12vw, 1.08rem);
+}
+.paperwork pre b { color: #b6380a; }
+.paperwork a { overflow-wrap: anywhere; }
+.check { margin-top: 2.2rem; font-size: 1.06rem; max-width: 95ch; }
+.check b,
+.reference h3 {
+  font: var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-right: 0.45em;
+}
+.check b { color: #87ded3; }
+.bench, .approval .wrap { display: grid; grid-template-columns: 43% 52%; column-gap: 5%; align-items: center; }
+.bench img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: var(--rule);
+  border-radius: 6px;
+  box-shadow: 6px 6px var(--teal);
+}
+.reference {
+  grid-column: 1 / -1;
+  border-top: var(--rule);
+  padding-top: 1.4rem;
+  font-size: 1.06rem;
+}
+.reference h3 { margin-bottom: 0.35rem; }
+.approval {
+  background: #d9ecdf;
+  border-block: var(--rule);
+}
+.approval .wrap { grid-template-columns: 51% 43%; column-gap: 6%; }
+.approval aside {
+  background: var(--paper);
+  border: var(--rule);
+  padding: clamp(1.45rem, 3vw, 2.6rem);
+  box-shadow: 6px 6px var(--ink);
+  font-size: 1.08rem;
+}
+.approval .stamp { margin-bottom: 1.25rem; }
+/* Deployment drawings use the same cable, sheet metal and type as the console. */
+.equipment { position: absolute; }
+.wiring {
+  display: block;
+  width: 100%;
+  max-width: 24rem;
+  margin: 0 auto 1.5rem;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.wiring text {
+  stroke: none;
+  fill: var(--ink);
+  font: 800 17px Mono, monospace;
+  text-anchor: middle;
+}
+.wiring .line { stroke: var(--yellow); stroke-width: 4; stroke-dasharray: 10 7; }
+.layouts a { margin-top: auto; }
+.connections { max-width: 86ch; }
+.layouts + .connections { margin-top: 2.3rem; }
+
+/* Developer reference and repository directory */
+.shelves {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 2.3rem 4%;
+  margin-block: 2.5rem;
+}
+.shelves h3 { border-top: 2px solid #63bdb1; padding-top: 1.1rem; }
+.shelves ul { margin: 0.7rem 0 0; padding: 0; list-style: none; }
+.shelves li a:not(.button) {
+  display: inline-block;
+  padding-block: 0.24rem;
+  font-size: 1.06rem;
+  color: var(--paper);
+  font-weight: 500;
+  text-decoration-color: #7ea7a5;
+}
+.shelves li a:not(.button):hover { color: var(--yellow); }
+.component-docs, .libraries {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.4rem;
+  border-top: 2px solid #63bdb1;
+  padding-top: 1.25rem;
+  font-size: 1.06rem;
+  align-items: baseline;
+}
+.component-docs b, .libraries b, .repositories thead {
+  font: var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.065em;
+}
+.repositories table {
+  margin-block: 2rem 1.25rem;
+  width: 100%;
+  text-align: left;
+  border-collapse: collapse;
+  font-size: 1.06rem;
+}
+.repositories :is(th, td) { padding: 0.6rem 1rem; }
+.repositories thead { background: var(--ink); color: var(--paper); }
+.repositories tbody tr { border-bottom: 1px solid #c1b9a6; }
+.repositories tbody tr:nth-child(even) { background: #f5e9ca; }
+.repositories tbody tr:is(:hover, :focus-within) { background: #ffe2a1; }
+.repositories tbody th { font: 700 1rem Mono, monospace; }
+.repositories td:last-child { white-space: nowrap; }
+.repositories td a { display: inline-block; padding-block: 0.18rem; }
+.repositories td a + a { margin-left: 1.2rem; }
+.repositories .stamp { font-size: 0.71rem; }
+.libraries { border: 0; padding-top: 0; margin-bottom: 2rem; }
+.repositories .actions { flex-wrap: wrap; gap: 1rem 1.8rem; margin-top: 2.2rem; }
+@media (max-width: 1120px) {
+  .console { grid-template-columns: 44% 53%; }
+  .keys label { font-size: 1rem; }
+  .reference { gap: 1rem; }
+}
+@media (max-width: 900px) {
+  .console {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    max-width: 42rem;
+  }
+  .console h1 em { display: inline; }
+  .diagram { grid-area: auto; width: 100%; max-width: 33rem; margin: 0 auto 1rem; }
+  .readout { min-height: 8.5em; }
+  .paperwork, .bench, .reference, .approval .wrap, .layouts {
+    grid-template-columns: minmax(0,1fr);
+    gap: 2rem;
+  }
+  .reference { gap: 1.25rem; }
+  .index .wrap { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .layouts > div {
+    display: grid;
+    grid-template-columns: 42% 54%;
+    column-gap: 4%;
+    align-content: center;
+  }
+  .layouts .wiring { grid-area: 1 / 1 / 4; align-self: center; margin-bottom: 0; }
+  .shelves { grid-template-columns: 1fr 1fr; }
+  .repositories :is(th, td) { padding-inline: 0.65rem; }
+  .repositories td a + a { margin-left: 0.7rem; }
+  .paperwork pre { min-height: 0; font-size: 1rem; }
+  .paperwork > div, .layouts > div { border-width: 2px; }
+}
+@media (max-width: 660px) {
+  .index .wrap { display: grid; grid-template-columns: 1fr 1fr; }
+  .index a:not(.button) { font-size: clamp(0.7rem, 2.9vw, 0.85rem); }
+  .layouts > div { display: block; }
+  .layouts .wiring { margin-bottom: 1.25rem; max-width: 20rem; }
+  .shelves { grid-template-columns: 1fr; gap: 1.65rem; }
+  .shelves li a:not(.button) { padding-block: 0.4rem; }
+  .component-docs b, .libraries b { flex-basis: 100%; }
+  .repositories thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .repositories table, .repositories tbody, .repositories tr, .repositories :is(td, th) { display: block; }
+  .repositories table { border-top: var(--rule); }
+  .repositories tbody th { padding-block: 1rem 0; }
+  .repositories td { padding-block: 0.45rem 0; }
+  .repositories td:last-child { padding-block: 0; }
+  .repositories td a { padding-block: 0.65rem; }
+  .repositories td a + a { margin-left: 1.5rem; }
+  .console h1 { font-size: 11vw; }
+  .console fieldset { margin-block: 1.2rem 1.4rem; }
+  .keys label { padding: 0.55rem 0.2rem; font-size: clamp(0.87rem, 3.9vw, 1.05rem); }
+  .console { grid-template-columns: minmax(0,1fr); }
+  .readout { min-height: 10em; }
+  .paperwork pre { padding: 0.9rem 0.65rem; font-size: clamp(0.8rem, 3.8vw, 1rem); }
+  main h2 { font-size: 2.15rem; }
+}

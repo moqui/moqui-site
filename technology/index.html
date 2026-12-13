@@ -4,27 +4,533 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Technology · MR Moqui</title>
+  <meta name="description" content="Follow an invoice through MR Moqui’s Rust framework, JavaScript services and XML screens. See the code, the tests and ways to run the system.">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/technology/machine.css">
   <script src="/assets/site.js" defer></script>
 </head>
 <body>
 <header><a href="/">MR Moqui</a> · <a href="/java/">Moqui Java</a></header>
-<main id="main" class="page wrap spread">
-  <p class="label"><i></i>Inside the machine</p>
-  <h1>Technology</h1>
-  <p>Rust runs the framework. XML describes entities, services and screens. JavaScript handles scripts and templates on the server and in the browser.</p>
-  <h2>One screen, several ways in</h2>
-  <p>Open the Vue and Quasar client, use plain HTML or work in a terminal over SSH. The framework can also turn a print view into a PDF through Chromium.</p>
-  <p><a href="https://github.com/moqui/mr-moqui/blob/master/docs/ui/Qvt-Client.md">Browser client ↗</a> · <a href="https://github.com/moqui/mr-moqui/blob/master/docs/ui/TUI.md">Terminal UI ↗</a> · <a href="/xsd/mr-xml-screen.xsd">Screen schema</a></p>
-  <h2>Keep the records together</h2>
-  <p>Start with embedded PostgreSQL, including full-text search. Connect an external PostgreSQL or MySQL server when needed. OpenSearch is optional. <a href="https://github.com/moqui/mr-moqui/blob/master/docs/Run-Deploy.md">Compare deployments ↗</a></p>
-  <h2>Build from the browser</h2>
-  <p><a href="https://github.com/moqui/mr-moqui/blob/master/docs/tools/Dev-AIDE.md">Dev AIDE</a> pairs code editing with a terminal. The same installation can host Git repositories, merge requests and pipeline definitions.</p>
-  <img src="/assets/screens/dev-aide.png" loading="lazy" alt="Dev AIDE editor and project tree">
-  <h2>Bring in an assistant</h2>
-  <p>Assist works through the screens you have permission to open. Review and approve a proposed change before it is applied. Model options include local inference and remote providers.</p>
-  <p><a href="https://github.com/moqui/mr-moqui/blob/master/docs/ai/Assist.md">How Assist works ↗</a> · <a href="https://github.com/moqui/mr-moqui/blob/master/docs/ai/Built-In-Models.md">Local models ↗</a></p>
+<main id="main">
+  <section class="wrap console spread" aria-labelledby="machine-title">
+    <div class="lead-in">
+      <p class="label"><i></i> Technology / Machine room</p>
+      <h1 id="machine-title">Inside the <em>machine.</em></h1>
+      <p>Remember <a href="/applications/#marble">invoice 55401</a>? Accounting wants it in a browser. MR Marble insists on a terminal. Bob would like a PDF.</p>
+      <p><b>One invoice. One set of business rules.</b> Three perfectly reasonable requests.</p>
+    </div>
+    <fieldset>
+      <legend>Select an output</legend>
+      <div class="keys">
+        <label><input type="radio" name="output" value="browser" checked>Browser</label>
+        <label><input type="radio" name="output" value="terminal">Terminal</label>
+        <label><input type="radio" name="output" value="pdf">PDF</label>
+      </div>
+    </fieldset>
+    <figure class="diagram">
+      <svg viewBox="0 0 700 560" role="img" aria-labelledby="drawing-title drawing-desc" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" fill="none">
+        <title id="drawing-title">MR Moqui invoice routing diagram</title>
+        <desc id="drawing-desc">A browser, a terminal and a printer connect to one Rust server. XML screens and JavaScript use Mantle services and the same invoice in PostgreSQL. The lit cable follows the selected output.</desc>
+        <defs>
+          <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="1.3" fill="currentColor" stroke="none"/>
+          </pattern>
+          <pattern id="vents" width="9" height="10" patternUnits="userSpaceOnUse">
+            <path d="M3 0v10" stroke-width="4"/>
+          </pattern>
+          <g id="screw"><circle r="5" fill="#ffefd0" stroke-width="2"/><path d="M-2 2l4-4" stroke-width="1.7"/></g>
+          <g id="reel">
+            <circle r="37" fill="#142b34"/><circle r="31" fill="#fff6df"/><circle r="24" stroke-width="1.5"/>
+            <g class="spool" fill="#142b34">
+              <circle r="7" fill="#f0a038"/><circle cy="-18" r="6"/><circle cx="15.6" cy="9" r="6"/><circle cx="-15.6" cy="9" r="6"/>
+            </g>
+          </g>
+          <path id="wire-a" d="M118 167v29q0 15 15 15h59q15 0 15 15v39"/>
+          <path id="wire-b" d="M350 167v98"/>
+          <path id="wire-c" d="M582 167v29q0 15-15 15h-59q-15 0-15 15v39"/>
+          <g id="indicator">
+            <rect x="-15" y="236" width="30" height="14" rx="2" fill="#bb9367"/>
+            <rect x="-10" y="226" width="20" height="10" rx="2" fill="#ffe4a7"/>
+            <rect x="-16" y="259" width="32" height="20" rx="8" fill="#142b34"/>
+            <circle r="6" cy="269" class="bulb" fill="#65726c" stroke="none"/>
+          </g>
+          <g id="keyboard">
+            <path d="M-79 0H79L92 23V32H-92V23Z" fill="#c59668"/>
+            <path d="M-79 0H79L92 23H-92Z" fill="#ffe5ad"/>
+            <path d="M-71 7H70M-76 15H-39M38 15H76" stroke-dasharray="7 6" stroke-width="4"/>
+            <path d="M-28 15H28" stroke-width="5"/>
+          </g>
+        </defs>
+        <g fill="url(#dots)" stroke="none" opacity=".5">
+          <ellipse cx="125" cy="169" rx="104" ry="11"/><ellipse cx="356" cy="169" rx="104" ry="11"/>
+          <ellipse cx="590" cy="169" rx="104" ry="11"/><ellipse cx="358" cy="539" rx="295" ry="15"/>
+        </g>
+        <g stroke-width="11"><use href="#wire-a"/><use href="#wire-b"/><use href="#wire-c"/></g>
+        <g class="signals" stroke-width="5" stroke="#819590">
+          <use class="browser" href="#wire-a"/><use class="terminal" href="#wire-b"/><use class="pdf" href="#wire-c"/>
+        </g>
+        <!-- The three output stations -->
+        <g class="browser" transform="translate(118 0)">
+          <rect x="-82" y="24" width="176" height="115" rx="12" fill="#ad805a"/>
+          <rect x="-90" y="20" width="178" height="116" rx="12" fill="#f7d798"/>
+          <rect x="-79" y="30" width="156" height="92" rx="5" fill="#142b34"/>
+          <rect x="-74" y="34" width="146" height="84" rx="3" fill="#fffdfa" stroke-width="2"/>
+          <path d="M-73 51H71" stroke-width="2"/>
+          <path d="M-66 43h22" stroke-dasharray="1 8" stroke-width="5" stroke="#ce511c"/>
+          <rect x="-67" y="58" width="18" height="53" fill="#0a746e" stroke="none"/>
+          <g class="lettering" font-size="17"><text x="-42" y="76">INV 55401</text><text x="-42" y="105">$9,000</text></g>
+          <path d="M-41 84H61" stroke-width="2"/><circle cx="73" cy="129" r="4" class="bulb" fill="#65726c" stroke-width="2"/>
+          <use href="#keyboard" y="136"/>
+        </g>
+        <g class="terminal" transform="translate(350 0)">
+          <path d="M-79 134V29L-54 11H78L94 26V132Z" fill="#c09062"/>
+          <rect x="-90" y="21" width="172" height="120" rx="16" fill="#fae3af"/>
+          <rect x="-78" y="32" width="146" height="94" rx="17" fill="#8d8067"/>
+          <rect x="-71" y="38" width="133" height="83" rx="15" fill="#102d2c"/>
+          <path d="M-62 61Q-62 47-48 47H22" stroke="#48746c" stroke-width="3"/>
+          <g class="lettering" font-size="18" fill="#80f49f">
+            <text x="-58" y="72">&gt; 55401</text><text x="-58" y="96">PAID _</text>
+          </g>
+          <circle cx="61" cy="133" r="4" class="bulb" fill="#65726c" stroke-width="2"/>
+          <use href="#keyboard" y="136"/>
+        </g>
+        <g class="pdf" transform="translate(582 0)">
+          <path d="M-92 95L-71 59H78L94 95V160H-92Z" fill="#ce975f"/>
+          <rect x="-92" y="95" width="186" height="72" rx="5" fill="#f6d094"/>
+          <path d="M-70 81H71" stroke-width="8"/>
+          <path d="M-59 80V20L-44 15L-30 20L-16 15L0 20L16 15L30 20L44 15L59 20V80Z" fill="#fffdf2"/>
+          <path d="M-49 28v50M49 28v50" stroke-dasharray="2 9" stroke-width="4"/>
+          <text class="lettering" text-anchor="middle" y="51" font-size="23">55401</text>
+          <path d="M-32 63H31M-32 70H5" stroke-width="2"/>
+          <rect x="-81" y="106" width="163" height="45" rx="4" fill="#166f68"/>
+          <path d="M-67 118H-1" stroke="#152e33" stroke-width="7"/>
+          <path d="M-64 118H-5Q-5 149 12 173H-47Q-64 151-64 118Z" fill="#fffdf2"/>
+          <text class="lettering" x="-52" y="148" font-size="19" transform="skewX(5)">PDF</text>
+          <circle cx="63" cy="119" r="6" class="bulb" fill="#65726c" stroke-width="2"/>
+          <path d="M32 138H65" stroke-dasharray="3 7" stroke-width="6"/>
+        </g>
+        <!-- One cabinet, three sockets -->
+        <path d="M62 261L83 244H623L646 261V519L634 534H70Z" fill="#ae8659"/>
+        <rect x="61" y="249" width="574" height="280" rx="11" fill="#f5d298" stroke-width="5"/>
+        <rect x="74" y="286" width="548" height="227" rx="4" fill="#2c8179"/>
+        <path d="M81 507H616V292" stroke="#12534f" stroke-width="7"/>
+        <use href="#indicator" x="207" class="browser"/>
+        <use href="#indicator" x="350" class="terminal"/>
+        <use href="#indicator" x="493" class="pdf"/>
+        <path d="M81 268H165M534 268H615" stroke-dasharray="2 7" stroke-width="9"/>
+        <g class="lettering" text-anchor="middle" font-size="19">
+          <text x="279" y="276">MR</text><text x="422" y="276">MOQUI</text>
+        </g>
+        <rect x="91" y="304" width="178" height="130" rx="6" fill="#f5d298"/>
+        <path d="M111 360v48H248v-48" stroke-width="5"/>
+        <use href="#reel" x="137" y="357"/><use href="#reel" x="222" y="357"/>
+        <circle cx="112" cy="408" r="7" fill="#e96925"/><circle cx="248" cy="408" r="7" fill="#e96925"/>
+        <rect x="91" y="446" width="178" height="48" rx="4" fill="#153940"/>
+        <g class="lettering" font-size="20" text-anchor="middle" fill="#93f6bb"><text x="180" y="477">INV 55401</text></g>
+        <g fill="#ffefc9">
+          <rect x="289" y="304" width="314" height="47" rx="4"/>
+          <rect x="289" y="354" width="314" height="47" rx="4"/>
+          <rect x="289" y="404" width="314" height="47" rx="4" fill="#ffc443"/>
+          <rect x="289" y="454" width="314" height="40" rx="4" fill="#142b34"/>
+        </g>
+        <g class="lettering" font-size="22">
+          <text x="310" y="335">XML + JavaScript</text>
+          <text x="310" y="385">Mantle services</text>
+          <text x="310" y="435">Rust framework</text>
+          <text x="310" y="482" fill="#ffefc9">PostgreSQL</text>
+        </g>
+        <g fill="url(#vents)" stroke="none"><path d="M538 315h48v24h-48zM538 365h48v24h-48zM538 415h48v24h-48z"/></g>
+        <path d="M538 474H583" stroke="#8af8b6" stroke-width="8" stroke-dasharray="1 13"/>
+        <use href="#screw" x="75" y="267"/><use href="#screw" x="619" y="267"/>
+      </svg>
+    </figure>
+    <div class="readout" aria-live="polite" aria-atomic="true">
+      <div class="browser">
+        <p>MR Moqui renders the XML screen for Vue and Quasar at <code>/qapps</code>. Prefer plain HTML? Use <code>/apps</code>. Both ask the server for the same invoice.</p>
+        <a href="https://github.com/moqui/mr-moqui/blob/master/docs/ui/Qvt-Client.md">Inside the browser client ↗</a>
+      </div>
+      <div class="terminal">
+        <p>Run <code>moqui tui</code>. The server renders the same XML screen as a tree of controls in JSON. The terminal draws them with Revue. The mouse has the day off.</p>
+        <a href="https://github.com/moqui/mr-moqui/blob/master/docs/ui/TUI.md">Terminal and SSH guide ↗</a>
+      </div>
+      <div class="pdf">
+        <p>Marble asks Mantle for the invoice, applies a print template and hands the HTML to Chromium for conversion to PDF. The tractor-feed paper is optional.</p>
+        <a href="#print">Trace the print request ↓</a>
+      </div>
+    </div>
+  </section>
+  <nav class="index" aria-label="Technology sections">
+    <div class="wrap">
+      <a href="#print">01 · Source</a>
+      <a href="#workbench">02 · Development</a>
+      <a href="#assist">03 · AI &amp; access</a>
+      <a href="#deploy">04 · Deployment</a>
+      <a href="#guides">05 · Dev guides</a>
+      <a href="#repos">06 · Repositories</a>
+    </div>
+  </nav>
+
+  <section class="blueprint" id="print" aria-labelledby="print-title">
+    <div class="wrap spread">
+      <p class="label"><i></i> 01 / Source inspection</p>
+      <h2 id="print-title">Who told the printer?</h2>
+      <p class="summary">Bob’s PDF starts in Marble ERP. Mantle supplies the business records and rules that Marble shares with BOSS and PASS. The Rust framework runs the whole job, from checking access to reading the database.</p>
+      <div class="paperwork">
+        <div>
+          <h3>Ask for the invoice</h3>
+          <p>Marble’s print screen requires an invoice ID. Give it <b>55401</b> and it calls Mantle’s <code>get#InvoicePrintInfo</code> service with that ID.</p>
+          <pre><code>&lt;parameter name=<b>"invoiceId"</b>
+           required="true"/&gt;</code></pre>
+          <a href="https://github.com/moqui/mr-marble/blob/master/screen/SimpleScreens/Accounting/Invoice/PrintInvoice.xml">PrintInvoice.xml ↗</a>
+        </div>
+        <div>
+          <h3>Do the accounting</h3>
+          <p>The service looks up the invoice, gathers its lines and payments, and calls another service for totals. The invoice ID is the <a href="https://github.com/moqui/mr-mantle/blob/master/entity/account/InvoiceEntities.xml">primary key</a>.</p>
+          <pre><code>&lt;entity-find-one
+  entity-name=
+    <b>"mantle.account.invoice.Invoice"</b>
+  value-field="invoice"/&gt;</code></pre>
+          <a href="https://github.com/moqui/mr-mantle/blob/master/service/mantle/account/InvoiceServices.xml">InvoiceServices.xml ↗</a>
+        </div>
+        <div>
+          <h3>Set it in type</h3>
+          <p>The print template uses JavaScript to format the amount in the invoice’s currency. Change the letterhead here and the arithmetic stays put.</p>
+          <pre><code>${ec.l10n.<b>formatCurrency</b>(
+    invoiceTotal,
+    invoice.currencyUomId)}</code></pre>
+          <a href="https://github.com/moqui/mr-marble/blob/master/template/account/Invoice.print.html.fancy">Invoice.print.html.fancy ↗</a>
+        </div>
+      </div>
+      <p class="check"><b>Inspection copy</b> Mantle’s <a href="https://github.com/moqui/mr-mantle/blob/master/test/account/AccountingDelivery.spec.js">delivery test ↗</a> prints a $42 consulting invoice. It checks the line item, the total and the response when the wrong user asks for a copy. That last one had better say <code>PERMISSION_DENIED</code>.</p>
+    </div>
+  </section>
+
+  <section class="wrap spread bench" id="workbench" aria-labelledby="bench-title">
+    <div>
+      <p class="label"><i></i> 02 / Development</p>
+      <h2 id="bench-title">The tools are in the cabinet.</h2>
+      <p>Open <a href="https://github.com/moqui/mr-moqui/blob/master/docs/tools/Dev-AIDE.md">Dev AIDE</a> on a development instance. Search for <code>InvoicePrintInfo</code>, follow the call from the screen to the service, edit a template and reload it while the server runs.</p>
+      <p>In a Moqui component, XML defines screens, services and entities. The framework compiles XML actions to JavaScript. Its <a href="https://github.com/moqui/quickjs-oxide">QuickJS-Oxide</a> engine runs those actions alongside handwritten scripts on the server.</p>
+      <p>Rust handles <a href="https://github.com/moqui/mr-moqui/blob/master/docs/logic/Services.md">transactions</a>. If one service records a payment and a second service fails to apply it, the framework rolls back both changes when they share a transaction.</p>
+    </div>
+    <figure>
+      <a href="/assets/screens/dev-aide.png"><img src="/assets/screens/dev-aide.png" width="1440" height="810" loading="lazy" alt="Dev AIDE with the component tree, Git controls and addons.xml open in the editor"></a>
+      <figcaption><a href="/assets/screens/dev-aide.png">Enlarge Dev AIDE ↗</a> · Commit with Git and send the change to <a href="https://github.com/moqui/mr-moqui/blob/master/docs/interfaces/Git-Hosting.md">Smithy</a> for review on the same installation.</figcaption>
+    </figure>
+    <div class="reference">
+      <div><h3>Definitions</h3><a href="/xsd/mr-xml-screen.xsd">Screen</a> · <a href="/xsd/mr-service-definition.xsd">Service</a> · <a href="/xsd/mr-entity-definition.xsd">Entity</a></div>
+      <div><h3>Server code</h3><a href="https://github.com/moqui/mr-moqui/blob/master/docs/dev/JS-XML-Actions.md">XML actions</a> · <a href="https://github.com/moqui/mr-moqui/blob/master/docs/dev/JS-Core-API.md">JavaScript API</a> · <a href="https://github.com/moqui/mr-moqui/blob/master/docs/dev/Native-Components.md">Native Rust</a></div>
+      <div><h3>Coming from Java?</h3><a href="https://github.com/moqui/mr-moqui/blob/master/docs/dev/Moqui-Java-Migration.md">Migration guide ↗</a> · <a href="/java/docs/">Java docs</a></div>
+    </div>
+  </section>
+
+  <section class="approval" id="assist" aria-labelledby="assist-title">
+    <div class="wrap spread">
+      <div>
+        <p class="label"><i></i> 03 / AI &amp; access</p>
+        <h2 id="assist-title">Who initialed this?</h2>
+        <p>Ask Assist to look up an invoice. It works through the application screens with your permissions. Ask it to change a record and the Assist drawer shows you the proposed change. You decide whether to approve it.</p>
+        <p>Choose a local model or a remote provider. With a remote model, the context sent to it leaves your server.</p>
+        <p><a href="https://github.com/moqui/mr-moqui/blob/master/docs/ai/Assist.md">Assist and approvals ↗</a> · <a href="https://github.com/moqui/mr-moqui/blob/master/docs/ai/Built-In-Models.md">Local models ↗</a></p>
+      </div>
+      <aside>
+        <span class="stamp">Office use only</span>
+        <h3>Even the boss has to sign in.</h3>
+        <p>For sensitive account changes, such as adding a second factor or creating an access token, MR Moqui checks how recently you signed in. Leave for a long lunch and you may have to sign in again.</p>
+        <p><a href="https://github.com/moqui/mr-moqui/blob/master/docs/security/Recent-Auth.md">Recent sign-in ↗</a> · <a href="https://github.com/moqui/mr-moqui/blob/master/SECURITY.md">Report a security issue ↗</a></p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="wrap spread deployment" id="deploy" aria-labelledby="deploy-title">
+    <p class="label"><i></i> 04 / Deployment &amp; connections</p>
+    <h2 id="deploy-title">How much machine room?</h2>
+    <p class="summary">One desk will do for the demo. As the office grows, you can put more servers to work or give the public site its own machine. <strong>Before 0.1.0, keep the preview off the public internet and use demo data only.</strong></p>
+    <!-- Reusable equipment for the three wiring diagrams. -->
+    <svg class="equipment" width="0" height="0" aria-hidden="true">
+      <defs>
+        <g id="node">
+          <rect x="-49" y="-31" width="102" height="70" rx="6" fill="#b2865e"/>
+          <rect x="-53" y="-36" width="102" height="70" rx="6" fill="#f5d298"/>
+          <rect x="-46" y="-29" width="88" height="56" rx="3" fill="#2c8179"/>
+          <rect x="-41" y="-24" width="78" height="24" rx="2" fill="#fff1cd"/>
+          <path d="M-34 9v9m6-9v9m6-9v9m6-9v9m6-9v9m6-9v9"/>
+          <circle cx="12" cy="14" r="4" fill="#ff752e"/>
+          <circle cx="27" cy="14" r="4" fill="#8af8b6"/>
+        </g>
+        <g id="drum" fill="#f5d298">
+          <path d="M-42-22v44a42 12 0 0 0 84 0v-44Z"/>
+          <path d="M-42-7a42 12 0 0 0 84 0V8a42 12 0 0 1-84 0Z" fill="#2c8179"/>
+          <ellipse cy="-22" rx="42" ry="12" fill="#fff1cd"/>
+          <ellipse cy="-22" rx="15" ry="4" fill="#ffc443" stroke-width="2"/>
+          <path d="M22-9v14m7-16V3M22 20v6m7-8v6" stroke-width="2"/>
+        </g>
+      </defs>
+    </svg>
+    <div class="layouts">
+      <div>
+        <svg class="wiring" viewBox="0 0 380 240" role="img" aria-label="One cabinet holds MR Moqui and its embedded PostgreSQL database.">
+          <rect x="38" y="19" width="312" height="195" rx="11" fill="#b2865e"/>
+          <rect x="30" y="12" width="312" height="195" rx="11" fill="#f5d298" stroke-width="4"/>
+          <rect x="42" y="52" width="288" height="143" rx="6" fill="#ffefd0"/>
+          <path d="M50 33h49m175 0h49" stroke-width="10" stroke-dasharray="2 6"/>
+          <text x="186" y="38">ONE HOST</text>
+          <path d="M150 116H227" stroke-width="9"/>
+          <path d="M150 116H227" class="line"/>
+          <use href="#node" x="109" y="110"/>
+          <text x="107" y="104">MOQUI</text>
+          <use href="#drum" x="264" y="112"/>
+          <text x="109" y="178">Server</text>
+          <text x="264" y="178">PostgreSQL</text>
+          <path d="M49 216h38m205 0h38" stroke-width="9"/>
+        </svg>
+        <h3>One machine</h3>
+        <p>MR Moqui starts its bundled PostgreSQL on the same machine. It handles records and full-text search. PASS can call Mantle directly, so the shop and back office fit in one process.</p>
+        <a href="https://github.com/moqui/mr-moqui/blob/master/docs/Run-Deploy.md#database-and-search">Database and search ↗</a>
+      </div>
+      <div>
+        <svg class="wiring" viewBox="0 0 380 240" role="img" aria-label="A load balancer routes requests to two Moqui servers sharing one external PostgreSQL database.">
+          <path d="M190 32v25H89v36m101-36h101v36M89 105v68h202v-68" stroke-width="9"/>
+          <path d="M190 32v25H89v36m101-36h101v36M89 105v68h202v-68" class="line"/>
+          <rect x="94" y="8" width="192" height="36" rx="6" fill="#ffc443"/>
+          <text x="190" y="32">Load balancer</text>
+          <use href="#node" x="89" y="111"/>
+          <use href="#node" x="291" y="111"/>
+          <text x="87" y="105">MOQUI 1</text>
+          <text x="289" y="105">MOQUI 2</text>
+          <use href="#drum" x="190" y="173"/>
+          <text x="190" y="231">Shared PostgreSQL</text>
+        </svg>
+        <h3>Share the records</h3>
+        <p>A load balancer sends each request to an available Moqui server. The cluster shares one external PostgreSQL database, including sessions. Either server can take Bob’s next request.</p>
+        <a href="https://github.com/moqui/mr-moqui/blob/master/docs/Run-Deploy.md#cluster">Cluster layout ↗</a>
+      </div>
+      <div>
+        <svg class="wiring" viewBox="0 0 380 240" role="img" aria-label="PASS has a small database for sessions and settings. It calls BOSS over HTTPS to read and write business records in a separate database.">
+          <text x="73" y="24">Public</text>
+          <text x="307" y="24">Back office</text>
+          <path d="M73 84V172M307 84V172M115 92H254" stroke-width="9"/>
+          <path d="M73 84V172M307 84V172M115 92H254" class="line"/>
+          <path d="M233 80l18 12-18 12Z" fill="#ffc443"/>
+          <text x="190" y="75">HTTPS</text>
+          <use href="#node" x="73" y="77"/>
+          <use href="#node" x="307" y="77"/>
+          <text x="71" y="71">PASS</text>
+          <text x="305" y="71">BOSS</text>
+          <use href="#drum" transform="translate(73 172) scale(.78)"/>
+          <use href="#drum" x="307" y="172"/>
+          <text x="98" y="231">Sessions + config</text>
+          <text x="300" y="231">Business data</text>
+        </svg>
+        <h3>Separate the shop</h3>
+        <p>Give the public PASS server a small database for sessions and settings. When a customer asks for an invoice, PASS calls the BOSS server over HTTPS. The business database stays in the back office.</p>
+        <a href="https://github.com/moqui/mr-moqui/blob/master/docs/Run-Deploy.md#pass-servers-with-a-boss-server-or-cluster">PASS and BOSS layout ↗</a>
+      </div>
+    </div>
+    <p class="connections"><b>Already have a database?</b> A single server can use external PostgreSQL or MySQL. OpenSearch is optional. For edge nodes, containers and other arrangements, <a href="https://github.com/moqui/mr-moqui/blob/master/docs/Run-Deploy.md#choose-a-topology">compare deployment options ↗</a>.</p>
+    <p class="connections"><b>Already have a system?</b> Mantle’s REST API maps HTTP requests to services in <a href="https://github.com/moqui/mr-mantle/blob/master/service/mantle.rest.xml">mantle.rest.xml</a>. Look for <code>printInfo</code> and you’ll find the same service that answered Bob’s request. For mail, calls and messages, see the <a href="https://github.com/moqui/mr-moqui/blob/master/docs/tools/Comms.md">Comms guide</a>.</p>
+  </section>
+
+  <section id="guides" class="guidebook blueprint" aria-labelledby="guides-title">
+    <div class="wrap spread">
+      <p class="label"><i></i> 05 / Developer reference</p>
+      <h2 id="guides-title">Keep the manual handy.</h2>
+      <p class="summary">Go straight to a guide in <a href="https://github.com/moqui/mr-moqui/blob/master/docs/README.md">the MR Moqui documentation index ↗</a> or skip to the <a href="#repos">repository directory ↓</a>.</p>
+      <div class="shelves">
+        <div>
+          <h3>Build &amp; run</h3>
+          <ul>
+            <li><a href="https://github.com/moqui/mr-moqui#quick-start">Quick start</a></li>
+            <li><a href="https://github.com/moqui/mr-moqui/blob/master/docs/Build-Test.md">Build-Test · builds, packages &amp; tests</a></li>
+            <li><a href="https://github.com/moqui/mr-moqui/blob/master/docs/Run-Deploy.md">Run-Deploy · servers &amp; configuration</a></li>
+            <li><a href="https://github.com/moqui/mr-moqui/blob/master/ReleaseNotes.md">Release notes</a></li>
+            <li><a href="https://github.com/moqui/mr-moqui/blob/master/plans/README.md">Development plans</a></li>
+            <li><a href="https://github.com/moqui/mr-moqui/blob/master/docs/dev/Moqui-Java-Migration.md">Moving from Moqui Java</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Write a component</h3>
+          <ul>
+            <li><a href="https://github.com/moqui/mr-moqui/blob/master/docs/README.md#dev-developing-on-mr-moqui">Dev guides</a></li>
+            <li><a href="https://github.com/moqui/mr-moqui/blob/master/docs/dev/Practices-App-Dev.md">Application practices</a></li>
+            <li><a href="https://github.com/moqui/mr-moqui/blob/master/docs/dev/Practices-Rust.md">Rust practices</a></li>
+            <li><a href="https://github.com/moqui/mr-moqui/blob/master/docs/dev/Native-Components.md">Native Rust components</a></li>
+            <li><a href="https://github.com/moqui/mr-moqui/blob/master/docs/tools/Dev-AIDE.md">Dev AIDE</a></li>
+            <li><a href="https://github.com/moqui/mr-moqui/blob/master/docs/dev/Autodoc.md">Generate documentation</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Script &amp; test</h3>
+          <ul>
+            <li><a href="https://github.com/moqui/mr-moqui/blob/master/docs/dev/JS-Core-API.md">JavaScript core API</a></li>
+            <li><a href="https://github.com/moqui/mr-moqui/blob/master/docs/dev/JS-Globals.md">Globals</a></li>
+            <li><a href="https://github.com/moqui/mr-moqui/blob/master/docs/dev/JS-Types-Tooling.md">Types &amp; editor tools</a></li>
+            <li><a href="https://github.com/moqui/mr-moqui/blob/master/docs/dev/JS-XML-Actions.md">XML actions</a></li>
+            <li><a href="https://github.com/moqui/mr-moqui/blob/master/docs/dev/JS-Testkit.md">Testkit</a></li>
+            <li><a href="https://github.com/moqui/mr-moqui/blob/master/docs/dev/JS-Test-Client.md">Client tests</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Screens &amp; clients</h3>
+          <ul>
+            <li><a href="https://github.com/moqui/mr-moqui/blob/master/docs/dev/JS-Screen-Scripts.md">Screen scripts</a></li>
+            <li><a href="https://github.com/moqui/mr-moqui/blob/master/docs/dev/JS-Templates-Macros.md">Templates &amp; macros</a></li>
+            <li><a href="https://github.com/moqui/mr-moqui/blob/master/docs/ui/Qvt-Client.md">Vue &amp; Quasar client</a></li>
+            <li><a href="https://github.com/moqui/mr-moqui/blob/master/docs/ui/TUI.md">Terminal UI</a></li>
+            <li><a href="https://github.com/moqui/mr-moqui/blob/master/docs/ui/Desktop-Client.md">Desktop client</a></li>
+            <li><a href="https://github.com/moqui/mr-moqui/blob/master/docs/ui/Mobile-Client.md">Android client</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Data &amp; services</h3>
+          <ul>
+            <li><a href="https://github.com/moqui/mr-moqui/blob/master/docs/tools/Database.md">Database tools</a></li>
+            <li><a href="https://github.com/moqui/mr-moqui/blob/master/docs/dev/JS-Service-Scripts.md">Service scripts</a></li>
+            <li><a href="https://github.com/moqui/mr-moqui/blob/master/docs/dev/JS-Framework-Services.md">Framework services</a></li>
+            <li><a href="https://github.com/moqui/mr-moqui/blob/master/docs/logic/Services.md">Errors &amp; transactions</a></li>
+            <li><a href="https://github.com/moqui/mr-moqui/blob/master/docs/interfaces/Web-Scripts.md">Web scripts &amp; REST client</a></li>
+            <li><a href="https://github.com/moqui/mr-moqui/blob/master/docs/README.md#interfaces-system-interfaces">System interfaces</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Operate &amp; extend</h3>
+          <ul>
+            <li><a href="https://github.com/moqui/mr-moqui/blob/master/docs/tools/Monitoring.md">Monitoring &amp; reports</a></li>
+            <li><a href="https://github.com/moqui/mr-moqui/blob/master/docs/dev/JS-Test-Load.md">Load testing</a></li>
+            <li><a href="https://github.com/moqui/mr-moqui/blob/master/docs/interfaces/Git-Hosting.md">Git hosting</a></li>
+            <li><a href="https://github.com/moqui/mr-moqui/blob/master/docs/interfaces/Pipelines.md">Pipelines</a></li>
+            <li><a href="https://github.com/moqui/mr-moqui/blob/master/docs/README.md#ai-agents-and-models">AI agents &amp; models</a></li>
+            <li><a href="https://github.com/moqui/mr-moqui/blob/master/docs/README.md#security">Security guides</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="component-docs"><b>Component manuals</b>
+        <a href="https://github.com/moqui/mr-mantle/blob/master/docs/README.md">Mantle</a>
+        <a href="https://github.com/moqui/mr-boss/blob/master/docs/README.md">BOSS</a>
+        <a href="https://github.com/moqui/mr-marble/blob/master/docs/README.md">Marble ERP</a>
+        <a href="https://github.com/moqui/mr-pass/blob/master/docs/README.md">PASS</a>
+        <a href="https://github.com/moqui/mr-l10n#adding-a-language">Adding a language</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap spread repositories" id="repos" aria-labelledby="repos-title">
+    <p class="label"><i></i> 06 / Repository directory</p>
+    <h2 id="repos-title">Where the code lives.</h2>
+    <p class="summary">We use <a href="https://github.com/moqui">GitHub</a> for source, issues and pull requests today. We plan to move to Smithy on moqui.org.</p>
+    <table aria-label="MR Moqui repositories on GitHub">
+      <thead>
+        <tr><th scope="col">Repository</th><th scope="col">What’s inside</th><th scope="col">GitHub shortcuts</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row"><a href="https://github.com/moqui/mr-moqui">mr-moqui</a></th>
+          <td>Rust framework, runtime, clients and tools</td>
+          <td>
+            <a href="https://github.com/moqui/mr-moqui/issues" aria-label="Issues for mr-moqui">Issues</a>
+            <a href="https://github.com/moqui/mr-moqui/fork" aria-label="Fork mr-moqui">Fork</a>
+            <a href="https://github.com/moqui/mr-moqui/pulls" aria-label="PRs for mr-moqui">PRs</a>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://github.com/moqui/mr-mantle">mr-mantle</a></th>
+          <td>Business data model and services</td>
+          <td>
+            <a href="https://github.com/moqui/mr-mantle/issues" aria-label="Issues for mr-mantle">Issues</a>
+            <a href="https://github.com/moqui/mr-mantle/fork" aria-label="Fork mr-mantle">Fork</a>
+            <a href="https://github.com/moqui/mr-mantle/pulls" aria-label="PRs for mr-mantle">PRs</a>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://github.com/moqui/mr-boss">mr-boss</a></th>
+          <td>IronStone BOSS business applications</td>
+          <td>
+            <a href="https://github.com/moqui/mr-boss/issues" aria-label="Issues for mr-boss">Issues</a>
+            <a href="https://github.com/moqui/mr-boss/fork" aria-label="Fork mr-boss">Fork</a>
+            <a href="https://github.com/moqui/mr-boss/pulls" aria-label="PRs for mr-boss">PRs</a>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://github.com/moqui/mr-marble">mr-marble</a></th>
+          <td>Marble ERP</td>
+          <td>
+            <a href="https://github.com/moqui/mr-marble/issues" aria-label="Issues for mr-marble">Issues</a>
+            <a href="https://github.com/moqui/mr-marble/fork" aria-label="Fork mr-marble">Fork</a>
+            <a href="https://github.com/moqui/mr-marble/pulls" aria-label="PRs for mr-marble">PRs</a>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://github.com/moqui/mr-pass">mr-pass</a></th>
+          <td>Public sites, Shop, Forum and Smithy</td>
+          <td>
+            <a href="https://github.com/moqui/mr-pass/issues" aria-label="Issues for mr-pass">Issues</a>
+            <a href="https://github.com/moqui/mr-pass/fork" aria-label="Fork mr-pass">Fork</a>
+            <a href="https://github.com/moqui/mr-pass/pulls" aria-label="PRs for mr-pass">PRs</a>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://github.com/moqui/mr-l10n">mr-l10n</a></th>
+          <td>Language packs</td>
+          <td>
+            <a href="https://github.com/moqui/mr-l10n/issues" aria-label="Issues for mr-l10n">Issues</a>
+            <a href="https://github.com/moqui/mr-l10n/fork" aria-label="Fork mr-l10n">Fork</a>
+            <a href="https://github.com/moqui/mr-l10n/pulls" aria-label="PRs for mr-l10n">PRs</a>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://github.com/moqui/mr-home">mr-home</a></th>
+          <td><span class="stamp">Coming soon</span> Household application plans</td>
+          <td>
+            <a href="https://github.com/moqui/mr-home/issues" aria-label="Issues for mr-home">Issues</a>
+            <a href="https://github.com/moqui/mr-home/fork" aria-label="Fork mr-home">Fork</a>
+            <a href="https://github.com/moqui/mr-home/pulls" aria-label="PRs for mr-home">PRs</a>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://github.com/moqui/mr-three">mr-three</a></th>
+          <td><span class="stamp">Coming soon</span> 3D application plans</td>
+          <td>
+            <a href="https://github.com/moqui/mr-three/issues" aria-label="Issues for mr-three">Issues</a>
+            <a href="https://github.com/moqui/mr-three/fork" aria-label="Fork mr-three">Fork</a>
+            <a href="https://github.com/moqui/mr-three/pulls" aria-label="PRs for mr-three">PRs</a>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://github.com/moqui/mr-gpl-helper">mr-gpl-helper</a></th>
+          <td>Helpers for GPL dependencies</td>
+          <td>
+            <a href="https://github.com/moqui/mr-gpl-helper/issues" aria-label="Issues for mr-gpl-helper">Issues</a>
+            <a href="https://github.com/moqui/mr-gpl-helper/fork" aria-label="Fork mr-gpl-helper">Fork</a>
+            <a href="https://github.com/moqui/mr-gpl-helper/pulls" aria-label="PRs for mr-gpl-helper">PRs</a>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://github.com/moqui/moqui-site">moqui-site</a></th>
+          <td>This website and the Moqui Java archive</td>
+          <td>
+            <a href="https://github.com/moqui/moqui-site/issues" aria-label="Issues for moqui-site">Issues</a>
+            <a href="https://github.com/moqui/moqui-site/fork" aria-label="Fork moqui-site">Fork</a>
+            <a href="https://github.com/moqui/moqui-site/pulls" aria-label="PRs for moqui-site">PRs</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="libraries"><b>Moqui library forks</b>
+      <a href="https://github.com/moqui/quickjs-oxide">QuickJS-Oxide</a>
+      <a href="https://github.com/moqui/IronCalc">IronCalc</a>
+      <a href="https://github.com/moqui/y-crdt">y-crdt</a>
+      <a href="https://github.com/moqui/candle">Candle</a>
+      <a href="https://github.com/moqui/rust-mysql-simple">rust-mysql-simple</a>
+      <a href="https://github.com/moqui/stun-proto">stun-proto</a>
+    </p>
+    <p class="summary">Sending a patch? Read the <a href="https://github.com/moqui/mr-moqui/blob/master/docs/dev/Contributions.md">contribution guide</a> and check the project’s signing instructions in its AUTHORS file. See <a href="https://github.com/moqui/mr-moqui/blob/master/AUTHORS.md#contributing">MR Moqui’s example</a> and the <a href="https://github.com/moqui/mr-moqui/blob/master/SECURITY.md#reporting-a-vulnerability">security reporting policy</a>.</p>
+    <div class="actions">
+      <a href="/get/" class="button orange">Try it locally <span>→</span></a>
+      <a href="/docs/">Browse the manuals →</a>
+      <a href="#main">Back to the machine ↑</a>
+    </div>
+  </section>
 </main>
 <footer><a href="/">MR Moqui</a></footer>
 </body>
