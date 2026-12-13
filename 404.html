@@ -7,26 +7,115 @@
   <meta name="description" content="The requested page was not found on moqui.org.">
   <link rel="icon" href="/favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.2/styles/github-dark.min.css" integrity="sha512-rO+olRTkcf304DQBxSWxln8JXCzTHlKnIdnMUwYvQa9/Jd4cQaNkItIUj6Z4nvW1dqK0SKXLbn9h4KwZTNtAyw==" crossorigin="anonymous" referrerpolicy="no-referrer">
-  <link rel="stylesheet" href="/java/css/site.css">
+  <link rel="stylesheet" href="/assets/site.css?v=directory" id="mr-style">
+  <style>
+    body:has(> .missing) {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    .missing {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      align-items: center;
+      gap: 4vw;
+      padding-block: clamp(3rem, 6vw, 6rem);
+    }
+    .missing h1 { margin-bottom: 1.2rem; }
+    .missing p { max-width: 43ch; }
+    .missing svg { width: 100%; max-width: 30rem; justify-self: center; }
+    .destinations { display: flex; gap: 2.5rem; margin-top: 2rem; }
+    .destinations h2 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+    .destinations a { display: block; width: fit-content; padding-block: 0.25rem; color: var(--teal); font-weight: 700; }
+    @media (max-width: 800px) {
+      .missing { grid-template-columns: 1fr; }
+      .missing h1 { font-size: clamp(2.7rem, 9vw, 4rem); }
+      .missing svg { max-width: 18rem; }
+      .destinations { gap: 1.4rem; flex-wrap: wrap; }
+    }
+  </style>
 </head>
-<body data-page="notfound">
-  <div id="site-header"></div>
-  <main id="main">
-    <div id="docs-root" hidden></div>
-    <div id="not-found" class="not-found wrap">
-      <h1>Page not found</h1>
-      <p class="muted">That URL is not a page on this static site. Documentation lives under <a href="/java/docs/">/java/docs/</a>.</p>
-      <p><a class="btn btn-primary" href="/">Back to home</a></p>
+<body>
+  <header><a href="/">MR Moqui</a> · <a href="/java/">Moqui Java</a></header>
+  <main class="wrap missing" id="main">
+    <div>
+      <p class="label"><i></i> Error 404 / Filing department</p>
+      <h1>Page not <em>found.</em></h1>
+      <p>Bob checked under P for Page and M for Missing. No luck. Try one of these instead.</p>
+      <div class="destinations">
+        <div>
+          <h2>MR Moqui</h2>
+          <a href="/">Home →</a>
+          <a href="/docs/">Search MR docs →</a>
+        </div>
+        <div>
+          <h2>Moqui Java</h2>
+          <a href="/java/">Java home →</a>
+          <a href="/java/docs/">Java docs →</a>
+        </div>
+      </div>
     </div>
+    <svg viewBox="0 0 440 350" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+      <ellipse cx="220" cy="312" rx="202" ry="18" fill="#efd6a0" stroke="none"/>
+      <path d="M98 64 164 26H395L329 64Z" fill="#ffe3a0"/>
+      <path d="M329 64 395 26V264L329 302Z" fill="#d4a355"/>
+      <rect x="98" y="64" width="231" height="238" rx="4" fill="#ffce6a"/>
+      <path d="M348 100l30-17m-30 31 30-17m-30 31 30-17"/>
+      <rect x="112" y="78" width="203" height="87" rx="3" fill="#fff6df"/>
+      <rect x="172" y="92" width="83" height="31" fill="white"/>
+      <text x="214" y="116" fill="currentColor" stroke="none" text-anchor="middle" font-family="Mono,monospace" font-weight="800" font-size="23">403</text>
+      <rect x="187" y="134" width="53" height="12" rx="3" fill="#75bcad"/>
+      <rect x="112" y="178" width="203" height="110" fill="#142b34"/>
+      <path d="M315 178v110l-68 32V210Z" fill="#00796f"/>
+      <path d="M44 210l68-32h203l-68 32Z" fill="#142b34"/>
+      <path d="M92 206l-9-48h67l9 12h120l4 23-36 17Z" fill="#ffc443"/>
+      <path d="M64 213l-7-36h57l12 10h124v27Z" fill="#fdfbf1"/>
+      <rect x="44" y="210" width="203" height="110" rx="3" fill="#75bcad"/>
+      <rect x="94" y="226" width="103" height="44" rx="2" fill="#fff6df"/>
+      <text x="145" y="260" fill="currentColor" stroke="none" text-anchor="middle" font-family="Archivo,sans-serif" font-size="34">404</text>
+      <rect x="113" y="284" width="65" height="14" rx="3" fill="#ffce6a"/>
+      <path d="M133 160C72 132 42 137 37 109S84 96 55 64" stroke-dasharray="4 9" stroke-width="3"/>
+      <g transform="translate(48 50) rotate(-22)" stroke-width="3">
+        <path d="M0 0C-36-40-46 13-4 11M0 0C36-40 46 13 4 11" fill="#f58244"/>
+        <path d="M0 0l-5-14m5 14 6-16M0-3v17" stroke-width="5"/>
+      </g>
+    </svg>
   </main>
-  <div id="site-footer"></div>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/18.0.10/lib/marked.umd.min.js" integrity="sha512-BXBF2VjQU8N1VwZXChMTvB49voK+BRHl8NnXMXbda1RQ5nguKxDl8406wy6opMqBoGuPIDm2mD+Db37I3CuM8A==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.4.14/purify.min.js" integrity="sha512-+G1tsz5n01KTeX7oUT/Lm5P2B+n9RUogC98t4E8MseH9YUac2D2uPaNSbsYDOOSZr2YQ1BfeCxk8KXZXvhctEA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.2/highlight.min.js" integrity="sha512-VSPLUv/n1Bmn+4zoxBNwpuFAO3//79I0Aax/qHDx24R47vylPcc9PrHDCqlePwHnh3joiM7/YTQhcXyQAAxvPQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.2/languages/groovy.min.js" integrity="sha512-h216ianNt61NqrXaeuk1RbkiTlKLFsEI++KlgVVwvRU3tXQvVEAOn/7kp/XzYSl6ttHJi35aY7o08xwIu7Cztw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script src="/java/js/site.js" defer></script>
-  <script src="/java/docs/js/docs.js" defer></script>
+  <footer><a href="/">MR Moqui</a></footer>
+
+  <!-- GitHub Pages also returns this file for deep links into the Java wiki.
+       Keep the viewer and its CDN libraries inert on ordinary missing pages. -->
+  <template id="java-viewer">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.2/styles/github-dark.min.css" integrity="sha512-rO+olRTkcf304DQBxSWxln8JXCzTHlKnIdnMUwYvQa9/Jd4cQaNkItIUj6Z4nvW1dqK0SKXLbn9h4KwZTNtAyw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="/java/css/site.css">
+    <div id="site-header"></div>
+    <main id="main">
+      <div id="docs-root"></div>
+    </main>
+    <div id="site-footer"></div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/18.0.10/lib/marked.umd.min.js" integrity="sha512-BXBF2VjQU8N1VwZXChMTvB49voK+BRHl8NnXMXbda1RQ5nguKxDl8406wy6opMqBoGuPIDm2mD+Db37I3CuM8A==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.4.14/purify.min.js" integrity="sha512-+G1tsz5n01KTeX7oUT/Lm5P2B+n9RUogC98t4E8MseH9YUac2D2uPaNSbsYDOOSZr2YQ1BfeCxk8KXZXvhctEA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.2/highlight.min.js" integrity="sha512-VSPLUv/n1Bmn+4zoxBNwpuFAO3//79I0Aax/qHDx24R47vylPcc9PrHDCqlePwHnh3joiM7/YTQhcXyQAAxvPQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.2/languages/groovy.min.js" integrity="sha512-h216ianNt61NqrXaeuk1RbkiTlKLFsEI++KlgVVwvRU3tXQvVEAOn/7kp/XzYSl6ttHJi35aY7o08xwIu7Cztw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="/java/js/site.js" defer></script>
+    <script src="/java/docs/js/docs.js" defer></script>
+  </template>
+  <script>
+    if (/^\/(?:java\/docs|docs\/(?:framework|mantle|apps|moqui)|m\/(?:docs|alldocs))(?:\/|$)/.test(location.pathname)) {
+      document.title = 'Moqui Java Documentation';
+      document.getElementById('mr-style').remove();
+      document.body.dataset.page = 'docs';
+      const viewer = document.importNode(document.getElementById('java-viewer').content, true);
+      // Preserve the dependency order of the original viewer scripts.
+      for (const script of viewer.querySelectorAll('script')) script.async = false;
+      document.body.replaceChildren(viewer);
+    } else {
+      const nav = document.createElement('script');
+      nav.src = '/assets/site.js?v=directory';
+      document.body.append(nav);
+    }
+  </script>
 </body>
 </html>

@@ -8,6 +8,9 @@ The Moqui Java site lives under /java/ and uses its own theme, navigation and cd
 ## Working on the MR draft
 
 - `assets/site.js` provides shared navigation and footer, `assets/site.css` the typography and layout.
+  The filing cabinet on `404.html` links to both editions. The Java viewer lives in a template
+  on that page so only wiki requests load its scripts and styles. When updating the viewer’s
+  CDN pins, keep the template and `java/docs/index.html` in sync.
 - The 100 project links in `index.html` work without scripts. `assets/home.js` adds filtering,
   project details, screenshot selection and an order walkthrough. The inventory is a curated
   snapshot. Recheck the Cargo manifests, locked package metadata and webroot notices before release.
@@ -38,7 +41,9 @@ From the repository root (root-absolute URLs need a server, not `file://`):
 python3 serve.py
 ```
 
-Then open http://127.0.0.1:8080/ . `serve.py` mirrors GitHub Pages: missing extensionless paths are served from `404.html`, so `/docs/framework` loads the documentation viewer.
+Then open http://127.0.0.1:8080/ . Try `/lost/memos/404` for a missing page (HTTP 404) and
+`/docs/framework/Quick+Tutorial` for a Java bookmark. Both exercise `404.html`. The preview
+returns HTTP 200 for wiki bookmarks to match the planned edge rewrite.
 
 Plain `python3 -m http.server` also works for real files, but `/docs/{space}/{page}` will not.
 

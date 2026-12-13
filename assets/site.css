@@ -159,16 +159,12 @@ nav,
 .button,
 .inventory-head,
 .tools,
-.search,
-footer .wrap {
+.search {
   display: flex;
   align-items: center;
 }
-.mast,
-footer .wrap {
-  justify-content: space-between;
-}
 .mast {
+  justify-content: space-between;
   min-height: 84px;
   gap: 1rem;
 }
@@ -189,9 +185,14 @@ nav a {
 nav a:not(.button):is(:hover, [aria-current]) {
   text-decoration: underline 3px var(--orange);
 }
-.java {
-  border-left: 1px solid;
-  padding-left: 1.5em;
+#menu {
+  padding-block: 0.6rem 1rem;
+}
+.mast .utilities {
+  justify-content: flex-end;
+  gap: 1.4rem;
+  margin-bottom: 0.35rem;
+  font: var(--mono);
   color: var(--teal);
 }
 #toggle {
@@ -1298,12 +1299,38 @@ figcaption {
   }
 }
 footer .wrap {
+  display: grid;
+  grid-template-columns: 1.5fr repeat(3, 1fr);
+  align-items: start;
   padding-block: 2.6rem;
   gap: 2rem;
-  flex-wrap: wrap;
 }
 footer nav {
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+  font-size: 1rem;
+}
+footer h2 {
+  font: var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--yellow);
+  margin-bottom: 0.35rem;
+}
+@media (max-width: 900px) {
+  footer .wrap { grid-template-columns: repeat(3, 1fr); }
+  footer .brand { grid-column: 1 / -1; }
+}
+@media (max-width: 580px) {
+  footer .wrap { grid-template-columns: 1fr 1fr; gap: 1.6rem 1rem; }
+  footer nav:last-child {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 1rem;
+  }
+  footer h2 { grid-column: 1 / -1; }
 }
 
 /* Section pages */
@@ -1351,9 +1378,6 @@ pre {
     font-size: 0.95rem;
     gap: 1rem;
   }
-  .java {
-    padding-left: 1rem;
-  }
   .actions {
     font-size: 1rem;
     gap: 1rem;
@@ -1366,23 +1390,29 @@ pre {
   #toggle {
     display: block;
   }
-  .mast nav {
+  #menu {
     display: none;
     position: absolute;
     inset: 100% 0 auto;
+    max-height: calc(100dvh - 83px);
+    overflow-y: auto;
     background: var(--paper);
     border-block: var(--rule);
     padding: 1.5rem 5%;
-    font-size: 1.1rem;
   }
-  .open nav {
-    display: flex;
+  .open #menu { display: block; }
+  .mast nav:not(.utilities) {
     align-items: start;
     flex-direction: column;
+    font-size: 1.1rem;
   }
-  .java {
-    border: 0;
-    padding: 0;
+  .mast .utilities {
+    justify-content: start;
+    flex-wrap: wrap;
+    gap: 0.8rem 1.2rem;
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid;
   }
   .intro h1 {
     font-size: 5.15vw;

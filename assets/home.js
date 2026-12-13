@@ -7,7 +7,7 @@ const empty = document.querySelector('#empty');
 const dialog = document.querySelector('#credits dialog');
 const examples = {
   'app-list': ['Vue', 'Quasar', 'Font Awesome'],
-  'calcgrid-together': ['IronCalc', 'Yrs', 'Yjs'],
+  'calcgrid-together': ['IronCalc', 'Tabulator'],
   'dev-aide': ['CodeMirror', 'TypeScript', 'Oxc', 'xterm.js'],
   'smithy-repository': ['Gitoxide'],
   'smithy-review': ['Similar'],
@@ -36,8 +36,12 @@ for (const group of groups) {
       dialog.querySelector('a').href = project.href;
       const example = dialog.querySelector('.example');
       const image = Object.keys(examples).find((key) => examples[key].includes(project.textContent));
-      example.hidden = !image;
-      if (image) {
+      const wiki = ['Yjs', 'Yrs', 'Tiptap', 'ProseMirror'].includes(project.textContent);
+      example.hidden = !image && !wiki;
+      if (wiki) {
+        example.href = 'https://github.com/moqui/mr-moqui/blob/master/docs/ui/Qvt-Client.md#collaborative-editing';
+        example.textContent = 'How shared editing works ↗';
+      } else if (image) {
         example.href = '/assets/screens/' + image + '.png';
         example.textContent = 'View related screen →';
       }

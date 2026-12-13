@@ -1,8 +1,8 @@
 # MR Moqui site layout
 
 Working plan for the first MR Moqui site at moqui.org. The [design concept](Design-Concept.md)
-sets the art direction, voice, cast and relationship to the PASS Shop. Paths below are proposed
-public URLs. The current site is static HTML on GitHub Pages with a documentation viewer.
+sets the art direction, voice, cast and relationship to the PASS Shop. The paths below are the
+public routes for this draft. The site is static HTML on GitHub Pages with a documentation viewer.
 Keep static delivery, ordinary links and locally served assets for the new pages. Generate
 inventories and release facts ahead of publication.
 
@@ -22,8 +22,9 @@ them easy to find on mobile. Show the current edition clearly on both sites.
 | Project · `/project/` | History from OFBiz, philosophy, people, community, services, contribution process, release status, roadmap, plans and security reporting. |
 | Get MR Moqui · `/get/` | Current status, quick start, packages by platform, release notes, source archives, checksums, requirements and optional services. |
 
-The footer repeats the edition switch, Java migration guide, forum, repositories, contribution
-and support links, license, third-party credits and security contact. Identify which edition a
+The footer groups documentation, local Shop setup, repositories and credits under Resources.
+Project covers contributing, source, security and licensing. Help leads to the forum, support,
+Java migration and the preserved Java site. Identify which edition a
 provider, add-on, demo or download supports before listing it on the MR site.
 
 ## Homepage
@@ -34,19 +35,15 @@ controls. Offer direct links to the tours, documentation and downloads for retur
 
 ### 1. The entire office, in one picture
 
-> # MR Moqui
-> **Run the shop, the office and the software department.**
+> **Run the shop. Run the office. Own the server.**
 >
-> Orders, inventory, accounting, mail, meetings, documents, code and more.
-> Open source business applications built on Rust and JavaScript.
->
-> *For small and midsize businesses and adventurous households.*
+> From orders and accounting to email, video calls and code hosting. MR Moqui brings it all
+> together in one system built with Rust and JavaScript.
 
-Pair the headline with the illustrated office. Give the phone and its single cord a clear sightline
-to a small printed specification plate with the **download size** in large type and the **executable**
-and **runtime JavaScript** sizes beneath it. Selecting the phone or the plate reveals the package,
-platform and [measurement details](#package-measurements). Until measurements exist, use the phone
-and a link to the package contents.
+The mounted phone and its cord lead to the [measurement details](#package-measurements)
+on Get MR Moqui. The specification plate in “Under the hood” gives the Linux server
+executable sizes. When a representative distribution exists, consider a small plate up front
+showing the actual download size, executable and runtime JavaScript.
 
 **Explore the office** jumps to the department tour. **Get MR Moqui** opens the appropriate
 release state. Give **Visit the demo shop** a visible place here as soon as the demo is available.
@@ -60,7 +57,7 @@ larger drawings. Let the list wrap into compact columns on a phone. Include a ju
 tour so reading the entire list is optional.
 
 Selecting a project opens a short explanation with a real example, upstream link, license and
-any Moqui fork or port. Selecting a capability highlights the projects behind it. For example,
+any Moqui fork or port. The Open Source page traces the projects behind four examples. For example,
 follow a CalcGrid formula to IronCalc, an invoice PDF to Chromium, a whiteboard to Excalidraw
 or a Dev AIDE editor to CodeMirror. Each example links back to the relevant application or guide.
 
@@ -73,8 +70,8 @@ the full index. Record the release used for each inventory.
 
 ### 3. The ultimate pick-me feature set
 
-Zoom into the floor plan. Each department has a plain-language label, a short task, a real screen
-and a link to a deeper tour. Keep the same choices available as a text list.
+Choose a guide in the department directory, pick a task and open a real screen. Follow the
+Applications link for the longer tour.
 
 | Department | Example to show | Destination |
 | --- | --- | --- |
@@ -97,7 +94,7 @@ stamp and a plans link. These are the full first-release descriptions.
 - **IronStone HOME — Coming soon.** Household applications built around everyday life at home.
 - **IronStone THREE — Coming soon.** A 3D way to explore business applications.
 
-Both ship as plan files only. Link to the files once available. Repeat this treatment wherever
+Both ship as plans only. Link directly to each design. Repeat this treatment wherever
 either appears, including a release contents list.
 
 ### 4. Follow an order through Ziziwork Industries
@@ -122,7 +119,7 @@ shared Mantle records and services. **Machinery** shows the runtime, database an
 with links to open source credits. Keep the same sections open as readers select a panel or use
 the previous and next controls.
 
-### 5. De-Everything. Cut all the cords.
+### 5. Cut the cords. Well, hide them all in one cabinet.
 
 Follow the order's conversation, attachments, appointment and invoice back to their shared records.
 Let visitors trace where files, calendars, communication, code hosting and AI can run. Show which
@@ -205,9 +202,10 @@ Applications tours, the Shop preview on Get MR Moqui and the open source example
 
 ## Moqui Java and existing links
 
-Move the existing site's pages, theme, artwork, viewer and supporting materials under `/java/`
-with `git mv`. Keep the move easy to review separately from link and routing edits. Leave the domain,
-hosting configuration and shared schema endpoint at the root.
+The existing site’s pages, theme, artwork and viewer now live under `/java/`. Keep the domain,
+hosting configuration and shared schema endpoint at the root. An ordinary missing page shows
+the filing cabinet and links to both editions. The 404 fallback loads the Java viewer and its
+CDN dependencies only for wiki routes.
 
 - Update root-relative navigation, assets, viewer requests, wiki links and import destinations.
   Retain a visible MR Moqui link on the Java site and link both ways from the migration guide.

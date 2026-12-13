@@ -124,6 +124,7 @@
             '<li><a href="/java/mantle.html">Business Artifacts</a></li>' +
             '<li><a href="/java/applications.html">Applications</a></li>' +
             '<li><a href="/java/docs/">Documentation</a></li>' +
+            '<li><a href="/docs/#migration">Moving to MR Moqui</a></li>' +
           "</ul></div>" +
           "<div><h2>Community</h2><ul>" +
             '<li><a href="https://forum.moqui.org/?utm_source=moqui.org" target="_blank" rel="noopener noreferrer">Forum</a></li>' +

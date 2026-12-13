@@ -80,7 +80,23 @@ main code { font: 650 0.91em/1.4 Mono, monospace; overflow-wrap: anywhere; }
 .lettering:not([fill]) { fill: var(--ink); }
 .bulb { fill: var(--lamp, #687874); }
 .signals use { stroke: var(--wire, #819590); }
+.motion { display: none; }
 @media (prefers-reduced-motion: no-preference) {
+  .motion {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    font: var(--mono);
+    cursor: pointer;
+  }
+  .motion input {
+    margin: 0;
+    width: 1.1rem;
+    height: 1.1rem;
+    cursor: pointer;
+    accent-color: var(--teal);
+  }
   .console:has([value="browser"]:checked) .signals .browser,
   .console:has([value="terminal"]:checked) .signals .terminal,
   .console:has([value="pdf"]:checked) .signals .pdf {
@@ -88,6 +104,9 @@ main code { font: 650 0.91em/1.4 Mono, monospace; overflow-wrap: anywhere; }
     animation: transmit 0.85s linear infinite;
   }
   .spool { transform-origin: 0 0; animation: turn 14s linear infinite; }
+  .console:has(.motion input:checked) .diagram :is(.spool, .signals use) {
+    animation-play-state: paused;
+  }
 }
 @keyframes transmit { to { stroke-dashoffset: 24; } }
 @keyframes turn { to { transform: rotate(1turn); } }

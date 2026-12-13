@@ -27,22 +27,18 @@ and surroundings original. The people in this office take their jobs very seriou
 
 ### The opening illustration
 
-Draw a wide SVG cutaway of the office. A wall of cabinets carries labels a visitor can understand
-at a glance. A reel turns by Sales, a pneumatic tube bends toward Shipping, and Accounting has a
-line printer with a truly inadvisable paper supply. A few illuminated routes make the relationships
-legible even in the still drawing.
+Keep the wall of 1970s cabinets and the operator in the opening illustration. The new
+control panel is a tiny modern phone in a bolted cradle. It should look as official as
+a facilities upgrade can look when the entire office runs on one orange cord.
 
-1. Give the cabinets scale with people, desks and a rolling ladder. Let the eye travel across them
-   to a conspicuously large connector at the foot of the installation.
-2. Draw **one continuous cord** from that connector to the **bottom center of a tiny modern phone**
-   sitting on a desk. Leave clear paper around the cord. All other diagram lines end inside the
-   installation. A finger should be able to trace the joke.
-3. Draw the phone face up, with a recognizable rounded silhouette, narrow bezel, speaker and camera
-   cutouts, and a separate clipped display area. The display shows the Moqui emblem and a small
-   activity indicator. A pulse starts here and travels up the cord. The entire office springs to life.
-4. Give the phone a modest drafting callout, *Central computing facility. Actual size varies.*
-   Selecting it opens the package measurements. On narrow screens recompose the drawing vertically
-   with the phone below the machinery. Keep the connection visible at every width.
+1. Keep the rounded phone, speaker and camera cutouts visible. Put the original Moqui
+   emblem on the display, with its shape and colors intact.
+2. Run **one continuous cord** from the bottom of the phone to the cabinet. Leave clear
+   paper around the loop so visitors can trace it even at phone width.
+3. Use a short SVG pulse over the still artwork to light up the office. Leave the
+   illustration still when the visitor prefers reduced motion.
+4. Label the phone *Central computing facility*. Link the illustration to the platform
+   and measurements on Get MR Moqui.
 
 The phone is a visual joke about scale. Describe supported server platforms and the Android client
 accurately in the download material. Save the phone-as-server demonstration for the day someone
@@ -52,7 +48,7 @@ actually runs it.
 
 | Element | Direction |
 | --- | --- |
-| Identity | Keep the angular Moqui emblem recognizable. Pair it with a bold MR Moqui wordmark fit for a cabinet nameplate. |
+| Identity | Keep the original Moqui emblem’s shape and colors. Pair it with a bold MR Moqui wordmark fit for a cabinet nameplate. |
 | Paper and ink | Warm ivory stock, very dark blue-black ink, industrial teal and blue. Use rust orange for primary actions and mustard for highlights. Reserve clear space around type. |
 | Type | A confident, wide display face for headlines, highly legible sans serif for reading, and tabular or monospaced type for part numbers, measurements and figure captions. |
 | Drawing | Consistent dark outlines, limited flat colors, occasional offset print or halftone shadows. Use numbered leaders and sectional views where they explain a relationship. |
@@ -66,7 +62,7 @@ see a concertina of paper unfold over MR Marble's shoes. He is already reading t
 For the warehouse, a spring-loaded arm can deliver a surprisingly small box with a single *KA-CHUNK*.
 Save the big visual punch lines for deliberate interactions. Leave enough stillness to read.
 
-Use a common SVG drawing style and reusable parts for the hero, department details and system diagram.
+Use the same ink, paper and lettering across the WebP illustrations and SVG diagrams.
 Make the diagrams work as still illustrations with ordinary text and links. Give each meaningful
 control a keyboard and touch equivalent, visible focus and a descriptive name. Respect reduced motion,
 let people pause repeating motion and avoid flashing or automatic sound. Keep the important text in
@@ -95,9 +91,9 @@ Draw the history as a service record starting in 2001 with The Open for Business
 at ofbiz.org, now Apache OFBiz. Carry the record through Moqui Java and MR Moqui. Give the
 “25,000 mistakes” estimate a suitably official rubber stamp.
 
-**HOME and THREE each get a prominent “Coming soon” emblem.** Draw two plans pinned to a drafting
-board. At the first release each gets a name, one line of intent and a link to the available plan
-files. Keep both out of working department tours, package feature totals and demo invitations.
+**HOME and THREE each get a prominent “Coming soon” emblem.** Each gets a name, one line of
+intent and a link to its plan. The proposed drafting board can show the two plans pinned side by
+side. Keep both out of working department tours, package feature totals and demo invitations.
 
 ## The other half of the exhibition is a shop
 
@@ -109,10 +105,9 @@ life. The website shows the machinery. The shop sells the gadgets.
 ### An example spread
 
 Give a featured desk gadget a handsome three-quarter product illustration, a model number, a
-straight-faced benefit and an exploded view. A *Pneumatic Interoffice Memo Express* could come
-with an optional return tube. Carry the gag into a related consumable, a spare part and an ordinary
-office item for scale. These are proposed demo products. Keep compatibility with the existing demo
-records and scenarios when choosing the final assortment.
+straight-faced benefit and an exploded view. The *Pneumatic Memo Express* has an
+optional return tube. The catalog also carries capsules and the replacement air filter from
+Bob’s order. Keep the demo products compatible with the existing records and scenarios.
 
 - **Storefront and categories** should look stocked. Compose a hero offer, distinct departments,
   consistent thumbnail art and enough products to exercise browsing, search and filtering.
