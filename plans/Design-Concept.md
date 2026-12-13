@@ -84,7 +84,7 @@ Use ordinary business language for navigation, prices, installation, permissions
 | MR PASS | Public representative of the Public Application Software Suite. The same impeccable service at the shop counter, forum and supplier window. |
 | MR Marble | Veteran ERP operator. “I was finished while you were looking for the mouse.” Show him at a terminal beside a colleague using BOSS on the same record. |
 | Mantle | Draw the shared business data and services as the physical foundation beneath the office. An inspection hatch reveals what the applications share. |
-| MR L10N | Mr Lion changes the signs, forms and labels. Let visitors see the same sample in English, Spanish and Simplified Chinese where translations are available. |
+| MR L10N | Mr Lion changes the signs, forms and labels. Show the same sample in selected global languages as packs become available. Spanish and Simplified Chinese are the first technical examples. More locales are planned before 0.1.0, including for users in Europe, the Middle East and India. |
 
 Use *Modern Rust Multi-Organizational Query-User Interface* once, as a knowingly retrospective
 expansion of MR Moqui. The small print can read *Everything between the query and the user.*

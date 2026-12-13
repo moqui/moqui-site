@@ -4,39 +4,254 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Applications · MR Moqui</title>
+  <meta name="description" content="Tour MR Moqui at Ziziwork Industries. Follow an order through Comms, CalcGrid, IronStone BOSS, Marble ERP and the public side of the business in IronStone PASS.">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/applications/tour.css">
   <script src="/assets/site.js" defer></script>
+  <script src="/applications/tour.js" defer></script>
 </head>
-<body>
+<body id="top">
 <header><a href="/">MR Moqui</a> · <a href="/java/">Moqui Java</a></header>
-<main id="main" class="page wrap spread">
-  <p class="label"><i></i>The office directory</p>
-  <h1>Applications</h1>
-  <p>Start with a job. The same customer, order or item can appear in several applications, with a different view for each person doing the work.</p>
-  <a class="button" href="/#office">See the screens →</a>
-  <h2>IronStone BOSS</h2>
-  <p>The Business OS Suite has 16 apps. One person can handle sales, purchasing and the books. A larger team can divide the work by role.</p>
-  <ul>
-    <li>Commons and Comms bring together your calendar, contacts, files, notes, mail, chat and calls.</li>
-    <li>Sales, Marketing, Customer Service and Commerce cover the customer relationship from first contact through returns.</li>
-    <li>Products, Purchasing, Warehouse, Manufacturing and Maintenance manage what you buy, make and ship.</li>
-    <li>Accounting, People, Projects, Insights and Admin cover the books, the team and the system itself.</li>
-  </ul>
-  <a href="https://github.com/moqui/mr-boss">Explore BOSS and its designs ↗</a>
-  <img loading="lazy" src="/assets/screens/projects-home.png" alt="The Projects home screen in BOSS">
-  <h2>IronStone PASS</h2>
-  <p>The Public Application Software Suite faces out. A customer can place an order in Shop, accept a quote, pay an invoice or open a case. Suppliers can acknowledge orders. Forum hosts public conversations and Smithy hosts code.</p>
-  <p><a href="/#order">Follow an order</a> · <a href="https://github.com/moqui/mr-pass#get-it-and-try-it">Try the Shop demo locally ↗</a></p>
-  <img loading="lazy" src="/assets/screens/smithy-repository.png" alt="A Git repository in Smithy">
-  <h2>Marble ERP and Mantle</h2>
-  <p><a href="https://github.com/moqui/mr-marble">Marble ERP</a> puts records and keyboard commands in one compact app. Use it alongside BOSS or on its own. Both rely on <a href="https://github.com/moqui/mr-mantle">Mantle</a> for the data model and business rules.</p>
-  <h2>Language packs</h2>
-  <p><a href="https://github.com/moqui/mr-l10n">MR L10N</a> supplies Spanish and Simplified Chinese translations. Coverage changes as screens evolve.</p>
-  <h2>On the drawing board</h2>
-  <p><strong class="stamp">Coming soon</strong> IronStone HOME for households. Plans only.</p>
-  <p><strong class="stamp">Coming soon</strong> IronStone THREE for 3D business applications. Plans only.</p>
+<main id="main">
+  <div class="wrap directory">
+    <div>
+      <p class="label"><i></i> Applications / Guided tour</p>
+      <h1>A day at <br><em>Ziziwork.</em></h1>
+      <p>Grab a visitor’s badge. We’ll follow Bob’s shipping question from the inbox to the loading dock, then stop by the <a href="#workshop">software workshop</a> on the way out.</p>
+    </div>
+    <nav class="guides" aria-label="Jump to a department">
+      <a href="#office">
+        <img src="/assets/moqui.webp" width="560" height="560" alt="">
+        <span class="nameplate">MR Moqui</span>
+        Office ↓
+      </a>
+      <a href="#boss">
+        <img src="/assets/boss.webp" width="480" height="480" alt="">
+        <span class="nameplate">MR BOSS</span>
+        Sales ↓
+      </a>
+      <a href="#marble" data-guide="marble">
+        <img src="/assets/marble.webp" width="480" height="480" alt="">
+        <span class="nameplate">MR Marble</span>
+        Audit ↓
+      </a>
+      <a href="#pass">
+        <img src="/assets/pass.webp" width="480" height="480" alt="">
+        <span class="nameplate">MR PASS</span>
+        Shop ↓
+      </a>
+    </nav>
+  </div>
+
+  <nav class="outline" aria-label="Tour chapters">
+    <div class="wrap">
+      <a href="#office">Office</a>
+      <a href="#boss">BOSS</a>
+      <a href="#marble">Marble</a>
+      <a href="#pass">PASS</a>
+      <a href="#workshop" aria-label="Software workshop"><span>Workshop</span><span>Dev</span></a>
+      <a href="#languages" aria-label="Language packs / MR L10N"><span>Languages</span><span>L10N</span></a>
+      <a href="#top" aria-label="Back to top">↑<span> Top</span></a>
+    </div>
+  </nav>
+
+  <section id="office" class="chapter lab" aria-labelledby="office-title">
+    <div class="wrap">
+      <p class="label">01 / MR Moqui · The office</p>
+      <h2 id="office-title">“Can it go out before the 15th?”</h2>
+      <p class="intro-copy">Bob Acme just sent next quarter’s purchase order. He’d like the first shipment early. Let’s check with dispatch before we say yes.</p>
+      <div class="walk">
+        <ol>
+          <li>
+            <h3>Pick up the thread</h3>
+            <p>Open Bob’s email in Comms. The whole conversation is here, from the original quantities to John’s reply confirming prices. Now for a word with the crew at Dock 2.</p>
+            <a href="/assets/screens/comms-inbox.png"><img width="1440" height="810" src="/assets/screens/comms-inbox.png" alt="Comms inbox with Bob’s quarterly order and his question about the 15th"></a>
+          </li>
+          <li>
+            <h3>Find Bob in B4</h3>
+            <p>Dispatch shares a CalcGrid sheet for Dock 2. In row 4, Bob is the contact for order <b>55401</b>. One Picker Bot 2000, one packed, zero left to pack. Ready is good. Shipped would be better.</p>
+            <a href="/assets/screens/calcgrid-together.png"><img loading="lazy" width="1440" height="810" src="/assets/screens/calcgrid-together.png" alt="CalcGrid dispatch sheet with Bob selected in cell B4 and the Picker Bot row at 100% ready"></a>
+          </li>
+        </ol>
+      </div>
+      <p class="handoff">Take order 55401 to <a href="#boss">the sales desk ↓</a></p>
+    </div>
+  </section>
+
+  <section id="boss" class="chapter warm" aria-labelledby="boss-title">
+    <div class="wrap">
+      <p class="label">02 / IronStone BOSS · Business OS Suite</p>
+      <h2 id="boss-title">“I’ll put you through to Sales.”</h2>
+      <p class="intro-copy">In a small office, that might mean turning your chair around. BOSS has 16 apps. Here’s how one person can cover the phones, sales and the books.</p>
+      <div class="walk">
+        <ol>
+          <li>
+            <h3>Check today’s calls</h3>
+            <p>Commons puts calls, meetings and tasks on today’s schedule. We already owe Bob a call about the shared calendar. Let’s have his shipping date handy when we ring.</p>
+            <a href="/assets/screens/commons-home.png"><img loading="lazy" width="1440" height="810" src="/assets/screens/commons-home.png" alt="Commons home with today’s tasks, meetings and a call to Bob Acme"></a>
+          </li>
+          <li>
+            <h3>Change hats</h3>
+            <p>Open the app list and head for Sales. The same menu takes you to Warehouse and Accounting. In a bigger office, each team starts in its own app.</p>
+            <a href="/assets/screens/app-list.png"><img loading="lazy" width="1440" height="810" src="/assets/screens/app-list.png" alt="BOSS app list with 16 apps grouped by department and other available applications below"></a>
+          </li>
+          <li>
+            <h3>Search the order queue</h3>
+            <p>The queue separates orders waiting for approval, fulfillment and invoicing. Look for <b>55401</b> under Recent. Joe Q Public is the customer on the order. Bob is our dispatch contact.</p>
+            <a href="/assets/screens/boss-orders.png"><img loading="lazy" width="1440" height="810" src="/assets/screens/boss-orders.png" alt="Sales order queue showing Joe Q Public’s completed order 55401"></a>
+          </li>
+          <li>
+            <h3>Get a shipment number</h3>
+            <p>There’s the Picker Bot. Under Fulfillment, shipment <b>55401</b> says <b>Shipped</b>. The order also links to an invoice. Accounting can pick up the trail right here.</p>
+            <a href="/assets/screens/boss-order.png"><img loading="lazy" width="1440" height="810" src="/assets/screens/boss-order.png" alt="Order 55401 with the Picker Bot, paid invoice and shipped fulfillment record"></a>
+          </li>
+          <li>
+            <h3>Balance the invoice</h3>
+            <p>Invoice 55401 shows $9,000 billed and $9,000 applied. The unpaid balance is zero. Save the follow-up call for someone who still owes us money.</p>
+            <a href="/assets/screens/boss-invoice.png"><img loading="lazy" width="1440" height="810" src="/assets/screens/boss-invoice.png" alt="BOSS Accounting showing invoice 55401 with a zero unpaid balance"></a>
+          </li>
+          <li>
+            <h3>Check the next item</h3>
+            <p>Before we leave, Warehouse has a question of its own. Asset <b>55400</b> is a different product. There are 297 on the shelf, but Sales can only promise 87. Where did the other 210 go?</p>
+            <a href="/assets/screens/boss-asset.png"><img loading="lazy" width="1440" height="810" src="/assets/screens/boss-asset.png" alt="Warehouse ledger for Demo Product One-One with 297 on hand and 87 available to promise"></a>
+          </li>
+        </ol>
+      </div>
+      <details class="directory-list">
+        <summary>All 16 BOSS apps</summary>
+        <dl>
+          <dt>Office</dt><dd>Commons and Comms cover calendars, files, contacts, notes, email, chat and calls.</dd>
+          <dt>Customers</dt><dd>Marketing, Sales, Commerce and Customer Service take a customer from first contact through checkout and returns.</dd>
+          <dt>Operations</dt><dd>Products, Purchasing, Warehouse, Manufacturing and Maintenance cover what you buy, make, store, ship and repair.</dd>
+          <dt>Business</dt><dd>Accounting, People and Projects track money, staffing, schedules and billable work.</dd>
+          <dt>Management</dt><dd>Insights and Admin handle reports, alerts, access and system settings.</dd>
+        </dl>
+        <a href="https://github.com/moqui/mr-boss#the-apps">BOSS designs and implementation notes ↗</a>
+      </details>
+      <p class="handoff">Two numbers to take to <a href="#marble">MR Marble ↓</a></p>
+    </div>
+  </section>
+
+  <section id="marble" class="chapter terminal" aria-labelledby="marble-title">
+    <div class="wrap">
+      <p class="label">03 / Marble ERP · Records desk</p>
+      <h2 id="marble-title">“Just give me the numbers.”</h2>
+      <p class="intro-copy">MR Marble has the same <a href="https://github.com/moqui/mr-mantle">Mantle records and business rules</a> as BOSS, with a keyboard shortcut for practically everything. You can run <a href="https://github.com/moqui/mr-marble">Marble ERP</a> on its own or alongside BOSS.</p>
+      <div class="walk">
+        <ol>
+          <li>
+            <h3>Trace shipment 55401</h3>
+            <p>Read the status history from top to bottom. Picked, packed and shipped on December 13. Call Bob back. The Picker Bot beat the deadline by two days.</p>
+            <a href="/assets/screens/marble-shipment.png"><img loading="lazy" width="1440" height="810" src="/assets/screens/marble-shipment.png" alt="Marble shipment history showing the Picker Bot shipped on December 13"></a>
+          </li>
+          <li>
+            <h3>Compare invoice 55401</h3>
+            <p>Here’s that same $9,000 invoice in green. The order, shipment, payment status and line item fit on one screen. The PDF is a keystroke away.</p>
+            <a href="/assets/screens/marble-invoice.png"><img loading="lazy" width="1440" height="810" src="/assets/screens/marble-invoice.png" alt="Marble invoice 55401 showing Payment Received and links to its order and shipment"></a>
+          </li>
+          <li>
+            <h3>Account for the missing 210</h3>
+            <p>Read asset 55400 from the bottom up. A receipt brought in 400. Shipments reduced stock to 297. Reservations set aside another 210 for orders, leaving 87 to sell. All present and accounted for.</p>
+            <a href="/assets/screens/marble-stock.png"><img loading="lazy" width="1440" height="810" src="/assets/screens/marble-stock.png" alt="Asset 55400 history with separate changes in quantity on hand and available to promise"></a>
+          </li>
+          <li>
+            <h3>Cross over to Purchasing</h3>
+            <p>Who supplied the stock? The dashboard groups work by customers, internal operations and suppliers. Recent records include the asset we just checked and the payment to Ziddleman &amp; Sons.</p>
+            <a href="/assets/screens/marble-dashboard.png"><img loading="lazy" width="1440" height="810" src="/assets/screens/marble-dashboard.png" alt="Marble dashboard with recent records above customer, internal and supplier activities"></a>
+          </li>
+          <li>
+            <h3>Find a purchase order</h3>
+            <p>Sales and purchase orders share one search. Choose <b>PO to bill</b> to find purchases awaiting a bill, or enter the order number when you already know it.</p>
+            <a href="/assets/screens/marble-orders.png"><img loading="lazy" width="1440" height="810" src="/assets/screens/marble-orders.png" alt="Marble order search with sales and purchase queues, filters and keyboard actions"></a>
+          </li>
+          <li>
+            <h3>Follow the money out</h3>
+            <p>Payment 55400 went to Ziddleman &amp; Sons. All $24,000 went toward the supplier’s bill. The order and invoice links sit beside the amount, ready for the next question.</p>
+            <a href="/assets/screens/marble-payment.png"><img loading="lazy" width="1440" height="810" src="/assets/screens/marble-payment.png" alt="Supplier payment 55400 with $24,000 applied and nothing left unapplied"></a>
+          </li>
+        </ol>
+      </div>
+      <p class="handoff">What do customers see? <a href="#pass">Open the shop ↓</a></p>
+    </div>
+  </section>
+
+  <section id="pass" class="chapter counter" aria-labelledby="pass-title">
+    <div class="wrap">
+      <p class="label">04 / IronStone PASS · Public Application Software Suite</p>
+      <h2 id="pass-title">“Yes, we have it in stock.”</h2>
+      <p class="intro-copy">The warehouse counts 297 and Sales sees 87 available. A shopper looking at Demo Product One-One only needs two words. <b>In stock.</b></p>
+      <div class="walk">
+        <ol>
+          <li>
+            <h3>Take the customer’s side</h3>
+            <p>In Shop, choose a quantity, add it to the cart and check out. Staff manage the catalog and orders in BOSS Commerce. Customers come back through PASS to check delivery or pay an invoice.</p>
+            <a href="/assets/screens/shop-product.png"><img loading="lazy" width="1280" height="800" src="/assets/screens/shop-product.png" alt="Ziziwork Retail Store page for Demo Product One-One showing its price, stock status and cart"></a>
+          </li>
+        </ol>
+        <div class="portals">
+          <p>PASS also gives customers a place to accept quotes and open support cases. Suppliers can acknowledge purchase orders, and the community can talk in Forum.</p>
+          <a href="https://github.com/moqui/mr-pass#get-it-and-try-it">Try Shop locally ↗</a> · <a href="/#order">Bob’s next order →</a>
+        </div>
+      </div>
+      <p class="handoff">We ship software, too. <a href="#workshop">Visit the workshop ↓</a></p>
+    </div>
+  </section>
+
+  <section id="workshop" class="chapter lab" aria-labelledby="workshop-title">
+    <div class="wrap">
+      <p class="label">05 / Software workshop</p>
+      <h2 id="workshop-title">“Could we add one little thing?”</h2>
+      <p class="intro-copy">Bob would like a shipping notice the moment a parcel leaves the dock. Suppose we want to customize the message. Here’s how the people who build the software can work in it, too.</p>
+      <div class="walk">
+        <ol>
+          <li>
+            <h3>Make time for the request</h3>
+            <p>BOSS Projects shows the support queue, work in progress and reviews waiting. Give the change an owner, plan the work and log the time it takes.</p>
+            <a href="/assets/screens/projects-home.png"><img loading="lazy" width="1280" height="800" src="/assets/screens/projects-home.png" alt="Projects home with a running support timer, upcoming work and reviews"></a>
+          </li>
+          <li>
+            <h3>Open the code</h3>
+            <p>In Dev AIDE, edit together in a browser, run tests and inspect changes before committing. Here the editor is open to <b>addons.xml</b>, the file that tells MR Moqui where to find its components.</p>
+            <a href="/assets/screens/dev-aide.png"><img loading="lazy" width="1440" height="810" src="/assets/screens/dev-aide.png" alt="Dev AIDE showing the project tree, Git controls and addons.xml"></a>
+          </li>
+          <li>
+            <h3>Hand it over for review</h3>
+            <p>PASS Smithy hosts Git repositories. Share a branch, open a merge request and check the pipeline before merging. The next message in Bob’s inbox could come straight from the loading dock.</p>
+            <a href="/assets/screens/smithy-repository.png"><img loading="lazy" width="1280" height="800" src="/assets/screens/smithy-repository.png" alt="Smithy repository with files, commits, issues and merge requests"></a>
+          </li>
+        </ol>
+      </div>
+      <p class="handoff"><a href="https://github.com/moqui/mr-moqui/blob/master/docs/tools/Dev-AIDE.md">Dev AIDE guide ↗</a> · <a href="https://github.com/moqui/mr-pass#the-apps">Smithy and the PASS apps ↗</a></p>
+    </div>
+  </section>
+
+  <section id="languages" class="wrap spread extras" aria-labelledby="languages-title">
+    <p class="label"><i></i> 06 / Language packs · MR L10N</p>
+    <h2 id="languages-title">Same invoice. Different languages.</h2>
+    <p>Change the language on your account and the labels change with it. Accounting will be relieved to hear the numbers stay put.</p>
+    <div class="translations"><span>Invoice 55401</span><span lang="es">Factura 55401</span><span lang="zh-Hans">发票 55401</span></div>
+    <p><a href="https://github.com/moqui/mr-l10n">MR L10N</a> translates labels, messages, emails and printed forms into selected global languages. We started with Spanish and Simplified Chinese to test regional variations and different writing systems. Coverage varies by app.</p>
+    <p>Before 0.1.0 we plan to add more locales for people using Moqui in Europe, the Middle East, India and beyond. French, Arabic and Hindi are a few possibilities. The list is still open.</p>
+    <div class="plans">
+      <p><strong>Coming soon</strong> <a href="https://github.com/moqui/mr-home/blob/master/plan/initial-design.md">IronStone HOME</a> · Household apps for everyday life. Plans only.</p>
+      <p><strong>Coming soon</strong> <a href="https://github.com/moqui/mr-three">IronStone THREE</a> · Business applications in 3D. Plans only.</p>
+    </div>
+    <a class="button orange" href="/get/">Try the development preview <span>→</span></a>
+  </section>
 </main>
-<footer><a href="/">MR Moqui</a></footer>
+<dialog id="reader" aria-labelledby="reader-title">
+  <div class="reader-controls">
+    <output id="reader-title"></output>
+    <button type="button" aria-label="Previous screenshot">←</button>
+    <button type="button" aria-label="Next screenshot">→</button>
+    <button type="button">Actual size</button>
+    <button type="button">Close ×</button>
+  </div>
+  <div class="viewport" tabindex="0" role="region" aria-label="Screenshot">
+    <img alt="">
+  </div>
+</dialog>
+<footer><a href="/java/">Moqui Java</a></footer>
 </body>
 </html>

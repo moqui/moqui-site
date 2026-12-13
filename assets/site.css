@@ -699,6 +699,15 @@ figcaption {
   font-size: 1rem;
   margin-top: 1rem;
 }
+.office-languages {
+  max-width: 78ch;
+  margin-top: 2rem;
+  text-wrap: pretty;
+}
+.office-languages a {
+  color: var(--teal);
+  font-weight: 750;
+}
 .plans {
   margin-top: 3.5rem;
   border-top: var(--rule);

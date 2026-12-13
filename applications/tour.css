@@ -1,0 +1,396 @@
+/* The guides double as the department index. */
+.directory {
+  display: grid;
+  grid-template-columns: 40% 55%;
+  gap: 5%;
+  align-items: center;
+  padding-block: clamp(2.5rem, 4.6vw, 4.8rem);
+}
+.directory h1 { font-size: clamp(3.2rem, 6.1vw, 5.7rem); }
+.directory h1 + p {
+  margin-top: 1rem;
+  max-width: 43ch;
+  text-wrap: pretty;
+}
+.directory p a,
+.extras a:not(.button) {
+  color: var(--teal);
+  font-weight: 700;
+}
+.directory .guides {
+  display: grid;
+  margin: 0;
+  gap: 2%;
+  max-width: 48rem;
+}
+.directory .guides a {
+  font: var(--mono);
+  color: var(--teal);
+}
+.directory .nameplate {
+  color: var(--ink);
+  font-size: clamp(1.03rem, 1.45vw, 1.36rem);
+  margin-bottom: 0.7rem;
+}
+
+/* After the illustrated directory scrolls away, keep the chapter tabs in reach. */
+:root {
+  --outline-height: 3rem;
+  scroll-padding-top: var(--outline-height);
+}
+.outline {
+  visibility: hidden;
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 3;
+  height: var(--outline-height);
+  background: var(--paper);
+  border-bottom: var(--rule);
+}
+.outline.visible { visibility: visible; }
+.outline .wrap {
+  display: flex;
+  height: 100%;
+  counter-reset: chapter;
+  overflow-x: auto;
+}
+.outline a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42rem;
+  padding-inline: clamp(0.65rem, 1.35vw, 1.4rem);
+  font-size: 1rem;
+  white-space: nowrap;
+  outline-offset: -4px;
+}
+.outline a:not(:last-child)::before {
+  counter-increment: chapter;
+  content: counter(chapter, decimal-leading-zero);
+  font: var(--mono);
+  color: var(--teal);
+}
+.outline a:last-child {
+  margin-left: auto;
+  background: var(--yellow);
+  border-inline: var(--rule);
+}
+.outline a span + span { display: none; }
+.outline a:not(.button):is(:hover, [aria-current]) {
+  background: var(--ink);
+  color: var(--paper);
+  text-decoration: none;
+}
+.outline a:is(:hover, [aria-current])::before { color: var(--yellow); }
+@media (max-width: 960px) {
+  .outline .wrap { width: 100%; }
+  .outline a { flex: auto; padding-inline: 0.35rem; }
+  .outline a:not(:last-child)::before { display: none; }
+}
+@media (max-width: 620px) {
+  .outline a { font-size: clamp(0.78rem, 3.5vw, 0.95rem); padding-inline: 0.2rem; }
+  .outline a span:first-child { display: none; }
+  .outline a span + span { display: inline; }
+  .outline a:last-child { font-size: 1.25rem; min-width: 2.5rem; border-right: 0; }
+}
+
+/* Borrow the palettes of Lab, Warm, Green Screen and the public storefront. */
+.chapter {
+  color: var(--text);
+  background: var(--surface);
+  border-top: 5px solid var(--trim);
+  padding-block: clamp(2.4rem, 4.2vw, 4rem);
+}
+.lab {
+  --surface: #171520;
+  --text: #faf5ff;
+  --accent: #66e2ed;
+  --trim: #f04bac;
+  --panel: #292435;
+  border-image: linear-gradient(90deg, #fb0062, #bd54ec 45%, #21e2de) 1;
+}
+.warm {
+  --surface: #f6ecdd;
+  --text: #342318;
+  --accent: #864008;
+  --trim: #ad5d20;
+  --panel: #fffbf4;
+}
+.terminal {
+  --surface: #06130b;
+  --text: #e0f5e5;
+  --accent: #71f6a1;
+  --trim: #31dc70;
+  --panel: #10291b;
+}
+.counter {
+  --surface: #f4f8fa;
+  --text: #142c42;
+  --accent: #065580;
+  --trim: #217193;
+  --panel: white;
+  border-image: repeating-linear-gradient(115deg, #217193 0 24px, #fff 24px 48px) 10;
+  border-width: 10px;
+}
+.chapter .label {
+  color: var(--accent);
+  margin-bottom: 0.85rem;
+}
+.chapter .label::before {
+  content: '';
+  height: 0.68rem;
+  width: 0.68rem;
+  border-radius: 50%;
+  background: var(--trim);
+  flex-shrink: 0;
+}
+.chapter h2,
+.extras h2 {
+  font-size: clamp(2rem, 3.5vw, 3.4rem);
+  line-height: 1.06;
+}
+.terminal :is(h2, h3) {
+  font-family: Mono, monospace;
+  color: var(--accent);
+}
+.terminal h2::before { content: '> '; }
+.terminal h2::after { content: '_'; }
+.intro-copy {
+  margin-top: 0.95rem;
+  max-width: 75ch;
+  text-wrap: pretty;
+}
+.chapter a {
+  color: var(--accent);
+  font-weight: 700;
+}
+.walk { margin-block: 1.8rem; }
+.walk ol {
+  counter-reset: screen;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.walk li {
+  counter-increment: screen;
+  position: relative;
+  padding: 1.2rem 0;
+  border-top: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.walk h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  font-size: clamp(1.15rem, 1.55vw, 1.45rem);
+  line-height: 1.2;
+}
+.walk h3::before {
+  content: counter(screen, decimal-leading-zero) ' /';
+  white-space: nowrap;
+  font: var(--mono);
+  color: var(--accent);
+}
+.walk li p,
+.portals {
+  font-size: clamp(1.03rem, 1.23vw, 1.14rem);
+  line-height: 1.42;
+  text-wrap: pretty;
+  margin-top: 0.55rem;
+}
+.portals p { margin-bottom: 0.75rem; }
+.walk img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.walk li > a,
+.monitor {
+  display: block;
+  background: var(--panel);
+  border: 1px solid var(--accent);
+  border-radius: 0.4rem;
+  overflow: hidden;
+  margin-top: 1rem;
+  cursor: zoom-in;
+}
+.walk li > a::after {
+  content: 'View full screen ↗';
+  display: block;
+  font: var(--mono);
+  padding: 0.6rem 0.9rem;
+  text-align: right;
+}
+.walk li > a:hover,
+.monitor:hover { border-color: var(--trim); }
+.handoff {
+  margin-top: 1.6rem;
+  font-size: 1.08rem;
+}
+.directory-list {
+  border-block: 1px solid var(--trim);
+  padding: 0.9rem 0;
+  font-size: 1.05rem;
+}
+.directory-list summary {
+  color: var(--accent);
+  cursor: pointer;
+  font-weight: 750;
+  font-size: 1.16rem;
+}
+.directory-list dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.65rem 1.4rem;
+  max-width: 80ch;
+}
+.directory-list dt { font-weight: 750; }
+.directory-list dd { margin: 0; }
+
+/* On a wide screen the notes and their corresponding picture travel together. */
+.walk.enhanced {
+  display: grid;
+  grid-template-columns: 34% 62%;
+  grid-template-rows: auto 1fr;
+  column-gap: 4%;
+  align-items: start;
+}
+.enhanced li {
+  padding-inline: 1rem;
+  border-left: 4px solid transparent;
+}
+.enhanced li.current {
+  border-left-color: var(--trim);
+  background: var(--panel);
+}
+.enhanced li > a { display: none; }
+.enhanced li button { text-align: left; }
+.enhanced li button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.enhanced li:is(:hover, :focus-within) h3 { color: var(--accent); }
+.enhanced .portals { padding-inline: 1rem; }
+.monitor {
+  position: sticky;
+  top: calc(var(--outline-height) + 1rem);
+  grid-area: 1 / 2 / 3;
+  width: 100%;
+  margin-top: 0;
+  border-width: 2px;
+  box-shadow: 5px 5px var(--trim);
+  color: var(--accent);
+}
+.monitor .bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.72rem 1rem;
+  font: var(--mono);
+  text-align: left;
+}
+.monitor .bar span:last-child { white-space: nowrap; }
+.monitor img {
+  background: var(--surface);
+  aspect-ratio: 16 / 9;
+  max-height: calc(100dvh - var(--outline-height) - 6rem);
+  object-fit: contain;
+}
+#pass .monitor img,
+#workshop .monitor img { aspect-ratio: 16 / 10; }
+.terminal .monitor { border-radius: 0; }
+.warm .monitor { box-shadow: 5px 5px #d8b897; }
+
+/* A full-window reader with a native-size option for the small print. */
+#reader {
+  width: min(96vw, 1550px);
+  max-width: none;
+  max-height: 96dvh;
+  padding: 0;
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--paper);
+  box-shadow: none;
+}
+#reader::backdrop { background: #080c12e8; }
+.reader-controls {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+  padding: 0.75rem;
+  font: var(--mono);
+}
+.reader-controls output { margin-right: auto; }
+.reader-controls button {
+  position: static;
+  font: inherit;
+  min-height: 2.6rem;
+  min-width: 2.6rem;
+  border: 1px solid;
+  padding-inline: 0.65rem;
+  border-radius: 0.22rem;
+}
+.reader-controls button:disabled { opacity: 0.4; cursor: default; }
+.reader-controls button:enabled:hover { background: var(--paper); color: var(--ink); }
+.viewport {
+  overflow: auto;
+  overscroll-behavior: contain;
+  max-height: 75dvh;
+}
+.viewport img {
+  display: block;
+  width: 100%;
+  max-height: 75dvh;
+  object-fit: contain;
+  cursor: zoom-in;
+  margin: auto;
+}
+.viewport.zoomed img {
+  width: auto;
+  max-height: none;
+  cursor: zoom-out;
+}
+.translations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem 1.5rem;
+  margin-top: 1.3rem;
+  font: 700 1.3rem/1.3 Mono, monospace;
+  color: var(--teal);
+}
+.extras > p:not(.label) {
+  margin-top: 1rem;
+  max-width: 78ch;
+  text-wrap: pretty;
+}
+.extras .plans { margin-block: 2rem; }
+@media (max-width: 960px) {
+  .directory {
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
+  }
+  .directory h1 br { display: none; }
+  .directory h1 + p { max-width: 64ch; }
+  .directory .guides { width: 100%; margin: auto; }
+  .directory .guides img { max-width: 8rem; }
+  .directory .nameplate { font-size: clamp(0.87rem, 3.1vw, 1.3rem); }
+  .walk li { padding-block: 1.4rem; }
+  .walk { margin-bottom: 1rem; }
+}
+@media (max-width: 600px) {
+  .directory h1 { font-size: 11vw; }
+  .directory .nameplate { width: 100%; }
+  .directory .guides { gap: 1%; }
+  .directory .guides a { font-size: 0.75rem; }
+  .chapter .label { align-items: baseline; }
+  .directory-list dl { display: block; }
+  .directory-list dd { margin: 0.15rem 0 0.6rem; }
+  .reader-controls { gap: 0.45rem; flex-wrap: wrap; }
+  .reader-controls output { flex-basis: 100%; }
+  .reader-controls button:last-child { margin-left: auto; }
+}
+@media (max-width: 430px) {
+  .directory .nameplate { word-spacing: 5em; line-height: 1.1; }
+  .reader-controls button { padding-inline: 0.4rem; }
+}
