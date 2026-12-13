@@ -565,6 +565,9 @@ dialog button {
   width: min(96%, 185px);
   height: auto;
 }
+.guides [data-guide="marble"] img {
+  scale: -1 1;
+}
 .quip {
   position: relative;
   order: -1;
