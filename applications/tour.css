@@ -262,6 +262,8 @@
   border-left-color: var(--trim);
   background: var(--panel);
 }
+/* Land a linked step under the reading line used by followStory. */
+.enhanced li[id] { scroll-margin-top: calc(min(42vh, 360px) - var(--outline-height) - 4rem); }
 .enhanced li > a { display: none; }
 .enhanced li button { text-align: left; }
 .enhanced li button::after {
@@ -528,6 +530,13 @@
   .walk { margin-bottom: 1rem; }
 }
 @media (max-width: 600px) {
+  /* Show the drawer below the app toolbar. The reader still shows the whole task. */
+  #assist img {
+    aspect-ratio: 468 / 720;
+    object-fit: cover;
+    object-position: right;
+    margin-top: calc(-100% * 51 / 468);
+  }
   .directory h1 { font-size: 11vw; }
   .directory .nameplate { width: 100%; }
   .directory .guides { gap: 1%; }

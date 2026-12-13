@@ -17,7 +17,12 @@ The Moqui Java site lives under /java/ and uses its own theme, navigation and cd
 - `assets/screens/` contains real MR Moqui screens. The office tour uses a disposable demo
   with the Mantle order-to-cash fixtures. Capture MR Moqui in Lab dark, BOSS in Warm light
   and Marble in Green Screen (Phosphor dark). The CalcGrid example uses a sample dispatch
-  workbook with Bob in B4. Keep order and invoice 55401 and stock record 55400 consistent
+  workbook with Bob in B4. For `assist-call.png`, open John Doe’s Commons task
+  `BOSS_DEMO_TODAY_CALL` at 1152 × 648 with a 566 px Assist drawer. For the phone preview
+  `assist-drawer.png`, use 1024 × 720 with a 468 px drawer. The drawer uses a scripted
+  conversation snapshot in the real client. Pip proposes adding order 55401 to
+  the title and a note to check the ship date. Leave the proposal pending.
+  Keep order and invoice 55401 and stock record 55400 consistent
   across the two ERP views. Capture PASS at 1280 × 800 with the Ziziwork Shop in light mode
   and Smithy in dark mode. Use the Office supplies category and the stocked Pneumatic Memo
   Express (MX76). The tour’s sample Git repository is `ziziwork/memo-express`, with a shipping
