@@ -271,39 +271,37 @@ nav a:not(.button):is(:hover, [aria-current]) {
   inset: 0;
   pointer-events: none;
   fill: transparent;
-}
-.signal path {
   stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cord {
   stroke-width: 10;
   fill: none;
-  stroke-dasharray: 40 760;
+  stroke-dasharray: 8 100;
 }
 .callout {
   position: absolute;
-  bottom: -3%;
-  right: 66%;
-  font: 600 clamp(0.65rem, 1vw, 0.92rem) / 1.1 Mono;
+  top: 92%;
+  right: 49%;
+  width: 49%;
+  text-align: right;
+  text-wrap: balance;
+  font: 600 clamp(0.72rem, 1vw, 0.92rem) / 1.1 Mono;
   letter-spacing: -0.025em;
-  white-space: nowrap;
+  transform-origin: top right;
   transform: rotate(-3deg);
-}
-.callout svg {
-  position: absolute;
-  left: 102%;
-  bottom: 3px;
-  width: 20%;
 }
 .machine a:hover .callout {
   text-decoration: underline;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .signal path {
+  .signal .cord {
     animation: pulse 1.6s ease-out 2;
   }
   .signal circle {
     animation: light 1.6s 0.9s 2;
   }
-  .machine a:hover path {
+  .machine a:is(:hover, :focus-visible) .cord {
     animation: replay 1.4s ease-out;
   }
 }
@@ -313,10 +311,10 @@ nav a:not(.button):is(:hover, [aria-current]) {
   }
   80% {
     stroke: #fff3a4;
-    stroke-dashoffset: -650;
+    stroke-dashoffset: -100;
   }
   100% {
-    stroke-dashoffset: -650;
+    stroke-dashoffset: -100;
     stroke: transparent;
   }
 }
@@ -326,10 +324,10 @@ nav a:not(.button):is(:hover, [aria-current]) {
   }
   80% {
     stroke: white;
-    stroke-dashoffset: -650;
+    stroke-dashoffset: -100;
   }
   100% {
-    stroke-dashoffset: -650;
+    stroke-dashoffset: -100;
     stroke: transparent;
   }
 }
@@ -1348,10 +1346,6 @@ pre {
     font-size: 1rem;
     gap: 1rem;
   }
-  .callout {
-    bottom: -6%;
-    font-size: 1vw;
-  }
   #parts {
     grid-template-columns: repeat(4, 1fr);
   }
@@ -1380,12 +1374,6 @@ pre {
   }
   .intro h1 {
     font-size: 5.15vw;
-  }
-  .callout {
-    font-size: 0.7rem;
-    white-space: normal;
-    width: 33%;
-    text-align: right;
   }
   .lead {
     font-size: 1.06rem;
@@ -1491,20 +1479,6 @@ pre {
     width: 100%;
     margin: auto;
     max-width: 530px;
-  }
-  .callout {
-    font-size: 0.72rem;
-    bottom: -11%;
-    right: 60%;
-    white-space: normal;
-    width: 40%;
-    text-align: right;
-  }
-  .callout svg {
-    width: 28px;
-    left: 100%;
-    bottom: 10px;
-    transform: rotate(-18deg);
   }
   .plate .label {
     display: block;
