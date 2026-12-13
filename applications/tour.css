@@ -124,13 +124,13 @@
   --panel: #10291b;
 }
 .counter {
-  --surface: #f4f8fa;
-  --text: #142c42;
-  --accent: #065580;
-  --trim: #217193;
-  --panel: white;
-  border-image: repeating-linear-gradient(115deg, #217193 0 24px, #fff 24px 48px) 10;
-  border-width: 10px;
+  --surface: var(--paper);
+  --text: var(--ink);
+  --accent: var(--teal);
+  --trim: var(--teal);
+  --panel: #fffdf5;
+  border-image: linear-gradient(90deg, var(--teal) 41%, var(--yellow) 41% 64%, var(--orange) 64% 84%, var(--ink) 84%) 1;
+  border-top-width: 8px;
 }
 .chapter .label {
   color: var(--accent);

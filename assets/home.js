@@ -9,7 +9,8 @@ const examples = {
   'app-list': ['Vue', 'Quasar', 'Font Awesome'],
   'calcgrid-together': ['IronCalc', 'Yrs', 'Yjs'],
   'dev-aide': ['CodeMirror', 'TypeScript', 'Oxc', 'xterm.js'],
-  'smithy-repository': ['Gitoxide', 'Similar'],
+  'smithy-repository': ['Gitoxide'],
+  'smithy-review': ['Similar'],
   'comms-inbox': ['IMAP', 'Lettre', 'mail-parser', 'mail-auth'],
   'chat-single-room': ['str0m', 'Opus-rs', 'SFrame', 'Tokio XMPP'],
   'marble-dashboard': ['PostgreSQL', 'rust_decimal', 'Jiff'],
@@ -89,7 +90,7 @@ function selectScreen(view) {
   for (const link of views) link.removeAttribute('aria-current');
   view.setAttribute('aria-current', 'true');
   screenLink.href = screenLink.firstElementChild.src = view.href;
-  screenLink.firstElementChild.alt = view.textContent;
+  screenLink.firstElementChild.alt = view.dataset.alt || view.textContent;
   document.querySelector('.tour figcaption').textContent = view.dataset.caption;
 }
 for (const link of [...guides, ...views]) {
@@ -102,7 +103,8 @@ for (const link of [...guides, ...views]) {
 }
 showAll.hidden = false;
 showAll.onclick = () => filterTour();
-const initialView = document.querySelector('.switches a:target') || views[0];
+// During deferred script execution the browser may not have set :target yet.
+const initialView = [...views].find(view => view.id && '#' + view.id === location.hash) || views[0];
 filterTour(initialView.dataset.guide);
 selectScreen(initialView);
 

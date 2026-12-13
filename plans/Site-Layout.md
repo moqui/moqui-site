@@ -196,16 +196,12 @@ search, product, variant, cart, test checkout, confirmation, account and order d
 results, unavailable stock, form errors, ordinary pages and the 404. Verify an edited theme still
 previews, publishes and restores, and that the default demo works without manual theme setup.
 
-### Next up for MR PASS
+### MR PASS tour
 
-Build the shared PASS theme in Shop first, then carry its typography, colors, navigation and
-controls through Smithy, Forum, the portals and the other PASS apps. Keep the catalog artwork
-in Shop and give each app room for its own work, especially code and diffs in Smithy.
-
-The current Shop and Smithy screenshots are placeholders. Once the theme is in place, capture
-a stocked product page and an active repository with a meaningful change to review. Refresh
-the homepage tour, Applications page and related open source examples together. Give the PASS
-screens a consistent look that is distinct from the MR Moqui, BOSS and Marble tours.
+Follow the Memo Express from the Shop catalog to a stocked product page, then into its
+Smithy repository and Bob’s review of a shipping notice change. Use the light storefront
+for the illustrations and the dark Smithy theme for code and diffs. Keep the home and
+Applications tours, the Shop preview on Get MR Moqui and the open source examples in sync.
 
 ## Moqui Java and existing links
 

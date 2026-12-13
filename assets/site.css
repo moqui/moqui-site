@@ -695,6 +695,9 @@ dialog button {
   aspect-ratio: 16/9;
   background: white;
 }
+.tour:has([data-guide="pass"][aria-current]) figure img {
+  aspect-ratio: 16 / 10;
+}
 figcaption {
   font-size: 1rem;
   margin-top: 1rem;

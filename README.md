@@ -15,7 +15,10 @@ The Moqui Java site lives under /java/ and uses its own theme, navigation and cd
   with the Mantle order-to-cash fixtures. Capture MR Moqui in Lab dark, BOSS in Warm light
   and Marble in Green Screen (Phosphor dark). The CalcGrid example uses a sample dispatch
   workbook with Bob in B4. Keep order and invoice 55401 and stock record 55400 consistent
-  across the two ERP views. The PASS screens come from the component’s docs/images.
+  across the two ERP views. Capture PASS at 1280 × 800 with the Ziziwork Shop in light mode
+  and Smithy in dark mode. Use the Office supplies category and the stocked Pneumatic Memo
+  Express (MX76). The tour’s sample Git repository is `ziziwork/memo-express`, with a shipping
+  notice change on the `shipping-notice` branch and Bob’s inline review on `src/notice.js`.
   The office, warehouse and character illustrations are generated originals, encoded as WebP.
   The bundled fonts have notices in `assets/fonts/`.
 - Refresh `xsd/mr-*.xsd` from the framework's `runtime/components/base/framework/xsd/`.
