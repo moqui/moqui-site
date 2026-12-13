@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <script>
+    // The former Java viewer also accepted query and hash routes at /docs/.
+    const query = new URLSearchParams(location.search);
+    if (query.has('p') || query.get('view') === 'all' || location.hash.startsWith('#/')) {
+      location.replace('/java/docs/' + location.search + location.hash);
+    }
+  </script>
+  <title>Documentation · MR Moqui</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/site.js" defer></script>
+</head>
+<body>
+<header><a href="/">MR Moqui</a> · <a href="/java/">Moqui Java</a></header>
+<main id="main" class="page wrap spread">
+  <p class="label"><i></i>Operator’s bookshelf</p>
+  <h1>Documentation</h1>
+  <p>Start with a local development instance or go directly to the project guides. The links below open the working documentation in the MR repositories.</p>
+  <h2>Start here</h2>
+  <p><a href="/get/">Get MR Moqui</a> · <a href="https://github.com/moqui/mr-moqui/blob/master/docs/Build-Test.md">Build and test</a> · <a href="https://github.com/moqui/mr-moqui/blob/master/docs/Run-Deploy.md">Run and deploy</a></p>
+  <h2>Use the applications</h2>
+  <p><a href="https://github.com/moqui/mr-boss#the-apps">BOSS applications</a> · <a href="https://github.com/moqui/mr-pass">PASS and Shop</a> · <a href="https://github.com/moqui/mr-marble/blob/master/docs/Codes-and-Keys.md">Marble keyboard guide</a></p>
+  <p><a href="https://github.com/moqui/mr-moqui/blob/master/docs/tools/Comms.md">Communication</a> · <a href="https://github.com/moqui/mr-moqui/blob/master/docs/ai/Assist.md">Assist</a> · <a href="https://github.com/moqui/mr-moqui/blob/master/docs/tools/Monitoring.md">Monitoring and reports</a></p>
+  <h2>Develop a component</h2>
+  <p><a href="https://github.com/moqui/mr-moqui/blob/master/docs/dev/Practices-App-Dev.md">Application development</a> · <a href="https://github.com/moqui/mr-moqui/blob/master/docs/dev/JS-Core-API.md">JavaScript API</a> · <a href="https://github.com/moqui/mr-moqui/blob/master/docs/dev/Native-Components.md">Native Rust components</a></p>
+  <h2>Coming from Moqui Java?</h2>
+  <p><a href="https://github.com/moqui/mr-moqui/blob/master/docs/dev/Moqui-Java-Migration.md">Migration notes</a> · <a href="/java/docs/">Moqui Java documentation</a> · <a href="/javadoc/">Java API</a></p>
+  <a class="button" href="https://github.com/moqui/mr-moqui/tree/master/docs">All MR guides ↗</a>
+</main>
+<footer><a href="/">MR Moqui</a></footer>
+</body>
+</html>

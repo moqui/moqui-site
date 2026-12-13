@@ -2,7 +2,25 @@
 
 Static HTML site for [moqui.org](https://www.moqui.org). Replaces the older `moqui-org` Moqui component. Hosted as a GitHub Pages site and (after cutover) fronted by Cloudflare on the apex domain.
 
-No build step. The Moqui Java site lives under /java/. Shared header and footer are injected by `/java/js/site.js`. Third-party libraries are loaded from [cdnjs](https://cdnjs.cloudflare.com), not vendored.
+No build step. The MR Moqui homepage lives at the root. Each section has its own index.html.
+The Moqui Java site lives under /java/ and uses its own theme, navigation and cdnjs libraries.
+
+## Working on the MR draft
+
+- `assets/site.js` provides shared navigation and footer, `assets/site.css` the typography and layout.
+- The 100 project links in `index.html` work without scripts. `assets/home.js` adds filtering,
+  project details, screenshot selection and an order walkthrough. The inventory is a curated
+  snapshot. Recheck the Cargo manifests, locked package metadata and webroot notices before release.
+- `assets/screens/` contains real MR Moqui screens. The office tour uses a disposable demo
+  with the Mantle order-to-cash fixtures. Capture MR Moqui in Lab dark, BOSS in Warm light
+  and Marble in Green Screen (Phosphor dark). The CalcGrid example uses a sample dispatch
+  workbook with Bob in B4. Keep order and invoice 55401 and stock record 55400 consistent
+  across the two ERP views. The PASS screens come from the component’s docs/images.
+  The office, warehouse and character illustrations are generated originals, encoded as WebP.
+  The bundled fonts have notices in `assets/fonts/`.
+- Refresh `xsd/mr-*.xsd` from the framework's `runtime/components/base/framework/xsd/`.
+  Leave Java schemas in place. Update the binary figures on the homepage and /get/ together
+  when the corresponding build measurements change.
 
 ## Local preview
 
@@ -16,7 +34,7 @@ Then open http://127.0.0.1:8080/ . `serve.py` mirrors GitHub Pages: missing exte
 
 Plain `python3 -m http.server` also works for real files, but `/docs/{space}/{page}` will not.
 
-## Layout
+## Java site and shared files
 
 | Path | Role |
 |---|---|
@@ -68,7 +86,7 @@ The viewer preserves query strings and fragments. Leave the new /docs/ landing p
 
 Do not flip the live domain until this site is reviewed.
 
-## Not in this site
+## Moqui Java scope
 
 - Full-text search (was Elasticsearch on the old site)
 - HiveMind / issue tracking / login hosted on moqui.org (use GitHub and the Forum; demos remain on demo.moqui.org)

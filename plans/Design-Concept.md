@@ -62,7 +62,7 @@ actually runs it.
 ### Motion and comic timing
 
 Use a short cause and effect. Press **Print** on an example invoice, watch the printer engage, then
-see a concertina of paper unfold over Mr Marble's shoes. He is already reading the terminal.
+see a concertina of paper unfold over MR Marble's shoes. He is already reading the terminal.
 For the warehouse, a spring-loaded arm can deliver a surprisingly small box with a single *KA-CHUNK*.
 Save the big visual punch lines for deliberate interactions. Leave enough stillness to read.
 
@@ -80,8 +80,9 @@ Use ordinary business language for navigation, prices, installation, permissions
 | Character | Job and running joke |
 | --- | --- |
 | MR BOSS | General manager of the Business OS Suite. Sixteen departments' worth of telephones on one desk. |
+| MR Moqui | Switchboard engineer connecting people, spreadsheets and software. “Bob’s on line two. And in cell B4.” |
 | MR PASS | Public representative of the Public Application Software Suite. The same impeccable service at the shop counter, forum and supplier window. |
-| Mr Marble | Veteran ERP operator. “I was finished while you were looking for the mouse.” Show him at a terminal beside a colleague using BOSS on the same record. |
+| MR Marble | Veteran ERP operator. “I was finished while you were looking for the mouse.” Show him at a terminal beside a colleague using BOSS on the same record. |
 | Mantle | Draw the shared business data and services as the physical foundation beneath the office. An inspection hatch reveals what the applications share. |
 | MR L10N | Mr Lion changes the signs, forms and labels. Let visitors see the same sample in English, Spanish and Simplified Chinese where translations are available. |
 

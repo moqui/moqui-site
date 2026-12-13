@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Get MR Moqui · MR Moqui</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/site.js" defer></script>
+</head>
+<body>
+<header><a href="/">MR Moqui</a> · <a href="/java/">Moqui Java</a></header>
+<main id="main" class="page wrap spread">
+  <p class="label"><i></i>Development preview</p>
+  <h1>Get MR Moqui</h1>
+  <p><strong>Before 0.1.0, use a development machine and demo data only.</strong> Keep it off the public internet. Don’t enter real credentials or business records. Storage can change between builds without migrations.</p>
+  <a class="button" href="https://github.com/moqui/mr-moqui">Get the source ↗</a>
+  <h2>Try it locally</h2>
+  <p>Follow the <a href="https://github.com/moqui/mr-moqui#quick-start">quick start</a> for the Rust toolchain, Node, Git and platform requirements. These commands build the framework and applications on macOS or Linux. Windows users can use <code>moq.cmd</code>.</p>
+  <pre><code>git clone https://github.com/moqui/mr-moqui.git
+cd mr-moqui
+./moq component-get apps
+./moq build
+./moq load
+./moq run</code></pre>
+  <p>See the quick start for local HTTPS certificate setup and the demo login. The public Shop has its <a href="https://github.com/moqui/mr-pass#get-it-and-try-it">own local demo instructions</a>.</p>
+  <h2 id="size">About that little phone</h2>
+  <p>The phone in the illustration is a sight gag. The server targets Linux, macOS and Windows. Android has a client.</p>
+  <p>The project’s December 9, 2026 Linux x86_64 measurement for the Maximal server with development tools was <strong>195.9 MiB stripped</strong> or <strong>86.5 MiB gzipped</strong>. These numbers cover the server executable alone. A full application archive, helper programs, models and the source tree have different sizes.</p>
+  <p><a href="https://github.com/moqui/mr-moqui/blob/master/docs/Build-Test.md#the-ml-helpers">Build measurements ↗</a> · <a href="https://github.com/moqui/mr-moqui/blob/master/docs/Build-Test.md#packages">Compare packages ↗</a></p>
+</main>
+<footer><a href="/">MR Moqui</a></footer>
+</body>
+</html>

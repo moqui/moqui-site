@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MR Moqui · Open source business applications</title>
+  <meta name="description" content="Explore MR Moqui, a Rust framework and open source applications for business, commerce, communication and development.">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="preload" href="/assets/fonts/archivo-black.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="/assets/site.js" defer></script>
+  <script src="/assets/home.js" defer></script>
+</head>
+<body>
+<header><a href="/get/">Get MR Moqui</a> · <a href="/java/">Moqui Java</a></header>
+<main id="main">
+  <section class="wrap intro">
+    <div>
+      <p class="label"><i></i> Open source business software</p>
+      <h1>Run the shop.<br>Run the office.<br><em>Run it yourself.</em></h1>
+      <p class="lead">From orders and accounting to email, video calls and code hosting. MR Moqui brings it all together in one system built with Rust and JavaScript.</p>
+      <div class="actions">
+        <a class="button orange" href="#office">Explore the office <span>↓</span></a>
+        <a href="https://github.com/moqui/mr-moqui" class="source"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg> View source</a>
+      </div>
+    </div>
+    <figure class="machine">
+      <a href="/get/#size" aria-label="Central computing facility. Check the actual server size and requirements">
+        <img class="art" src="/assets/office.webp" width="1536" height="1024" fetchpriority="high" alt="A jubilant operator starts a wall of reel-to-reel computers. A single orange cord runs the whole contraption from a tiny phone.">
+        <svg class="signal" viewBox="0 0 1536 1024" aria-hidden="true">
+          <path d="M806 991 Q1046 1048 1041 942 C1035 865 820 910 840 852 C850 815 975 840 940 742"/>
+          <circle cx="570" cy="404" r="8"/><circle cx="390" cy="243" r="7"/><circle cx="934" cy="408" r="7"/>
+        </svg>
+        <span class="callout">Central computing facility
+          <svg viewBox="0 0 56 27" width="56" height="27" aria-hidden="true"><path d="M1 23Q38 31 51 4M39 7l13-4 2 14" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        </span>
+      </a>
+    </figure>
+  </section>
+  <section id="credits" class="dark">
+    <div class="wrap">
+      <div class="inventory-head">
+        <div class="burst" aria-hidden="true">WOW!</div>
+        <div>
+          <h2>Thank you, open source!</h2>
+          <p>Meet 100 of the projects behind MR Moqui. Pick a name to see what it does.</p>
+        </div>
+        <a href="#office">Skip to the tour ↓</a>
+      </div>
+      <div class="tools" hidden>
+        <label class="search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg><input type="search" aria-label="Search projects" placeholder="Find a project or feature…"></label>
+        <select aria-label="Filter by department"><option value="">All departments</option></select>
+        <output aria-live="polite">100 projects</output>
+      </div>
+      <div id="parts">
+        <section><h3>Data &amp; storage</h3>
+          <a href="https://www.postgresql.org/" data-note="Keeps orders, accounts and files together. The default local setup embeds PostgreSQL."><img src="/assets/logos/postgresql.svg" alt="" width="32" height="32" loading="lazy">PostgreSQL</a>
+          <a href="https://www.mysql.com/" data-note="An alternative external database for business records."><img src="/assets/logos/mysql.svg" alt="" width="32" height="32" loading="lazy">MySQL</a>
+          <a href="https://opensearch.org/" data-note="An optional search engine for larger indexes. The default search runs in PostgreSQL."><img class="on-paper" src="/assets/logos/opensearch-icon.svg" alt="" width="32" height="32" loading="lazy">OpenSearch</a>
+          <a href="https://sqlite.org/" data-note="Gives client apps a local database for working offline."><img src="/assets/logos/sqlite.svg" alt="" width="32" height="32" loading="lazy">SQLite</a>
+          <a href="https://parquet.apache.org/" data-note="Stores columns together for compact data exports."><img src="/assets/logos/apacheparquet.svg" alt="" width="32" height="32" loading="lazy">Apache Parquet</a>
+          <a href="https://crates.io/crates/csv" data-license="Unlicense/MIT" data-note="Reads and writes comma-separated rows for exchanging data with other systems.">CSV</a>
+          <a href="https://crates.io/crates/quick-xml" data-license="MIT" data-note="Reads the XML that defines entities, screens and services.">Quick XML</a>
+          <a href="https://crates.io/crates/serde" data-license="MIT OR Apache-2.0" data-note="Converts typed Rust data to and from formats used across the system."><img class="on-paper" src="/assets/logos/serde.png" alt="" width="32" height="32" loading="lazy">Serde</a>
+          <a href="https://crates.io/crates/rust_decimal" data-license="MIT" data-note="Keeps decimal amounts precise for prices and money calculations.">rust_decimal</a>
+          <a href="https://crates.io/crates/jiff" data-license="Unlicense OR MIT" data-note="Handles dates, times and time zones for schedules and business records.">Jiff</a>
+        </section>
+        <section><h3>Web &amp; runtime</h3>
+          <a href="https://www.rust-lang.org/" data-note="Compiles the server, database interfaces and development tools into native code."><img src="/assets/logos/rust.svg" alt="" width="32" height="32" loading="lazy">Rust</a>
+          <a href="https://github.com/moqui/quickjs-oxide" data-note="Runs application scripts and templates in a JavaScript engine written in Rust. Moqui maintains a fork.">QuickJS-Oxide</a>
+          <a href="https://crates.io/crates/tokio" data-license="MIT" data-note="Schedules concurrent work while the server waits for network traffic."><img src="/assets/logos/tokio.svg" alt="" width="32" height="32" loading="lazy">Tokio</a>
+          <a href="https://crates.io/crates/axum" data-license="MIT" data-note="Routes incoming HTTP requests to the Rust server.">Axum</a>
+          <a href="https://crates.io/crates/hyper" data-license="MIT" data-note="Speaks HTTP underneath the web server and clients."><img class="on-paper" src="/assets/logos/hyper.png" alt="" width="32" height="32" loading="lazy">Hyper</a>
+          <a href="https://crates.io/crates/tower" data-license="MIT" data-note="Composes services and middleware in the web request path."><img class="on-paper" src="/assets/logos/tower.png" alt="" width="32" height="32" loading="lazy">Tower</a>
+          <a href="https://crates.io/crates/reqwest" data-license="MIT OR Apache-2.0" data-note="Calls external HTTP services from the server.">Reqwest</a>
+          <a href="https://crates.io/crates/tungstenite" data-license="MIT OR Apache-2.0" data-note="Carries live updates over WebSocket connections.">Tungstenite</a>
+          <a href="https://crates.io/crates/tonic" data-license="MIT" data-note="Connects services over gRPC, including calls from a remote PASS frontend.">Tonic</a>
+          <a href="https://crates.io/crates/prost" data-license="Apache-2.0" data-note="Encodes and decodes the Protocol Buffers messages used by gRPC.">Prost</a>
+        </section>
+        <section><h3>Screens &amp; controls</h3>
+          <a href="https://vuejs.org/" data-license="MIT" data-note="Turns screen definitions and changing data into interactive application views."><img src="/assets/logos/vue.svg" alt="" width="32" height="32" loading="lazy">Vue</a>
+          <a href="https://quasar.dev/" data-license="MIT" data-note="Provides controls, menus and dialogs in the Vue browser client."><img src="/assets/logos/quasar.svg" alt="" width="32" height="32" loading="lazy">Quasar</a>
+          <a href="https://tabulator.info/" data-license="MIT" data-note="Displays large tables with interactive sorting and editing."><img src="/assets/logos/tabulator.png" alt="" width="32" height="32" loading="lazy">Tabulator</a>
+          <a href="https://www.chartjs.org/" data-license="MIT" data-note="Plots report data on dashboards."><img src="/assets/logos/chartjs.svg" alt="" width="32" height="32" loading="lazy">Chart.js</a>
+          <a href="https://tom-select.js.org/" data-license="Apache-2.0" data-note="Makes long lists of choices searchable.">Tom Select</a>
+          <a href="https://sortablejs.github.io/Sortable/" data-license="MIT" data-note="Supports dragging items into a new order."><img src="/assets/logos/sortable.png" alt="" width="32" height="32" loading="lazy">SortableJS</a>
+          <a href="https://floating-ui.com/" data-note="Positions floating controls next to their targets."><img src="/assets/logos/floating-ui.png" alt="" width="32" height="32" loading="lazy">Floating UI</a>
+          <a href="https://crates.io/crates/revue" data-license="MIT" data-note="Draws interactive business screens in a terminal.">Revue</a>
+          <a href="https://www.brailleinstitute.org/freefont/" data-license="OFL-1.1" data-note="Makes similar letters and numerals easier to tell apart in the apps and on this site.">Atkinson Hyperlegible</a>
+          <a href="https://fontawesome.com/" data-license="OFL-1.1 AND MIT" data-note="Supplies icons for common application actions."><img src="/assets/logos/fontawesome.svg" alt="" width="32" height="32" loading="lazy">Font Awesome</a>
+        </section>
+        <section><h3>Office &amp; print</h3>
+          <a href="https://github.com/moqui/IronCalc" data-note="Recalculates CalcGrid spreadsheet formulas. The Moqui fork includes work on speed and memory use."><img src="/assets/logos/ironcalc.svg" alt="" width="32" height="32" loading="lazy">IronCalc</a>
+          <a href="https://crates.io/crates/calamine" data-license="MIT" data-note="Reads spreadsheet cells and formulas from uploaded workbooks.">Calamine</a>
+          <a href="https://crates.io/crates/rust_xlsxwriter" data-license="MIT OR Apache-2.0" data-note="Produces Excel workbooks from business data.">rust_xlsxwriter</a>
+          <a href="https://www.chromium.org/" data-note="Prints HTML invoices and other documents to PDF."><img src="/assets/logos/chromium.png" alt="" width="32" height="32" loading="lazy">Chromium</a>
+          <a href="https://mozilla.github.io/pdf.js/" data-license="Apache-2.0" data-note="Displays PDF documents inside a browser."><img src="/assets/logos/pdfjs.png" alt="" width="32" height="32" loading="lazy">PDF.js</a>
+          <a href="https://qz.io/" data-license="LGPL-2.1-only" data-note="Connects a browser to local printing equipment."><img src="/assets/logos/qz.png" alt="" width="32" height="32" loading="lazy">QZ Tray</a>
+          <a href="https://crates.io/crates/ipp" data-license="MIT/Apache-2.0" data-note="Sends print jobs to network printers over the Internet Printing Protocol.">IPP</a>
+          <a href="https://crates.io/crates/qrcodegen" data-license="MIT" data-note="Converts identifiers and links into QR codes.">qrcodegen</a>
+          <a href="https://crates.io/crates/datamatrix" data-license="Apache-2.0 OR MIT" data-note="Encodes identifiers as compact two-dimensional barcodes.">Data Matrix</a>
+          <a href="https://crates.io/crates/zip" data-license="MIT" data-note="Packages files into compressed archives.">ZIP</a>
+        </section>
+        <section><h3>Collaboration</h3>
+          <a href="https://excalidraw.com/" data-license="MIT AND MIT-Modern-Variant AND Apache-2.0 AND 0BSD AND CC0-1.0 AND Zlib AND OFL-1.1" data-note="Lets colleagues sketch a process together on a shared whiteboard."><img src="/assets/logos/excalidraw.svg" alt="" width="32" height="32" loading="lazy">Excalidraw</a>
+          <a href="https://yjs.dev/" data-license="MIT" data-note="Merges concurrent edits in the browser so colleagues can write together."><img src="/assets/logos/yjs.svg" alt="" width="32" height="32" loading="lazy">Yjs</a>
+          <a href="https://github.com/moqui/y-crdt" data-note="Applies collaborative updates on the Rust side. Moqui maintains a fork."><img src="/assets/logos/yrs.png" alt="" width="32" height="32" loading="lazy">Yrs</a>
+          <a href="https://tiptap.dev/" data-license="MIT" data-note="Provides rich text editing for shared content.">Tiptap</a>
+          <a href="https://prosemirror.net/" data-note="Models editable documents and the changes people make to them."><img src="/assets/logos/prosemirror.svg" alt="" width="32" height="32" loading="lazy">ProseMirror</a>
+          <a href="https://mermaid.js.org/" data-license="MIT AND ISC AND BSD-3-Clause AND Apache-2.0 AND EPL-2.0" data-note="Turns text descriptions into diagrams in documentation."><img src="/assets/logos/mermaid.svg" alt="" width="32" height="32" loading="lazy">Mermaid</a>
+          <a href="https://marked.js.org/" data-license="MIT" data-note="Renders Markdown in the browser."><img src="/assets/logos/marked.png" alt="" width="32" height="32" loading="lazy">Marked</a>
+          <a href="https://github.com/antfu/drauu" data-license="MIT" data-note="Captures freehand annotations on screen.">Drauu</a>
+          <a href="https://github.com/steveruizok/perfect-freehand" data-note="Gives drawn lines a natural pen stroke.">Perfect Freehand</a>
+          <a href="https://react.dev/" data-note="Runs the Excalidraw whiteboard inside the application."><img src="/assets/logos/react.svg" alt="" width="32" height="32" loading="lazy">React</a>
+        </section>
+        <section><h3>Mail &amp; calls</h3>
+          <a href="https://crates.io/crates/lettre" data-license="MIT" data-note="Delivers outgoing messages to an SMTP server."><img src="/assets/logos/lettre.png" alt="" width="32" height="32" loading="lazy">Lettre</a>
+          <a href="https://crates.io/crates/imap" data-license="Apache-2.0 OR MIT" data-note="Retrieves mail from a connected IMAP mailbox.">IMAP</a>
+          <a href="https://crates.io/crates/mail-parser" data-license="Apache-2.0 OR MIT" data-note="Separates an email into headers, text and attachments.">mail-parser</a>
+          <a href="https://crates.io/crates/mail-auth" data-license="Apache-2.0 OR MIT" data-note="Checks domain signatures and sender policies on incoming mail.">mail-auth</a>
+          <a href="https://crates.io/crates/hickory-resolver" data-license="MIT OR Apache-2.0" data-note="Looks up mail servers and other network addresses."><img class="on-paper" src="/assets/logos/hickory.png" alt="" width="32" height="32" loading="lazy">Hickory DNS</a>
+          <a href="https://crates.io/crates/str0m" data-license="MIT OR Apache-2.0" data-note="Handles WebRTC media for audio and video calls."><img class="on-paper" src="/assets/logos/str0m.svg" alt="" width="32" height="32" loading="lazy">str0m</a>
+          <a href="https://crates.io/crates/opus-rs" data-license="BSD-3-Clause" data-note="Encodes and decodes speech audio during calls in Rust.">Opus-rs</a>
+          <a href="https://crates.io/crates/rsipstack" data-license="MIT" data-note="Manages SIP signaling for telephone calls.">rsipstack</a>
+          <a href="https://crates.io/crates/tokio-xmpp" data-license="MPL-2.0" data-note="Connects to XMPP messaging services."><img class="on-paper" src="/assets/logos/tokio-xmpp.svg" alt="" width="32" height="32" loading="lazy">Tokio XMPP</a>
+          <a href="https://crates.io/crates/sframe" data-license="MIT/Apache-2.0" data-note="Protects individual media frames in encrypted calls.">SFrame</a>
+        </section>
+        <section><h3>Developer tools</h3>
+          <a href="https://codemirror.net/" data-license="MIT" data-note="Powers source editing in Dev AIDE, including syntax and completion tools."><img src="/assets/logos/codemirror.svg" alt="" width="32" height="32" loading="lazy">CodeMirror</a>
+          <a href="https://crates.io/crates/gix" data-license="MIT OR Apache-2.0" data-note="Reads Git repositories, objects and revisions from Rust."><img class="on-paper" src="/assets/logos/gitoxide.png" alt="" width="32" height="32" loading="lazy">Gitoxide</a>
+          <a href="https://xtermjs.org/" data-license="MIT" data-note="Displays a working terminal in the browser."><img class="on-paper" src="/assets/logos/xterm.png" alt="" width="32" height="32" loading="lazy">xterm.js</a>
+          <a href="https://www.typescriptlang.org/" data-license="Apache-2.0" data-note="Supplies type information and editor tooling for JavaScript developers."><img src="/assets/logos/typescript-icon.svg" alt="" width="32" height="32" loading="lazy">TypeScript</a>
+          <a href="https://oxc.rs/" data-note="Parses JavaScript for static checks and analysis."><img src="/assets/logos/oxc-icon-dark.svg" alt="" width="32" height="32" loading="lazy">Oxc</a>
+          <a href="https://highlightjs.org/" data-license="BSD-3-Clause" data-note="Colors code examples and source listings."><img src="/assets/logos/highlight.png" alt="" width="32" height="32" loading="lazy">Highlight.js</a>
+          <a href="https://esbuild.github.io/" data-note="Bundles the browser libraries before they ship."><img src="/assets/logos/esbuild.svg" alt="" width="32" height="32" loading="lazy">esbuild</a>
+          <a href="https://crates.io/crates/notify" data-license="CC0-1.0" data-note="Watches the file system for changes during development.">Notify</a>
+          <a href="https://crates.io/crates/similar" data-license="Apache-2.0" data-note="Compares revisions to show developers what changed.">Similar</a>
+          <a href="https://crates.io/crates/vt100" data-license="MIT" data-note="Interprets terminal control sequences and tracks the screen.">vt100</a>
+        </section>
+        <section><h3>Security &amp; access</h3>
+          <a href="https://crates.io/crates/rustls" data-license="Apache-2.0 OR ISC OR MIT" data-note="Secures TLS connections between clients and servers."><img src="/assets/logos/rustls.png" alt="" width="32" height="32" loading="lazy">Rustls</a>
+          <a href="https://crates.io/crates/russh" data-license="Apache-2.0" data-note="Handles SSH connections for Git and terminal access.">Russh</a>
+          <a href="https://crates.io/crates/argon2" data-license="MIT OR Apache-2.0" data-note="Derives keys from passwords with a memory-intensive algorithm.">Argon2</a>
+          <a href="https://crates.io/crates/rcgen" data-license="MIT OR Apache-2.0" data-note="Creates certificates for local development.">rcgen</a>
+          <a href="https://crates.io/crates/instant-acme" data-license="Apache-2.0" data-note="Automates certificate requests with an ACME provider.">instant-acme</a>
+          <a href="https://github.com/cure53/DOMPurify" data-license="MPL-2.0 OR Apache-2.0" data-note="Cleans HTML before the browser displays it.">DOMPurify</a>
+          <a href="https://crates.io/crates/ammonia" data-license="MIT OR Apache-2.0" data-note="Filters untrusted HTML on the server.">Ammonia</a>
+          <a href="https://crates.io/crates/zeroize" data-license="Apache-2.0 OR MIT" data-note="Clears sensitive bytes from memory after use.">Zeroize</a>
+          <a href="https://crates.io/crates/aws-lc-rs" data-license="ISC AND (Apache-2.0 OR ISC)" data-note="Supplies cryptographic operations used by TLS and signing.">AWS-LC for Rust</a>
+          <a href="https://github.com/huskarl-rs/huskarl" data-note="Provides identity and authentication tools for the Rust runtime.">Huskarl</a>
+        </section>
+        <section><h3>Maps &amp; media</h3>
+          <a href="https://openlayers.org/" data-license="BSD-2-Clause AND BSD-3-Clause AND ISC AND MIT AND Apache-2.0 AND Zlib AND CC0-1.0" data-note="Draws interactive maps and layers in a browser."><img src="/assets/logos/openlayers.svg" alt="" width="32" height="32" loading="lazy">OpenLayers</a>
+          <a href="https://protomaps.com/" data-license="BSD-3-Clause AND CC0-1.0 AND MIT" data-note="Provides map styling and artwork for local maps."><img src="/assets/logos/protomaps.png" alt="" width="32" height="32" loading="lazy">Protomaps</a>
+          <a href="https://docs.protomaps.com/pmtiles/" data-note="Fetches individual map tiles from a single archive.">PMTiles</a>
+          <a href="https://proj4js.org/" data-note="Converts positions between map coordinate systems.">Proj4js</a>
+          <a href="https://geotiffjs.github.io/" data-note="Reads georeferenced raster images for map layers."><img src="/assets/logos/geotiff.png" alt="" width="32" height="32" loading="lazy">GeoTIFF.js</a>
+          <a href="https://github.com/mourner/rbush" data-note="Finds features inside a rectangular map area.">RBush</a>
+          <a href="https://crates.io/crates/image" data-license="MIT OR Apache-2.0" data-note="Reads and resizes images for previews."><img class="on-paper" src="/assets/logos/image.png" alt="" width="32" height="32" loading="lazy">Image</a>
+          <a href="https://crates.io/crates/heifer" data-license="MIT OR Apache-2.0" data-note="Decodes HEIC photos, including pictures from phones."><img src="/assets/logos/heifer.png" alt="" width="32" height="32" loading="lazy">Heifer</a>
+          <a href="https://crates.io/crates/moxcms" data-license="BSD-3-Clause OR Apache-2.0" data-note="Converts colors between image profiles.">moxcms</a>
+          <a href="https://ffmpeg.org/" data-note="Processes audio and video previews through the separate GPL helper."><img src="/assets/logos/ffmpeg-icon.svg" alt="" width="32" height="32" loading="lazy">FFmpeg</a>
+        </section>
+        <section><h3>Models &amp; operations</h3>
+          <a href="https://github.com/moqui/candle" data-note="Runs machine learning models locally. Moqui maintains a fork with additional model support.">Candle</a>
+          <a href="https://crates.io/crates/burn" data-license="MIT OR Apache-2.0" data-note="Provides tensor operations for machine learning workloads."><img src="/assets/logos/burn.svg" alt="" width="32" height="32" loading="lazy">Burn</a>
+          <a href="https://crates.io/crates/tokenizers" data-license="Apache-2.0" data-note="Splits text into the tokens a model understands.">Tokenizers</a>
+          <a href="https://crates.io/crates/realfft" data-license="MIT" data-note="Transforms audio samples into frequency information for speech processing.">RealFFT</a>
+          <a href="https://crates.io/crates/minijinja" data-license="Apache-2.0" data-note="Formats model prompts using chat templates."><img class="on-paper" src="/assets/logos/minijinja.png" alt="" width="32" height="32" loading="lazy">MiniJinja</a>
+          <a href="https://crates.io/crates/rayon" data-license="MIT OR Apache-2.0" data-note="Splits computation across available CPU cores."><img class="on-paper" src="/assets/logos/rayon.png" alt="" width="32" height="32" loading="lazy">Rayon</a>
+          <a href="https://opentelemetry.io/" data-note="Exports measurements and traces for monitoring a running system."><img src="/assets/logos/opentelemetry-icon.svg" alt="" width="32" height="32" loading="lazy">OpenTelemetry</a>
+          <a href="https://crates.io/crates/tracing" data-license="MIT" data-note="Records structured events and the operations they belong to.">Tracing</a>
+          <a href="https://crates.io/crates/sysinfo" data-license="MIT" data-note="Reads resource statistics about the host computer.">Sysinfo</a>
+          <a href="https://crates.io/crates/tikv-jemallocator" data-license="MIT/Apache-2.0" data-note="Manages memory allocations in supported server builds.">jemalloc</a>
+        </section>
+      </div>
+      <p id="empty" hidden>No matches. Try another feature or <button type="button">show all projects</button>.</p>
+      <a class="more" href="/open-source/">Explore the dependencies and licenses →</a>
+    </div>
+    <dialog aria-labelledby="part-name">
+      <form method="dialog"><button aria-label="Close">×</button></form>
+      <small class="label"></small><h2 id="part-name"></h2>
+      <p></p>
+      <p class="notice"></p>
+      <a class="more">Visit project ↗</a>
+      <a class="example more" hidden></a>
+    </dialog>
+  </section>
+  <section id="office" class="wrap spread">
+    <p class="label"><i></i> Department directory</p>
+    <h2>Take a look around.</h2>
+    <div class="guides" role="group" aria-label="Choose an office guide">
+      <a href="#comms" data-guide="moqui">
+        <img src="/assets/moqui.webp" width="560" height="560" loading="lazy" alt="A switchboard engineer in a headset holding a patch cord">
+        <span class="quip">“Bob’s on line two. And in cell B4.”</span>
+        <span class="nameplate">MR Moqui</span>
+      </a>
+      <a href="#business" data-guide="boss">
+        <img src="/assets/boss.webp" width="480" height="480" loading="lazy" alt="A grinning manager with a telephone at each ear">
+        <span class="quip">“Great! Bob says we can ship it today.”</span>
+        <span class="nameplate">MR BOSS</span>
+      </a>
+      <a href="#shop" data-guide="pass">
+        <img src="/assets/pass.webp" width="480" height="480" loading="lazy" alt="A shop concierge serving a parcel on a silver tray">
+        <span class="quip">“Shall I gift-wrap the invoice, too?”</span>
+        <span class="nameplate">MR PASS</span>
+      </a>
+      <a href="#marble" data-guide="marble">
+        <img src="/assets/marble.webp" width="480" height="480" loading="lazy" alt="A veteran operator typing with a scowl">
+        <span class="quip">“I was finished while you were looking for the mouse.”</span>
+        <span class="nameplate">MR Marble</span>
+      </a>
+    </div>
+    <div class="tour">
+      <div class="switches" role="group" aria-label="Tour options">
+        <button type="button" class="show-all" aria-label="All tour options" hidden>All</button>
+        <a id="comms" data-guide="moqui" href="/assets/screens/comms-inbox.png" data-caption="Bob wants to know if the first shipment can go out before the 15th. Read the thread in Comms, then call the warehouse or send a message.">Talk to people</a>
+        <a data-guide="moqui" href="/assets/screens/calcgrid-together.png" data-caption="There’s Bob in cell B4. The dispatch team can edit this CalcGrid sheet together and see how much of each order is packed.">Work on a sheet</a>
+        <a data-guide="moqui" href="/assets/screens/dev-aide.png" data-caption="Open the project tree, edit code and review Git changes in Dev AIDE. Here’s the file that tells MR Moqui where to find its add-ons.">Build software</a>
+        <a id="business" data-guide="boss" href="/assets/screens/boss-order.png" data-caption="Did the Picker Bot 2000 ship? BOSS shows the item, invoice, shipment and status history together on sales order 55401.">Follow a sales order</a>
+        <a data-guide="boss" href="/assets/screens/boss-orders.png" data-caption="See which orders still need approval, fulfillment or an invoice. Compare the quantities shipped and billed before opening an order.">Review the order queue</a>
+        <a data-guide="boss" href="/assets/screens/boss-asset.png" data-caption="The warehouse has 297 units on hand, but only 87 are available to promise. Check the stock ledger and reservations for asset 55400 before quoting a delivery date.">Check available stock</a>
+        <a data-guide="boss" href="/assets/screens/boss-invoice.png" data-caption="Accounting has applied the full payment to invoice 55401. From here you can check the items and taxes, trace the payment or open the general ledger.">Check an invoice</a>
+        <a data-guide="boss" href="/assets/screens/app-list.png" data-caption="IronStone BOSS gives each role a home. A small business owner can move from Sales to Warehouse to Accounting without changing systems.">Run the business</a>
+        <a data-guide="boss" href="/assets/screens/commons-home.png" data-caption="In Commons, check today’s calls, pick up a task and find the file you shared last week.">Organize the office</a>
+        <a id="shop" data-guide="pass" href="/assets/screens/shop-product.png" data-caption="The PASS Shop gives customers a storefront, a cart and a way to check their orders. Here’s the current demo catalog.">Open a store</a>
+        <a data-guide="pass" href="/assets/screens/smithy-repository.png" data-caption="In Smithy, the public code forge in IronStone PASS, visitors can browse a repository, open issues and propose changes.">Host a repository</a>
+        <a id="marble" data-guide="marble" href="/assets/screens/marble-shipment.png" data-caption="Here’s the Picker Bot from BOSS order 55401. Marble shows who picked, packed and shipped it, with keyboard shortcuts to open the order or invoice.">Trace a shipment</a>
+        <a data-guide="marble" href="/assets/screens/marble-orders.png" data-caption="Look up a purchase or sales order by ID, or jump straight to orders on hold, waiting to ship or ready to invoice.">Find an order</a>
+        <a data-guide="marble" href="/assets/screens/marble-stock.png" data-caption="Why only 87 available? Follow asset 55400 from the original receipt through reservations and shipments. Each entry shows how the on-hand and available counts changed.">Audit stock movements</a>
+        <a data-guide="marble" href="/assets/screens/marble-invoice.png" data-caption="Open the same invoice 55401 in Marble. The payment status, terms, order, shipment and line items are on one screen.">Inspect invoice 55401</a>
+        <a data-guide="marble" href="/assets/screens/marble-payment.png" data-caption="Check how much of a supplier payment went toward a bill, how much remains unapplied and which purchase order it belongs to.">Review a supplier payment</a>
+        <a data-guide="marble" href="/assets/screens/marble-dashboard.png" data-caption="MR Marble prefers a keyboard. Search for a record, return to recent work or jump to a customer, internal or supplier activity.">Meet MR Marble</a>
+      </div>
+      <figure>
+        <a href="/assets/screens/comms-inbox.png" aria-label="Open full application screenshot"><img src="/assets/screens/comms-inbox.png" alt="Bob’s shipment question in the Comms inbox" loading="lazy"></a>
+        <figcaption aria-live="polite">Bob wants to know if the first shipment can go out before the 15th. Read the thread in Comms, then call the warehouse or send a message.</figcaption>
+      </figure>
+    </div>
+    <a href="/applications/" class="more">All applications →</a>
+    <div class="plans">
+      <p><strong>Coming soon</strong> IronStone HOME · A suite for adventurous households.</p>
+      <p><strong>Coming soon</strong> IronStone THREE · Business applications in 3D.</p>
+    </div>
+  </section>
+  <section class="sun" id="order">
+    <div class="wrap spread split">
+      <img class="art" src="/assets/warehouse.webp" width="1536" height="1024" loading="lazy" alt="An astonished warehouse clerk watches a spring-loaded boxing glove launch a parcel down a conveyor.">
+      <div>
+        <p class="label">Ziziwork Industries / Order desk</p>
+        <h2>One order.<br>One little hitch.</h2>
+        <div class="routing" hidden>
+          <label>View <select aria-label="Order walkthrough perspective">
+            <option>Business</option><option>Software</option><option>Machinery</option>
+          </select></label>
+        </div>
+        <ol class="steps" aria-live="polite">
+          <li data-app="PASS Shop records the order. BOSS Sales opens the same order through Mantle." data-tech="The customer uses plain HTML. Staff use the Vue and Quasar client. Both reach the same order services.">A customer orders an air filter. Sales sends the order to the warehouse.</li>
+          <li data-app="BOSS Warehouse records the shortage. Customer Service proposes a replacement with the customer’s consent." data-tech="The warehouse service records the short pick against the shipment. The proposed change refers back to that exception.">The bin is empty. Customer Service asks if the upgraded filter will do.</li>
+          <li data-app="A manager approves the substitution. The order desk applies it, updating the stock reservation." data-tech="Mantle checks the order revision and stock again before applying the change. Another picker may have been faster.">The customer agrees. A manager approves the change and the warehouse picks the replacement.</li>
+          <li data-app="Warehouse packs and ships. Accounting sees the invoice and the customer can find it in PASS Billing." data-tech="The invoice is a business record. The print view renders as HTML and Chromium turns it into a PDF.">Shipping sends the parcel. Accounting issues the invoice. The customer checks it online.</li>
+        </ol>
+        <div class="actions" hidden><button type="button" aria-label="Previous step">←</button><output aria-live="polite"></output><button type="button" aria-label="Next step">→</button></div>
+      </div>
+    </div>
+  </section>
+  <section class="wrap spread split" id="inside">
+    <div>
+      <p class="label"><i></i> Under the hood</p>
+      <h2>Cut the cords.<br>Well, almost.</h2>
+      <p>Keep mail, files, calls and business records on your own server. Run local models or connect a model provider. The Assist drawer asks before it makes changes. For calls to the telephone network, you’ll still need a carrier.</p>
+      <a class="more" href="/technology/">See how it works →</a>
+    </div>
+    <div class="plate">
+      <p class="label">Central computing facility</p>
+      <dl>
+        <dt>Server</dt><dd>Rust</dd>
+        <dt>Scripts</dt><dd>JavaScript</dd>
+        <dt>Database</dt><dd>PostgreSQL</dd>
+        <dt>Executable</dt><dd>195.9 MiB</dd>
+        <dt>Compressed</dt><dd>86.5 MiB</dd>
+      </dl>
+      <a href="/get/#size">Linux x86_64 server binary only · Build details →</a>
+    </div>
+  </section>
+  <section class="history">
+    <div class="wrap spread split">
+      <div><p class="label">Service record / 2001–2026</p>
+        <h2>Approximately<br>25,000 mistakes<br>later.</h2></div>
+      <div><p>At an estimated thousand mistakes a year, we’ve had plenty of practice. It started in 2001 with The Open for Business Project at ofbiz.org, now Apache OFBiz.</p>
+      <p>Lessons from building ERP and eCommerce systems shaped Moqui Java. Now the framework runs on Rust.</p>
+      <a class="more" href="/project/">Read the project history →</a></div>
+    </div>
+  </section>
+  <section class="wrap spread end">
+    <h2>Take one home.</h2>
+    <p>Try MR Moqui locally with demo data. This is a development preview.</p>
+    <a class="button orange" href="/get/">Get MR Moqui <span>→</span></a>
+    <p class="fine">Modern Rust Multi-Organizational Query-User Interface<br>Everything between the query and the user. As originally intended, apparently.</p>
+  </section>
+</main>
+<footer><a href="/java/">Moqui Java</a></footer>
+</body>
+</html>

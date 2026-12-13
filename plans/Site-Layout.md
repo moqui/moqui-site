@@ -85,8 +85,10 @@ and a link to a deeper tour. Keep the same choices available as a text list.
 | Build software | Edit together, review a change and run a pipeline | Dev AIDE, Projects, Smithy and Git hosting |
 | Get assistance | Review a proposed change in the Assist drawer before approving it | Assist, permissions, models and integrations |
 
-Introduce MR BOSS and MR PASS at the staff and customer entrances. Mr Marble offers the keyboard
-route to the same records. Open a hatch to see Mantle. Mr Lion demonstrates localization with a
+Introduce MR BOSS and MR PASS at the staff and customer entrances. MR Moqui connects calls,
+spreadsheets and software development. MR Marble offers the keyboard route to the same records.
+Choosing a guide filters the tour options. **All** restores the full list and keeps the current
+screen in view. Open a hatch to see Mantle. Mr Lion demonstrates localization with a
 sample label. Use the characters as guides throughout the page.
 
 On a small drafting board beside the tour, give **each** proposal a large, legible **Coming soon**
@@ -192,6 +194,17 @@ Review a fresh demo at `shop.zizi.localhost` on desktop and mobile. Walk the sto
 search, product, variant, cart, test checkout, confirmation, account and order detail. Check empty
 results, unavailable stock, form errors, ordinary pages and the 404. Verify an edited theme still
 previews, publishes and restores, and that the default demo works without manual theme setup.
+
+### Next up for MR PASS
+
+Build the shared PASS theme in Shop first, then carry its typography, colors, navigation and
+controls through Smithy, Forum, the portals and the other PASS apps. Keep the catalog artwork
+in Shop and give each app room for its own work, especially code and diffs in Smithy.
+
+The current Shop and Smithy screenshots are placeholders. Once the theme is in place, capture
+a stocked product page and an active repository with a meaningful change to review. Refresh
+the homepage tour, Applications page and related open source examples together. Give the PASS
+screens a consistent look that is distinct from the MR Moqui, BOSS and Marble tours.
 
 ## Moqui Java and existing links
 

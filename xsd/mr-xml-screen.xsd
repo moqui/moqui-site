@@ -1,0 +1,1955 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+This software is in the public domain under CC0 1.0 Universal plus a
+Grant of Patent License.
+
+To the extent possible under law, the author(s) have dedicated all
+copyright and related and neighboring rights to this software to the
+public domain worldwide. This software is distributed without any
+warranty.
+
+You should have received a copy of the CC0 Public Domain Dedication
+along with this software (see the LICENSE.md file). If not, see
+<http://creativecommons.org/publicdomain/zero/1.0/>.
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+    <xs:include schemaLocation="mr-common-types.xsd"/>
+    <xs:include schemaLocation="mr-xml-actions.xsd"/>
+    <xs:include schemaLocation="mr-xml-form.xsd"/>
+
+    <!-- ================ Shared Elements ================ -->
+    <xs:group name="section-elements"><xs:sequence>
+        <xs:element ref="condition" minOccurs="0"/>
+        <xs:element name="actions" type="screen-actions" minOccurs="0"/>
+        <xs:element ref="widgets"/>
+        <xs:element ref="fail-widgets" minOccurs="0"/>
+    </xs:sequence></xs:group>
+    <xs:group name="widget-elements"><xs:choice>
+        <xs:element ref="AllWidgets"/>
+        <xs:element ref="StandaloneFields"/>
+        <!-- allow additional elements without validation to facilitate extension by adding only template macros; for a
+             validating parser they must be in a namespace of their own (Unique Particle Attribution) -->
+        <xs:any namespace="##other" minOccurs="0" maxOccurs="unbounded" processContents="skip"/>
+    </xs:choice></xs:group>
+
+    <!-- ================ Screen - root elements ================ -->
+    <xs:complexType name="screen-base">
+        <xs:attribute name="ai-opt-out" type="boolean" default="false">
+            <xs:annotation><xs:documentation>True for a screen whose content no AI model may read: an agent's render
+                shows "Not shared with AI" in place of its widgets and the subscreens rendered in them, and in the
+                browser its rich-text fields offer no text actions, Assist leaves its forms out of the page state,
+                and the Assist drawer does not dictate while it is shown. As the field attribute of the same name
+                (mr-xml-form.xsd), for the whole screen.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="standalone" type="boolean" default="false">
+            <xs:annotation><xs:documentation>
+                If set to true this screen will be rendered without rendering any parent screens. It can still be
+                referred to as a subscreen of its parent, but when rendered the parent will not run, the rendering
+                will start at this screen. Any non-standalone children will still be treated as normal subscreens.
+            </xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="default-menu-title" type="xs:string"/>
+        <xs:attribute name="default-menu-index" type="xs:nonNegativeInteger"/>
+        <xs:attribute name="default-menu-group" type="xs:string"><xs:annotation><xs:documentation>
+            The group this screen is in, in its parent's menu, when the subscreens-item that mounts it has no menu-group
+            (see there). Localized.
+        </xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="default-menu-include" type="xs:string" default="true">
+            <xs:annotation><xs:documentation>
+                Set this to false to not automatically appear in the parent's subscreens menu based on the directory
+                it is in. If true this screen will automatically be included in the parent's subscreens menu.
+                Like subscreens-item.menu-include it may also be an expression evaluated per request.
+            </xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="menu-image" type="xs:string"/>
+        <xs:attribute name="menu-image-type" default="url-screen">
+            <xs:simpleType>
+                <xs:restriction base="xs:token">
+                    <xs:enumeration value="url-screen"/>
+                    <xs:enumeration value="url-plain"/>
+                    <xs:enumeration value="icon"><xs:annotation><xs:documentation>Icon name. CSS classes when it has a
+                        space or starts with fa- (fa fa-home), used in an 'i' element. Otherwise a Quasar icon name, such
+                        as sym_o_hub (Material Symbols outlined) or home (Material Icons), which the qvt menus show with
+                        q-icon and the html app list with the Material Symbols font.</xs:documentation></xs:annotation></xs:enumeration>
+                </xs:restriction>
+            </xs:simpleType>
+        </xs:attribute>
+
+        <xs:attribute name="require-authentication" type="authc-options" default="true"/>
+        <!-- TABLED, not to be part of 1.0: <xs:attribute name="require-certificate" default="false" type="boolean"/> -->
+        <xs:attribute name="begin-transaction" type="boolean" default="false">
+            <xs:annotation><xs:documentation>
+                Begin a transaction for the screen render if there is not one already in place.
+                Most screens don't need this, but it is useful for greater data consistency in certain cases.
+            </xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="transaction-timeout" type="xs:int">
+            <xs:annotation><xs:documentation>
+                The timeout for the screen render transaction, in seconds. Defaults to global transaction timeout default (usually 60s).
+
+                This value is only used if a screen in the rendered screen path begins a transaction. If multiple screens in the
+                render path have a timeout the highest will be used.
+
+                This is not intended for interactive screen rendering as the HTTP request or gateway will generally timeout first
+                anyway but is useful for background rendered screens for large reports and such.
+            </xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="include-child-content" type="boolean" default="false">
+            <xs:annotation><xs:documentation>
+                False by default, meaning that child content is sent to the client as they are and nothing else with
+                it. If true then the child content is included in this screen as if it were a subscreen.
+            </xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="screen-theme-type-enum-id" type="xs:string" default="STT_INTERNAL"/>
+        <xs:attribute name="track-artifact-hit" type="boolean" default="true">
+            <xs:annotation><xs:documentation>If false, suppress artifact spans and metrics for this screen and its
+                descendant content and transitions. The HTTP request root is still retained.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="history" type="boolean" default="true">
+            <xs:annotation><xs:documentation>If set to false this screen will not be saved in the screen/URL history.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="login-path" type="xs:string" default="/Login">
+            <xs:annotation><xs:documentation>If specified will be used as the login screen path for this screen and
+                any subscreens, otherwise defaults to "/Login".</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="allow-extra-path" type="boolean" default="false">
+            <xs:annotation><xs:documentation>If set to true arbitrary path elements following this screen's path are allowed.
+                Default is false and an exception will be thrown if there is an extra path element that does not match a
+                subscreen, transition, or content (file) below the screen.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="render-modes" type="xs:string" default="all">
+            <xs:annotation><xs:documentation>
+                The render mode(s) this screen supports. Can be any valid render mode. The default value of "all" will allow all
+                render modes, so specify one or more specific render modes to limit how the screen may be rendered. Default supported
+                modes include: text, html, html-print (alias xsl-fo), xml, csv, qvt, qjs, qvue and tui. Values can be comma separated to apply to multiple render modes.
+            </xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="density">
+            <xs:annotation><xs:documentation>
+                The density of the screen and the screens below it in the qvt shell. handheld is for a warehouse or plant
+                handheld or a phone held in one hand (IronStone style guide 8.2): 48 px controls, 18 px text, no app drawer,
+                and a header reduced to the title and the account menu. It wins over the user's comfortable or compact density
+                preference, which applies everywhere else. The html mode puts the same class on its body; the text and tui
+                modes keep the same fields in the same order.
+            </xs:documentation></xs:annotation>
+            <xs:simpleType><xs:restriction base="xs:token"><xs:enumeration value="handheld"/></xs:restriction></xs:simpleType>
+        </xs:attribute>
+        <xs:attribute name="server-static" type="xs:string">
+            <xs:annotation><xs:documentation>
+                The render modes where the results of this screen are always the same and the screen render results may be cached (on server and/or client).
+                This applies to all screens that are designed for client rendering when the screen is written to fully support it (filling in data with additional requests).
+                Placeholder screens are automatically server static, ie with just subscreens-panel, subscreens-active, and subscreens-menu elements.
+                Can be any valid render mode. Default supported modes include: text, html, html-print (alias xsl-fo), xml, csv, qvt, qjs, qvue and tui.
+                Values can be comma separated to apply to multiple render modes. A value of "all" will apply to all render modes.
+            </xs:documentation></xs:annotation>
+        </xs:attribute>
+    </xs:complexType>
+
+    <xs:element name="screen"><xs:annotation>
+        <xs:documentation>
+            The screen is the basic unit of a user interface defines how data, logic, and visual elements fit together.
+
+            Screen filenames should be camel-cased and start with an upper-case letter (whereas transitions should
+            start with a lower-case letter).
+
+            The screen's own condition, actions, widgets and fail-widgets (the section-elements at the end) are its root
+            section. The condition is evaluated in the context the parent screen renders with (the always-actions of the
+            path, so values such as appRoot that an app root sets there). In a screen with no fail-widgets it says whether
+            the screen is offered here: when it is false the screen is left out of menus and tab bars, its actions and
+            widgets do not run, and a request that names the screen by its path shows "... is not offered here." in place
+            of its widgets. Give such a screen's parent a default subscreen (or a conditional-default) whose condition holds
+            in each context. In a screen with fail-widgets the condition only chooses between widgets and fail-widgets, and
+            the screen is always offered.
+        </xs:documentation>
+    </xs:annotation><xs:complexType><xs:complexContent><xs:extension base="screen-base">
+        <!-- NOTE: screen element attributes come from screen-base that this is an extension of -->
+        <xs:sequence>
+            <xs:element ref="macro-template" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element ref="web-settings" minOccurs="0"/>
+            <xs:element ref="parameter" minOccurs="0" maxOccurs="unbounded">
+                <xs:annotation><xs:documentation>
+                    These are the parameters the screen expects or allows to be passed in, and where the calling
+                    screen can get them from by default (usually just default to the same from, but can be a
+                    static value for default or whatever).
+
+                    Individual transition, transition.*-response and other elements can override where the parameter
+                    comes from with their own parameter sub-elements.
+                </xs:documentation></xs:annotation>
+            </xs:element>
+            <xs:element ref="always-actions" minOccurs="0"/>
+            <xs:choice minOccurs="0" maxOccurs="unbounded">
+                <xs:element ref="transition"/>
+                <xs:element ref="transition-include"/>
+            </xs:choice>
+            <xs:element ref="subscreens" minOccurs="0"/>
+            <xs:element ref="shell-providers" minOccurs="0"/>
+            <xs:choice minOccurs="0" maxOccurs="unbounded">
+                <xs:element ref="client-library"/>
+                <xs:element ref="ext-action"/>
+                <xs:element ref="ext-panel"/>
+            </xs:choice>
+            <xs:element ref="pre-actions" minOccurs="0"/>
+            <xs:group ref="section-elements"/>
+        </xs:sequence>
+    </xs:extension></xs:complexContent></xs:complexType></xs:element>
+
+    <xs:element name="client-library"><xs:complexType>
+        <xs:attribute name="library" type="xs:token" use="required"/>
+        <xs:attribute name="render-mode" type="xs:token" use="required"/>
+    </xs:complexType></xs:element>
+
+    <xs:element name="screen-extend"><xs:annotation>
+        <xs:documentation>
+            The root element of a file under the 'screen-extend' directory in a component using a path and filename that matches
+            the path and filename of the screen to extend. The path can match by the path under the 'screen' directory or by the
+            full path following the protocol/scheme of the location URI (ie everything after ://).
+
+            When several components extend one screen their extensions apply in component load order (the depends-on
+            order, then the order the component directories list them), as entity extensions do.
+        </xs:documentation>
+    </xs:annotation><xs:complexType><xs:complexContent><xs:extension base="screen-base">
+        <!-- NOTE: screen element attributes come from screen-base that this is an extension of -->
+        <xs:sequence>
+            <xs:element ref="parameter" minOccurs="0" maxOccurs="unbounded"/>
+
+            <xs:choice minOccurs="0" maxOccurs="unbounded">
+                <xs:element ref="transition"/>
+                <xs:element ref="transition-include"/>
+            </xs:choice>
+            <xs:element ref="subscreens" minOccurs="0"/>
+            <xs:element ref="shell-providers" minOccurs="0"><xs:annotation><xs:documentation>
+                Merged into the screen's shell-providers child by child, by element and key: quick-create by kind,
+                palette-source by group, today-source by service, palette-type by doc-type, notification-topic by topic,
+                keymap by scope (and its keys by keys), palette-action and account-menu-item by screen, response-action by
+                screen and text-parameter, page-action by screen and agent, assist-prompt by screen, entity and text, and
+                the provider hooks (inbox-source and the others) by name. An equal key is replaced where it was; a new one
+                is added at the end. Labels never identify an entry.
+            </xs:documentation></xs:annotation></xs:element>
+            <xs:choice minOccurs="0" maxOccurs="unbounded">
+                <xs:element ref="client-library"/>
+                <xs:element ref="ext-action"><xs:annotation><xs:documentation>Replaces the screen's ext-action of the
+                    same name, the whole descriptor, or adds one.</xs:documentation></xs:annotation></xs:element>
+                <xs:element ref="ext-panel"><xs:annotation><xs:documentation>Replaces the screen's ext-panel of the
+                    same name, or adds one.</xs:documentation></xs:annotation></xs:element>
+            </xs:choice>
+
+            <xs:element name="actions-extend" minOccurs="0" maxOccurs="unbounded"><xs:complexType>
+                <xs:group minOccurs="0" maxOccurs="unbounded" ref="AllOperations"/>
+                <xs:attributeGroup ref="client-context"/>
+                <xs:attribute name="type" default="actions"><xs:simpleType><xs:restriction base="xs:token">
+                    <xs:enumeration value="always-actions"/>
+                    <xs:enumeration value="pre-actions"/>
+                    <xs:enumeration value="actions"/>
+                </xs:restriction></xs:simpleType></xs:attribute>
+                <xs:attribute name="when" default="after"><xs:simpleType><xs:restriction base="xs:token">
+                    <xs:enumeration value="before"/>
+                    <xs:enumeration value="after"/>
+                    <xs:enumeration value="replace"/>
+                </xs:restriction></xs:simpleType></xs:attribute>
+            </xs:complexType></xs:element>
+            <xs:element name="widgets-extend" minOccurs="0" maxOccurs="unbounded"><xs:annotation><xs:documentation>
+                This is a simple, generic way to insert widget elements into various places in existing screens.
+                Add widgets before or after all elements where name here matches the name or id attributes match, or
+                with prepend or append inside each of them.
+            </xs:documentation></xs:annotation><xs:complexType>
+                <xs:group ref="widget-elements" minOccurs="0" maxOccurs="unbounded"/>
+                <xs:attribute name="name" type="xs:string" use="required"><xs:annotation><xs:documentation>
+                    Match against name or id attributes on elements in the base screen (being extended).
+                </xs:documentation></xs:annotation></xs:attribute>
+                <xs:attribute name="where" default="before"><xs:simpleType><xs:restriction base="xs:token">
+                    <xs:enumeration value="before"><xs:annotation><xs:documentation>Before the matched element, in
+                        its parent.</xs:documentation></xs:annotation></xs:enumeration>
+                    <xs:enumeration value="after"><xs:annotation><xs:documentation>After the matched element, in its
+                        parent.</xs:documentation></xs:annotation></xs:enumeration>
+                    <xs:enumeration value="prepend"><xs:annotation><xs:documentation>Inside the matched element, first: in
+                        a section's widgets, a container-box's box-body (or box-body-nopad), else the element itself (a
+                        container, a row-col).</xs:documentation></xs:annotation></xs:enumeration>
+                    <xs:enumeration value="append"><xs:annotation><xs:documentation>Inside the matched element, last, in
+                        the same places as prepend.</xs:documentation></xs:annotation></xs:enumeration>
+                </xs:restriction></xs:simpleType></xs:attribute>
+            </xs:complexType></xs:element>
+
+            <xs:choice minOccurs="0" maxOccurs="unbounded">
+                <!-- forms merged by name -->
+                <xs:element ref="form-single"/>
+                <xs:element ref="form-list"/>
+
+                <!-- section, section-iterate override by name -->
+                <xs:element ref="section"/>
+                <xs:element ref="section-iterate"/>
+                <!-- FUTURE container, container-box 'slots' like toolbar, body, body-nopad and before, prepend, append, after - or support somehow in widgets-extend? -->
+            </xs:choice>
+        </xs:sequence>
+    </xs:extension></xs:complexContent></xs:complexType></xs:element>
+
+    <xs:element name="macro-template"><xs:annotation>
+        <xs:documentation>
+            A location here will override the settings in the moqui-conf.screen-facade.screen-text-output, but will be
+            overridden by a value set with the ScreenRender.macroTemplate() method.
+        </xs:documentation>
+    </xs:annotation><xs:complexType>
+        <xs:attribute name="type" type="xs:string" use="required">
+            <xs:annotation><xs:documentation>
+                Can be anything. Default supported values include: text, html, html-print (alias xsl-fo), xml, and csv.
+            </xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="location" type="xs:string" use="required"/>
+    </xs:complexType></xs:element>
+    <xs:element name="web-settings"><xs:complexType>
+        <xs:attribute name="allow-web-request" default="true" type="boolean"/>
+        <xs:attribute name="require-encryption" default="true" type="boolean"/>
+        <xs:attribute name="mime-type" type="xs:string" default="text/html"/>
+        <xs:attribute name="character-encoding" type="xs:string" default="UTF-8"/>
+        <!-- TABLED, not to be part of 1.0: <xs:attribute name="http-no-cache" default="false" type="boolean"/> -->
+        <!-- NOTE: Right now we send some cache headers, could add config for cache headers for screen,
+             static screen content, template screen content -->
+    </xs:complexType></xs:element>
+    <xs:element name="always-actions" type="screen-actions"><xs:annotation>
+        <xs:documentation>These actions always run when this screen appears in a screen path, including
+            both screen rendering and transition running. One difference between this and the pre-actions element is
+            that this runs before transitions are processed while pre-actions do not. The always-actions also run for
+            all screens in a path while the pre-actions only run for screens that will be rendered.</xs:documentation>
+    </xs:annotation></xs:element>
+    <xs:element name="pre-actions" type="screen-actions"><xs:annotation>
+        <xs:documentation>These actions run before any of the screens (this screen or any parent screens)
+            are rendered, allowing you to set parameters used by parent screens or other general reasons.</xs:documentation>
+    </xs:annotation></xs:element>
+    <!-- The actions of a screen and of its sections, with client-context (mr-xml-form.xsd, as row-actions has it). A
+         transition's and a tree's are the actions element of mr-xml-actions.xsd. -->
+    <xs:complexType name="screen-actions">
+        <xs:group minOccurs="0" maxOccurs="unbounded" ref="AllOperations"/>
+        <xs:attributeGroup ref="client-context"/>
+    </xs:complexType>
+
+    <!-- ================ Transition ================ -->
+    <xs:element name="transition"><xs:complexType>
+        <xs:sequence>
+            <xs:element ref="parameter" minOccurs="0" maxOccurs="unbounded">
+                <xs:annotation><xs:documentation>
+                    These are the parameters the transition expects or allows to be passed in, and where the calling
+                    screen can get them from by default (usually just default to the same from, but can be a
+                    static value for default or whatever).
+
+                    These are in addition to the screen.parameter values. Individual transition.*-response and other
+                    elements can override where the parameter comes from with their own parameter sub-elements.
+                </xs:documentation></xs:annotation>
+            </xs:element>
+            <xs:element ref="path-parameter" minOccurs="0" maxOccurs="unbounded">
+                <xs:annotation><xs:documentation>
+                    These are additional path elements after the transition's path element. The values will be added
+                    to the web parameters based on the order of these path-elements.
+                </xs:documentation></xs:annotation>
+            </xs:element>
+            <xs:element ref="condition" minOccurs="0">
+                <xs:annotation><xs:documentation>
+                    This condition is run wherever this transition is referenced in the screen to see if the
+                    transition is available (otherwise the button/link/etc is disabled).
+                </xs:documentation></xs:annotation>
+            </xs:element>
+            <xs:element ref="service-call" minOccurs="0">
+                <xs:annotation><xs:documentation>
+                    In most cases the best way to handle input for a transition is with a single service. To do
+                    that use this element instead of an actions element.
+
+                    If an actions element is also specified the actions will be run after the service-call.
+
+                    This will automatically have an in-map=true. To get the same effect inside the actions
+                    element just use in-map=true.
+                </xs:documentation></xs:annotation>
+            </xs:element>
+            <xs:element ref="actions" minOccurs="0">
+                <xs:annotation><xs:documentation>
+                    When this transition is followed these actions are run.
+                    If a service-call element is also used that will be run before these actions.
+
+                    After the actions are run it goes to the url that this transition goes to (through
+                    client-side redirect, dynamic update of a screen area, etc).
+                </xs:documentation></xs:annotation>
+            </xs:element>
+            <xs:element ref="conditional-response" minOccurs="0" maxOccurs="unbounded">
+                <xs:annotation><xs:documentation>
+                    If there are multiple transition-response sub-elements the first one whose condition evaluates
+                    to true will be the one used. If no conditional responses match, the default-response will be
+                    used.
+                </xs:documentation></xs:annotation>
+            </xs:element>
+            <xs:element ref="default-response">
+                <xs:annotation><xs:documentation>
+                    This response must always be defined and is the response that will be used if there is no error
+                    in the actions, and if none of the conditions in conditional responses evaluate to true.
+                </xs:documentation></xs:annotation>
+            </xs:element>
+            <xs:element ref="error-response" minOccurs="0">
+                <xs:annotation><xs:documentation>
+                    If there is an error in evaluating the actions on this transition then the error-response will
+                    be used and the transition-response element(s) will be ignored.
+
+                    If there are actions and there is no error-response defined then the default error response
+                    will be used.
+                </xs:documentation></xs:annotation>
+            </xs:element>
+        </xs:sequence>
+        <xs:attribute name="name" type="name-package" use="required">
+            <xs:annotation><xs:documentation>
+                Transition names should be camel-cased and start with a lower-case letter (whereas screen filenames
+                and subscreens-item names start with a upper-case letter).
+
+                The transition name is used in link and other elements in place of URLs when going to another
+                screen within this application. The transition name will appear briefly as the URL before the
+                redirect is done for the transition response.
+            </xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="method" default="any">
+            <xs:simpleType>
+                <xs:restriction base="xs:token">
+                    <xs:enumeration value="any"/>
+                    <xs:enumeration value="get"/>
+                    <xs:enumeration value="put"/>
+                    <xs:enumeration value="post"/>
+                    <xs:enumeration value="delete"/>
+                </xs:restriction>
+            </xs:simpleType>
+        </xs:attribute>
+        <xs:attribute name="begin-transaction" type="boolean" default="true">
+            <xs:annotation><xs:documentation>Begin a transaction for the screen transition action run if there is
+                not one already in place.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="read-only" type="boolean" default="false">
+            <xs:annotation><xs:documentation>Declare that this transition does only read operations to skip the
+                check for insecure parameters.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="require-session-token" default="true" type="boolean"><xs:annotation><xs:documentation>
+            If not false (default true) moquiSessionToken (from ec.web.sessionToken) must be passed to this
+            transition for all requests in a session after the first.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="authz-action">
+            <xs:annotation><xs:documentation>
+                Artifact authz action used when running this transition and when checking whether a link to it is
+                permitted. If not specified: a transition-level service-call uses that service's authz-action (or
+                verb); read-only transitions default to view; other transitions with actions default to update;
+                redirect-only transitions default to view. read-only is about insecure URL parameters, not authz —
+                privileged read-only transitions (data export, file manager commands, etc) should set this explicitly.
+            </xs:documentation></xs:annotation>
+            <xs:simpleType>
+                <xs:restriction base="xs:token">
+                    <xs:enumeration value="view"/>
+                    <xs:enumeration value="create"/>
+                    <xs:enumeration value="update"/>
+                    <xs:enumeration value="delete"/>
+                    <xs:enumeration value="all"/>
+                </xs:restriction>
+            </xs:simpleType>
+        </xs:attribute>
+    </xs:complexType></xs:element>
+    <xs:element name="path-parameter"><xs:complexType>
+        <xs:attribute name="name" type="name-parameter" use="required"/>
+    </xs:complexType></xs:element>
+    <xs:element name="conditional-response"><xs:complexType>
+        <xs:sequence>
+            <xs:element ref="condition" minOccurs="0"/>
+            <xs:element ref="parameter" minOccurs="0" maxOccurs="unbounded">
+                <xs:annotation><xs:documentation>
+                    These parameters will be used when redirecting to the url or other activating of the target
+                    screen.
+
+                    Each screen has a list of expected parameters so this is only necessary when you need to
+                    override where the parameter value comes from (default defined in the parameter tag under the
+                    screen) or to pass additional parameters.
+                </xs:documentation></xs:annotation>
+            </xs:element>
+        </xs:sequence>
+        <xs:attributeGroup ref="attlist.response"/>
+        <xs:attribute name="condition" type="xs:string"><xs:annotation><xs:documentation>
+            An expression: the response is chosen when it holds, as with a condition element (which is used when this is
+            not set). Evaluated in the context the transition's actions left.
+        </xs:documentation></xs:annotation></xs:attribute>
+    </xs:complexType></xs:element>
+    <xs:element name="default-response"><xs:complexType>
+        <xs:sequence>
+            <xs:element ref="parameter" minOccurs="0" maxOccurs="unbounded">
+                <xs:annotation><xs:documentation>
+                    These parameters will be used when redirecting to the url or other activating of the target
+                    screen.
+
+                    Each screen has a list of expected parameters so this is only necessary when you need to
+                    override where the parameter value comes from (default defined in the parameter tag under the
+                    screen) or to pass additional parameters.
+                </xs:documentation></xs:annotation>
+            </xs:element>
+        </xs:sequence>
+        <xs:attributeGroup ref="attlist.response"/>
+    </xs:complexType></xs:element>
+    <xs:element name="error-response"><xs:complexType>
+        <xs:sequence>
+            <xs:element ref="parameter" minOccurs="0" maxOccurs="unbounded">
+                <xs:annotation><xs:documentation>
+                    These parameters will be used when redirecting to the url or other activating of the target
+                    screen.
+
+                    Each screen has a list of expected parameters so this is only necessary when you need to
+                    override where the parameter value comes from (default defined in the parameter tag under the
+                    screen) or to pass additional parameters.
+                </xs:documentation></xs:annotation>
+            </xs:element>
+        </xs:sequence>
+        <xs:attributeGroup ref="attlist.response"/>
+    </xs:complexType></xs:element>
+    <xs:attributeGroup name="attlist.response">
+        <xs:attribute name="type" default="url">
+            <xs:simpleType>
+                <xs:restriction base="xs:token">
+                    <xs:enumeration value="none"/>
+                    <xs:enumeration value="screen-last">
+                        <xs:annotation><xs:documentation>
+                            Go to the screen from the last request (via screen history) unless there is a saved one
+                            from some previous request (using the save-current-screen attribute, done automatically for
+                            login). If neither available will go to the default screen (just to root with whatever
+                            defaults are setup for each subscreen).
+                        </xs:documentation></xs:annotation>
+                    </xs:enumeration>
+                    <xs:enumeration value="screen-last-noparam"/>
+                    <xs:enumeration value="url"/>
+                </xs:restriction>
+            </xs:simpleType>
+        </xs:attribute>
+        <xs:attribute name="url" type="xs:string">
+            <xs:annotation><xs:documentation>
+                The URL to follow in response, based on the url-type. The default url-type is "screen-path" which means
+                the value here is a path from the current screen to the desired screen, transition, or sub-screen content.
+
+                Use "." to represent the current screen, and ".." to represent the parent screen on the runtime
+                screen path. The ".." can be used multiple times, such as "../.." to get to the parent screen of the
+                parent screen (the grand-parent screen).
+
+                If the screen-path type url starts with a "/" it will be relative to the root screen instead of relative
+                to the current screen. If it starts with a "//" it will be relative to the root screen and a sparse
+                path, meaning that each path item specified will be searched for under the previous and does not have
+                to be a direct subscreen.
+
+                If the url-type is "plain" then this can be any valid URL (relative on current domain or absolute).
+            </xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="url-type" default="screen-path">
+            <xs:simpleType>
+                <xs:restriction base="xs:token">
+                    <xs:enumeration value="screen-path">
+                        <xs:annotation><xs:documentation>URI to another screen, either relative or from server root.
+                            See documentation on url attribute for more details.</xs:documentation></xs:annotation>
+                    </xs:enumeration>
+                    <xs:enumeration value="plain"/>
+                </xs:restriction>
+            </xs:simpleType>
+        </xs:attribute>
+        <xs:attribute name="parameter-map" type="xs:string">
+            <xs:annotation><xs:documentation>Just like the parameter subelement can be used to specify parameters to
+                pass with the redirect.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <!-- deferred for future version, pending finding a good reason that it is needed:
+        <xs:attribute name="save-last-screen" default="false" type="boolean">
+            <xs:annotation><xs:documentation>
+                Saves the last (previous) screen's path and parameters for future use, generally with the screen-last type of
+                response.
+            </xs:documentation></xs:annotation>
+        </xs:attribute> -->
+        <xs:attribute name="save-current-screen" default="false" type="boolean">
+            <xs:annotation><xs:documentation>Save the current screen's path and parameters for future use, generally
+                with the screen-last type of response.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="save-parameters" default="false" type="boolean">
+            <xs:annotation><xs:documentation>Save the current parameters (and request attributes) before doing a
+                redirect so that the screen rendered after the redirect renders in a context similar to the original
+                request to the transition.</xs:documentation></xs:annotation>
+        </xs:attribute>
+    </xs:attributeGroup>
+
+    <xs:element name="transition-include"><xs:complexType>
+        <xs:attribute name="name" type="name-package" use="required"/>
+        <xs:attribute name="location" type="xs:string" use="required"/>
+        <xs:attribute name="method" type="xs:string"/>
+    </xs:complexType></xs:element>
+
+    <!-- ================ Shell Providers ================ -->
+    <xs:element name="shell-providers"><xs:annotation><xs:documentation>
+        What an app root screen (a subscreen of the apps root) offers the suite shell of /qapps beyond its menu: quick-create
+        kinds for the + menu, Today panel sources, palette actions, document types and search groups, notification topics,
+        key bindings and account menu items. It renders nothing in any render mode. The shellData transition of the root
+        screen (webroot.xml) gathers the providers of the app roots the user may open, once per page load; shellSearch runs
+        their palette sources. An app root whose providers fail is logged and left out.
+
+        A screen attribute is a path under the apps root, such as Commons/QuickCreate or gallery/Widgets, optionally with a
+        query string; the client gets it as a /qapps link, and an item whose screen the user may not view is left out. Labels
+        are localized when the shell data is made. Each kind of child is in sequence order (none counts as 0, ties keep the
+        order written).
+    </xs:documentation></xs:annotation><xs:complexType>
+        <xs:choice minOccurs="0" maxOccurs="unbounded">
+            <xs:element ref="quick-create"/>
+            <xs:element ref="today-source"/>
+            <xs:element ref="palette-action"/>
+            <xs:element ref="palette-type"/>
+            <xs:element ref="palette-source"/>
+            <xs:element ref="notification-topic"/>
+            <xs:element ref="keymap"/>
+            <xs:element ref="account-menu-item"/>
+            <xs:element ref="assist-prompt"/>
+            <xs:element ref="response-action"/>
+            <xs:element ref="page-action"/>
+            <xs:element ref="inbox-source"/>
+            <xs:element ref="recipient-source"/>
+            <xs:element ref="record-lookup"/>
+            <xs:element ref="record-link"/>
+            <xs:element ref="create-from"/>
+            <xs:element ref="invitation"/>
+            <xs:element ref="contact-card"/>
+            <xs:element ref="meetings-source"/>
+            <xs:element ref="call-context"/>
+            <xs:element ref="home-source"/>
+            <xs:element ref="external-conversation"/>
+            <xs:element ref="sms-consent"/>
+            <xs:element ref="call-target"/>
+            <xs:element ref="chat-target"/>
+            <xs:element ref="chat-calendar"/>
+            <xs:element ref="shell-indicator"/>
+            <xs:element ref="fill-source"/>
+        </xs:choice>
+    </xs:complexType></xs:element>
+    <xs:attributeGroup name="provider-attributes">
+        <xs:attribute name="name" type="xs:string" use="required"><xs:annotation><xs:documentation>Provider-qualified
+            (boss.internal): the sourceId of what it answers, and its key in a screen-extend.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="service" type="xs:string" use="required"><xs:annotation><xs:documentation>The service that
+            answers, implementing the hook's interface. It runs as the app root that declares it, with that app's
+            authorization and entity filters; a userId or app passed as data grants nothing.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="sequence" type="xs:integer"/>
+    </xs:attributeGroup>
+    <xs:complexType name="provider-type">
+        <xs:attributeGroup ref="provider-attributes"/>
+    </xs:complexType>
+    <xs:element name="inbox-source" type="provider-type"><xs:annotation><xs:documentation>
+        Comms providers (plans/archive/Comms-Framework.md §3.3). The framework calls every provider of a hook declared by the app roots
+        the user may open (org.moqui.ui.ShellServices.call#Providers) and combines the answers: a read runs each in its own
+        transaction, and one that fails is logged and listed in failedParts while the others answer; a mutation reports the
+        first failure; with no provider the feature is skipped (unavailable). inbox-source: accounts, settings and pages of
+        threads (the Internal account and mailboxes of IronStone BOSS).
+    </xs:documentation></xs:annotation></xs:element>
+    <xs:element name="recipient-source" type="provider-type"><xs:annotation><xs:documentation>People, groups and lists with
+        addresses for a text (Compose's recipients).</xs:documentation></xs:annotation></xs:element>
+    <xs:element name="record-lookup" type="provider-type"><xs:annotation><xs:documentation>Record cards (entityName, id, title,
+        status, url) for a text or id.</xs:documentation></xs:annotation></xs:element>
+    <xs:element name="record-link" type="provider-type"><xs:annotation><xs:documentation>Links a message or chat event to a
+        record.</xs:documentation></xs:annotation></xs:element>
+    <xs:element name="create-from" type="provider-type"><xs:annotation><xs:documentation>Creates a record (a task, a request)
+        from a message or chat event; answers the new record's url.</xs:documentation></xs:annotation></xs:element>
+    <xs:element name="invitation" type="provider-type"><xs:annotation><xs:documentation>Answers a calendar invitation (an iMIP
+        part).</xs:documentation></xs:annotation></xs:element>
+    <xs:element name="contact-card" type="provider-type"><xs:annotation><xs:documentation>A contact card for an address or
+        number, with an add-to-contacts action.</xs:documentation></xs:annotation></xs:element>
+    <xs:element name="meetings-source" type="provider-type"><xs:annotation><xs:documentation>A user's meetings in a range, with
+        their call links.</xs:documentation></xs:annotation></xs:element>
+    <xs:element name="call-context" type="provider-type"><xs:annotation><xs:documentation>Who a caller is and their open records
+        (a screen pop).</xs:documentation></xs:annotation></xs:element>
+    <xs:element name="home-source" type="provider-type"><xs:annotation><xs:documentation>Other cards of the Comms Home and their
+        rows.</xs:documentation></xs:annotation></xs:element>
+    <xs:element name="external-conversation" type="provider-type"><xs:annotation><xs:documentation>Files a bridged conversation
+        on a record, with an idempotency key.</xs:documentation></xs:annotation></xs:element>
+    <xs:element name="sms-consent" type="provider-type"><xs:annotation><xs:documentation>Whether a promotional text may go
+        from one of our numbers to a number (consent: true or false); with no provider saying yes it is
+        refused.</xs:documentation></xs:annotation></xs:element>
+    <xs:element name="call-target" type="provider-type"><xs:annotation><xs:documentation>Which of the users the current
+        user would call, transfer a call to or add to a call are refused (refusedUserIdList), for an app that keeps them to
+        the user's own organizations; with no provider any enabled user may be reached, and a provider that fails refuses
+        them all.</xs:documentation></xs:annotation></xs:element>
+    <xs:element name="chat-target" type="provider-type"><xs:annotation><xs:documentation>Which of the users the current
+        user would find in the people search, message, put in a chat room or mention in a public room are refused
+        (refusedUserIdList), for an app that keeps them to the user's own organizations; a refused user is answered as one
+        that does not exist. With no provider any enabled user may be reached, and a provider that fails refuses them
+        all.</xs:documentation></xs:annotation></xs:element>
+
+    <xs:element name="chat-calendar" type="provider-type"><xs:annotation><xs:documentation>Puts a chat event on the current
+        user's calendar, changes or removes it (org.moqui.comms.ProviderInterfaces.chat#CalendarEntry, called by
+        org.moqui.chat.ChatCalServices): given only the event's room, message and an action, it reads the event and the
+        user's answer itself. With no provider a chat event is offered as an .ics file.</xs:documentation></xs:annotation></xs:element>
+    <xs:element name="shell-indicator" type="provider-type"><xs:annotation><xs:documentation>The status chips of the shell's
+        app bar for the current user, on every screen (the /shellIndicators transition, asked when the page starts and again
+        when a push its answer names comes or after its refreshInSeconds): called with no parameters, it answers indicators, each
+        {key, label, icon, tone, url, title, refreshInSeconds (from now)}, an empty list when there is nothing to show, and
+        refreshOn [{topicPrefix, events}], the pushes on which the shell asks again. A component's conf may answer it too,
+        for every signed-in user (mr-moqui-conf.xsd screen-facade shell-providers: the framework's live location).</xs:documentation></xs:annotation></xs:element>
+    <xs:element name="fill-source" type="provider-type"><xs:annotation><xs:documentation>A person's details for a form of a web
+        page (org.moqui.comms.ProviderInterfaces.fill#Source, called by org.moqui.ui.ShellServices.get#FillRecords for the
+        desktop app's "Fill from a contact", plans/archive/Autofill-Tools.md §3.8): given text, the people and organizations it finds
+        that the user may see; given partyId, that one record, or none when the user may not see it. Each record
+        {partyId, label, fullName, organization, email, phone, address1, address2, city, region, postalCode, country,
+        countryCode}. With no provider only the user's own account (name and email) is offered.</xs:documentation></xs:annotation></xs:element>
+
+    <!-- ================ Declared actions and panels ================ -->
+    <xs:attributeGroup name="ext-item-attributes">
+        <xs:attribute name="name" type="xs:string" use="required"><xs:annotation><xs:documentation>Provider-qualified
+            (boss.createTask): the key a screen-extend replaces it by.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="slot" type="xs:string" use="required"><xs:annotation><xs:documentation>Where the screen shows it: one
+            of the slots the screen's component renders (Comms: message-actions, thread-toolbar, room-header,
+            chat-message-actions, compose-toolbar, call-actions, voicemail-actions; panels: room-panel, contact-card,
+            mailbox-sidebar).</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="sequence" type="xs:integer"/>
+        <xs:attribute name="label" type="xs:string"/>
+        <xs:attribute name="icon" type="xs:string"/>
+        <xs:attribute name="screen" type="xs:string"><xs:annotation><xs:documentation>A path from this screen (Dialog,
+            ../Other/Page), never a location or URL. Left out for a user who may not view it.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="target" default="dialog"><xs:simpleType><xs:restriction base="xs:token">
+            <xs:enumeration value="dialog"/><xs:enumeration value="page"/>
+        </xs:restriction></xs:simpleType></xs:attribute>
+        <xs:attribute name="condition" type="xs:string"><xs:annotation><xs:documentation>A display test on the item's
+            fields: field, !field, field == 'value' or field != 'value'. Never an authorization rule: the target checks access
+            when called.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="hook" type="xs:string"><xs:annotation><xs:documentation>A provider hook the item needs
+            (create-from, record-link): it is left out for a user no app answers that hook for.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="permission" type="xs:string"><xs:annotation><xs:documentation>A user permission
+            (UserPermission) the item needs: it is left out for a user without it. A display gate only, for an action every
+            user of the screen would see and most would be refused: the target still checks access when called.</xs:documentation></xs:annotation></xs:attribute>
+    </xs:attributeGroup>
+    <xs:element name="ext-action"><xs:annotation><xs:documentation>
+        An action another app adds to this screen's items (plans/archive/Comms-Framework.md §3.3): a .qvue screen renders the actions of
+        a slot in its menus (m-ext-actions), the terminal client lists them. Exactly one of screen (opened with the mapped
+        parameters, as a dialog or a page) or transition (a transition of this screen, posted with them).
+    </xs:documentation></xs:annotation><xs:complexType>
+        <xs:sequence><xs:element name="parameter" minOccurs="0" maxOccurs="unbounded"><xs:annotation><xs:documentation>
+            A parameter of the target and the item field it takes (from; the same name when empty), or a fixed value. Nothing
+            else of the item is passed.</xs:documentation></xs:annotation><xs:complexType>
+            <xs:attribute name="name" type="xs:string" use="required"/>
+            <xs:attribute name="from" type="xs:string"/>
+            <xs:attribute name="value" type="xs:string"/>
+        </xs:complexType></xs:element></xs:sequence>
+        <xs:attributeGroup ref="ext-item-attributes"/>
+        <xs:attribute name="transition" type="xs:string"/>
+        <xs:attribute name="confirm" type="xs:string"/>
+    </xs:complexType></xs:element>
+    <xs:element name="ext-panel"><xs:annotation><xs:documentation>
+        A panel another app adds to a slot of this screen (m-ext-panel): the screen at screen, loaded with the mapped parameters.
+        It decides per item and renders nothing when nothing applies; one that fails shows a named unavailable state and the
+        other panels still render.
+    </xs:documentation></xs:annotation><xs:complexType>
+        <xs:sequence><xs:element name="parameter" minOccurs="0" maxOccurs="unbounded"><xs:complexType>
+            <xs:attribute name="name" type="xs:string" use="required"/>
+            <xs:attribute name="from" type="xs:string"/>
+        </xs:complexType></xs:element></xs:sequence>
+        <xs:attributeGroup ref="ext-item-attributes"/>
+    </xs:complexType></xs:element>
+    <xs:attributeGroup name="shell-link-attributes">
+        <xs:attribute name="label" type="xs:string" use="required"/>
+        <xs:attribute name="icon" type="xs:string"><xs:annotation><xs:documentation>A Quasar icon name, Material Symbols
+            outlined (sym_o_add_task) or Material Icons, or CSS classes when it has a space.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="sequence" type="xs:integer"/>
+    </xs:attributeGroup>
+    <xs:element name="quick-create"><xs:annotation><xs:documentation>
+        A kind of record the shell's + menu creates in a dialog (m-dynamic-dialog), with the screen context as parameters
+        (recordEntity, recordId). Without a screen it opens the theme's STRT_QUICK_CREATE screen with kind as a parameter;
+        with neither it is left out. The current app's kinds come first in the menu.
+    </xs:documentation></xs:annotation><xs:complexType>
+        <xs:sequence><xs:element ref="parameter" minOccurs="0" maxOccurs="unbounded"><xs:annotation><xs:documentation>
+            A query parameter added to the screen link: name and value, the value as written.</xs:documentation></xs:annotation></xs:element></xs:sequence>
+        <xs:attribute name="kind" type="xs:string" use="required"/>
+        <xs:attributeGroup ref="shell-link-attributes"/>
+        <xs:attribute name="screen" type="xs:string"/>
+        <xs:attribute name="requires-record" type="boolean" default="false"><xs:annotation><xs:documentation>Offered only
+            while a record is in the screen context (an activity on the record).</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="condition-service" type="xs:string"><xs:annotation><xs:documentation>
+            A service that says whether to offer this kind to the current user, beyond the grant of its screen (Clock in
+            only to someone who clocks). The shell calls it each time it makes the shell data (and the providers the tray
+            reads, which it keeps up to ten minutes), in a transaction of its own and as the app root that declares the
+            kind, with that app's authorization and entity filters; it gets kind and nothing else, answers for the session's
+            user (a user named as data grants nothing) and implements org.moqui.ui.ShellServices.offer#QuickCreate: its
+            out-parameter offer true offers the kind. False, no answer, or a service that fails or is missing leaves out
+            this kind alone, and a failure is logged with the app, kind and service. Keep it cheap: it runs on every page
+            load of the shell.
+        </xs:documentation></xs:annotation></xs:attribute>
+    </xs:complexType></xs:element>
+    <xs:element name="today-source"><xs:annotation><xs:documentation>
+        A service the Today panel calls for the items this app adds to it (open RFQs for Sales, late shipments for
+        Warehouse). The panel screen names the parameters; the service name goes to the client.
+    </xs:documentation></xs:annotation><xs:complexType>
+        <xs:attribute name="service" type="xs:string" use="required"/>
+        <xs:attribute name="label" type="xs:string"/>
+    </xs:complexType></xs:element>
+    <xs:element name="palette-action"><xs:annotation><xs:documentation>
+        An entry of the palette's Actions group ("Create sales order", "Receive shipment") that opens a screen.
+    </xs:documentation></xs:annotation><xs:complexType>
+        <xs:sequence><xs:element ref="parameter" minOccurs="0" maxOccurs="unbounded"/></xs:sequence>
+        <xs:attributeGroup ref="shell-link-attributes"/>
+        <xs:attribute name="screen" type="xs:string" use="required"/>
+    </xs:complexType></xs:element>
+    <xs:element name="palette-type"><xs:annotation><xs:documentation>
+        A search DataDocument type this app's records are found by. Every palette source gets the union of the types of the
+        apps the user may open as docTypes, so a Records source searches only what those apps show.
+    </xs:documentation></xs:annotation><xs:complexType>
+        <xs:attribute name="doc-type" type="xs:string" use="required"/>
+    </xs:complexType></xs:element>
+    <xs:element name="palette-source"><xs:annotation><xs:documentation>
+        A palette group answered by a service on the server (shellSearch); the service name is never sent to the client,
+        and only the sources of the apps the user may open run. The service gets text, limit (rows wanted, 5 by default),
+        docTypes (a List of the palette-type document types of the apps the user may open) and, for a source with an
+        id-pattern, idMatch=true. It answers rows, a List of Maps with title, subtitle, icon and url (a /qapps link), and
+        optionally moreUrl, the link of a full search for the text. A source that fails is logged by group and service and
+        its group left out; one that answers no rows is left out too.
+    </xs:documentation></xs:annotation><xs:complexType>
+        <xs:attribute name="group" type="xs:string" use="required"><xs:annotation><xs:documentation>The group name, which a
+            shellSearch request may name in groups to narrow the search (the client maps its prefixes to groups).</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="label" type="xs:string"><xs:annotation><xs:documentation>The group's heading; the group name
+            when empty.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="icon" type="xs:string"/>
+        <xs:attribute name="service" type="xs:string" use="required"/>
+        <xs:attribute name="prefix" type="xs:string"><xs:annotation><xs:documentation>A typed prefix that narrows the palette
+            to this group (@ people, # rooms); the palette keeps > for actions and : for screens.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="id-pattern" type="xs:string"><xs:annotation><xs:documentation>A regular expression the whole
+            text must match for this source to run, as for an id lookup.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="sequence" type="xs:integer"><xs:annotation><xs:documentation>The groups of a search are in
+            sequence order across the apps.</xs:documentation></xs:annotation></xs:attribute>
+    </xs:complexType></xs:element>
+    <xs:element name="notification-topic"><xs:annotation><xs:documentation>
+        A NotificationMessage topic this app sends to users, for the Notifications panel's filter by app.
+    </xs:documentation></xs:annotation><xs:complexType>
+        <xs:attribute name="topic" type="xs:string" use="required"/>
+    </xs:complexType></xs:element>
+    <xs:element name="keymap"><xs:annotation><xs:documentation>
+        Key bindings of this app for the shell's keymap registry (moqui.keymap) and its ? overlay. The terminal client
+        reads the go-to chords among them, g and one key (g o), and lists them in its help; the other keys are the
+        browser's alone (docs/ui/TUI.md, Keys).
+    </xs:documentation></xs:annotation><xs:complexType>
+        <xs:sequence><xs:element name="key" minOccurs="0" maxOccurs="unbounded"><xs:complexType>
+            <xs:attribute name="keys" type="xs:string" use="required"><xs:annotation><xs:documentation>The keys: ctrl+k, or a
+                chord such as g i.</xs:documentation></xs:annotation></xs:attribute>
+            <xs:attribute name="label" type="xs:string"/>
+            <xs:attribute name="screen" type="xs:string"><xs:annotation><xs:documentation>The screen the key opens; a key to
+                a screen the user may not view is left out.</xs:documentation></xs:annotation></xs:attribute>
+            <xs:attribute name="action" type="xs:string"><xs:annotation><xs:documentation>Instead of a screen, the name of a
+                client action of the shell (palette, quickCreate).</xs:documentation></xs:annotation></xs:attribute>
+        </xs:complexType></xs:element></xs:sequence>
+        <xs:attribute name="scope" type="xs:string"><xs:annotation><xs:documentation>The scope the keys are active in; empty
+            is global.</xs:documentation></xs:annotation></xs:attribute>
+    </xs:complexType></xs:element>
+    <xs:element name="account-menu-item"><xs:annotation><xs:documentation>
+        An entry of the shell's account menu (Preferences, Account) that opens a screen.
+    </xs:documentation></xs:annotation><xs:complexType>
+        <xs:sequence><xs:element ref="parameter" minOccurs="0" maxOccurs="unbounded"/></xs:sequence>
+        <xs:attributeGroup ref="shell-link-attributes"/>
+        <xs:attribute name="screen" type="xs:string" use="required"/>
+    </xs:complexType></xs:element>
+    <xs:element name="assist-prompt"><xs:annotation><xs:documentation>
+        A suggested prompt of the Assist drawer (docs/ai/Assist.md GET prompts): a chip on the app's pages, or on screen and
+        the screens below it, for a record of entity when it is set. send="true" sends it at once; otherwise it fills
+        the composer. A prompt whose screen the user may not view is left out.
+    </xs:documentation></xs:annotation><xs:complexType>
+        <xs:attribute name="label" type="xs:string" use="required"/>
+        <xs:attribute name="text" type="xs:string" use="required"/>
+        <xs:attribute name="send" type="boolean" default="false"/>
+        <xs:attribute name="entity" type="xs:string"/>
+        <xs:attribute name="screen" type="xs:string"/>
+        <xs:attribute name="sequence" type="xs:integer"/>
+    </xs:complexType></xs:element>
+    <xs:element name="response-action"><xs:annotation><xs:documentation>
+        An action on an Assist answer (docs/ai/Assist.md GET prompts): the screen opens in the quick-create frame with the
+        answer's text in text-parameter, and with the page's record (entityName, recordId) when there is one; with
+        requires-record="true" it is offered only when the page has a record ("Send as message", "Log as note").
+    </xs:documentation></xs:annotation><xs:complexType>
+        <xs:attribute name="label" type="xs:string" use="required"/>
+        <xs:attribute name="icon" type="xs:string"/>
+        <xs:attribute name="screen" type="xs:string" use="required"/>
+        <xs:attribute name="text-parameter" type="xs:string" use="required"/>
+        <xs:attribute name="requires-record" type="boolean" default="false"/>
+        <xs:attribute name="sequence" type="xs:integer"/>
+    </xs:complexType></xs:element>
+
+    <xs:element name="page-action"><xs:annotation><xs:documentation>
+        An action of the Assist drawer's header on every app page of a user who may open this app: it opens the drawer with
+        the agent named, whose suggested prompts for the page follow (the dev-aide's "Customize this screen" on a dev
+        instance, plans/archive/design-dev-aide.md 3.5). A user without the agent is not offered it. With screen instead, it opens
+        that screen of this app (a path under its root) with the page's path and query as the page parameter (the
+        dev-aide's "Open in screen builder").
+    </xs:documentation></xs:annotation><xs:complexType>
+        <xs:attribute name="label" type="xs:string" use="required"/>
+        <xs:attribute name="icon" type="xs:string"/>
+        <xs:attribute name="agent" type="xs:string"/>
+        <xs:attribute name="screen" type="xs:string"/>
+        <xs:attribute name="sequence" type="xs:integer"/>
+    </xs:complexType></xs:element>
+
+    <!-- ================ Subscreens ================ -->
+    <xs:element name="subscreens"><xs:annotation>
+        <xs:documentation>
+            Declare subscreens for this screen. One subscreen at a time is active, based on the "screen path" used to
+            access this screen. The parent screen (this screen) will be the current element in the screen path and the
+            next screen path element will be the name of the subscreen of this screen to use.
+
+            If there is no additional element in the screen path or the next element is not a valid subscreen-item.name
+            then the default-item will be the active subscreen. 
+
+            There are four ways to add subscreens to a screen (in order of override):
+
+            1. for screens within a single application by directory structure:
+                create a directory in the directory where the parent screen is named the same as
+                the parent screen's filename and put XML Screen files in that directory (name=filename up to .xml,
+                title=screen.default-title, location=parent screen minus filename plus directory and filename for
+                subscreen)
+            2. for including screens that are part of another application, or shared and not in any application:
+                subscreens-item elements below the screen.subscreens element (this element)
+            3. for adding screens or changing order and title of screens to an existing application:
+                screen-facade.screen and subscreens-item elements in the Moqui Conf XML file including MoquiConf.xml in
+                a component; this subscreens-item element is much like the subscreens.subscreens-item element
+            4. for adding screens, removing screens, or changing order and title of screens to an existing application:
+                a record in the moqui.screen.SubscreensItem entity
+
+            There are two visual elements (widgets) that come from the subscreens, a menu and the active subscreen.
+            Those are included with the widgets using the "subscreens-menu" and "subscreens-active" elements, or the
+            "subscreens-panel" element.
+        </xs:documentation>
+    </xs:annotation><xs:complexType>
+        <xs:sequence>
+            <xs:element ref="conditional-default" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element ref="subscreens-item" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+        <xs:attribute name="default-item" type="xs:string"><xs:annotation><xs:documentation>
+            The name of the default subscreen-item. Used when then screen-path ends on this screen so we
+            know which subscreen-item to activate.
+
+            If empty the first subscreen-item will be the default.
+        </xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="always-use-full-path" type="boolean" default="false"/>
+    </xs:complexType></xs:element>
+    <xs:element name="conditional-default"><xs:complexType>
+        <xs:attribute name="condition" type="xs:string" use="required">
+            <xs:annotation><xs:documentation>Groovy condition expression (evaluates to a boolean) used to determine
+                if the specified subscreens item is the one to use by default instead of the on specified in the
+                subscreens.@default-item attribute.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="item" type="xs:string" use="required">
+            <xs:annotation><xs:documentation>The subscreens item to make the default.</xs:documentation></xs:annotation>
+        </xs:attribute>
+    </xs:complexType></xs:element>
+    <xs:element name="subscreens-item"><xs:annotation><xs:documentation>
+        One way to add a subscreen. This is most commonly used to refer to a subscreen that is located in another
+        application, another part of this application, that is not in any application and is meant to be shared,
+        or is in a different type of location than the parent screen.
+
+        One subscreens-item is active at a time, meaning that screen is shown and the tab/etc for that screen is
+        highlighted.
+    </xs:documentation></xs:annotation><xs:complexType>
+        <xs:attribute name="name" type="name-plain" use="required"><xs:annotation><xs:documentation>
+            The name of the subscreens item for use in the screen path. The screen path element following the
+            one for the parent screen of the item will match on this name.
+
+            Subscreen Item names should be camel-cased and start with a upper-case letter (just like screen
+            filenames start with a upper-case letter).
+        </xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="location" type="xs:string"><xs:annotation><xs:documentation>
+            Subscreen location can include various prefixes to support including from a file, http, component,
+            or a content repository.
+
+            If empty defaults to the value of the name attribute under the current screen (in the directory
+            with the same name as the current screen), and can be a screen or sub-content.
+        </xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="menu-title" type="xs:string"/>
+        <xs:attribute name="menu-index" type="xs:positiveInteger"><xs:annotation><xs:documentation>
+            If specified this item will be inserted in existing list of subscreens at this index (1-based).
+            If empty this item will be added to the end of the list (after the directory load, before the
+            entity load).
+        </xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="menu-group" type="xs:string"><xs:annotation><xs:documentation>
+            The group this item is in (Security, Integration), localized: a long flat menu is drawn with the group's name
+            as a caption above the first of each run of items that share one, in the drawer of the browser and of the
+            terminal. It does not order the items: give the items of a group menu indexes that follow each other. An
+            item with no group has no caption; a menu where no item has one is drawn as before. Defaults to the
+            default-menu-group of the screen at location. The menu data has it as each item's group.
+        </xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="menu-include" type="xs:string" default="true"><xs:annotation><xs:documentation>
+            true, false, or an expression evaluated per request. An expression is JavaScript run when a menu is built,
+            in the context disable-when has (for example ec.user.hasPermission('LOAD_RUNNER')); when it is false the
+            item is left out of the menu, unless it is the item on the current path. An expression that fails leaves
+            the item out and is logged. It only hides the item: the screen's own authorization still decides who may
+            open it. (In Moqui Java this is a boolean.)
+        </xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="no-sub-path" type="boolean" default="false"><xs:annotation><xs:documentation>
+            If true the sub-screens of the sub-screen may be referenced directly under this screen, skipping the screen path element
+            for the sub-screen.
+        </xs:documentation></xs:annotation></xs:attribute>
+        <!-- no longer supported, may support again in the future (see ScreenDefinition.SubscreensItem.getDisable(), not used anywhere)
+        <xs:attribute name="disable-when" type="xs:string">
+            <xs:annotation><xs:documentation>This condition is run the subscreens menu is rendered to see if the
+                item is available (otherwise the button/link/etc is disabled).</xs:documentation></xs:annotation>
+        </xs:attribute>
+        -->
+    </xs:complexType></xs:element>
+    <xs:element name="subscreens-menu" substitutionGroup="AllWidgets"><xs:complexType>
+        <xs:attribute name="type" default="tab">
+            <xs:simpleType><xs:restriction base="xs:token">
+                <xs:enumeration value="tab"/>
+                <xs:enumeration value="popup"/>
+            </xs:restriction></xs:simpleType>
+        </xs:attribute>
+        <xs:attribute name="id" type="xs:string" use="required"/>
+        <xs:attribute name="title" type="xs:string"/>
+        <xs:attribute name="width" type="xs:string"/>
+        <xs:attribute name="header-menus-id" type="xs:string" default="header-menus"/>
+    </xs:complexType></xs:element>
+    <xs:element name="subscreens-active" substitutionGroup="AllWidgets"><xs:complexType>
+        <xs:attribute name="id" type="xs:string" use="optional"/>
+    </xs:complexType></xs:element>
+    <xs:element name="subscreens-panel" substitutionGroup="AllWidgets"><xs:annotation><xs:documentation>
+        The subscreen menu and the active subscreen together.
+    </xs:documentation></xs:annotation><xs:complexType>
+        <xs:attribute name="type" default="tab">
+            <xs:annotation><xs:documentation>
+                tab: tabs over the active subscreen. popup: the menu in the header menus.
+
+                wizard (IronStone style-guide §3.10): a stepper with one step per subscreen, in menu order, titled by the menu
+                titles; the active subscreen is the current step, so the URL holds the step. Next submits the step form (the
+                first form-single of the step screen that is not in a list or a dialog) to its transition and, when the
+                answer has no errors, goes to the next step with the current parameters and those the answer gives (the
+                transition's default-response parameters); an answer that names another screen goes there instead, so a step
+                may skip steps or leave the wizard. A step without a form goes on at once. Back goes to the step before
+                without submitting, and a done step's header goes back to it, so a step keeps what it saved. The last step's
+                button (finish-text) submits its form and follows the answer; it only shows when the step has a form. The
+                step form's own submit button does the same as Next. In qvt an m-subscreens-wizard, which reads the steps
+                from the menu data in the browser (server-static too); in html the steps as a numbered sequence of links with
+                Back and Next links.
+
+                stack: the first subscreen in menu order is the bottom of the stack and the others open over it with a
+                breadcrumb back to it; no tabs (qvt m-subscreens-stack; html a breadcrumb).
+            </xs:documentation></xs:annotation>
+            <xs:simpleType><xs:restriction base="xs:token">
+                <xs:enumeration value="tab"/>
+                <xs:enumeration value="popup"/>
+                <xs:enumeration value="stack"/>
+                <xs:enumeration value="wizard"/>
+            </xs:restriction></xs:simpleType>
+        </xs:attribute>
+        <xs:attribute name="id" type="xs:string" use="required"/>
+        <xs:attribute name="title" type="xs:string"/>
+        <xs:attribute name="header-menus-id" type="xs:string" default="header-menus"/>
+        <xs:attribute name="finish-text" type="xs:string"><xs:annotation><xs:documentation>For type wizard: the label of
+            the last step's button, Finish by default (localized). Next and Back are localized too.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="draft-form" type="xs:string"><xs:annotation><xs:documentation>For a qvt wizard only: the exact
+            form name whose unsaved fields survive Back/header navigation while this wizard is mounted. Requires
+            draft-fields and draft-parameter. Does not submit, use browser storage or change the server's draft.
+            A successful save discards its submitted snapshot; newer edits remain. Finish, a different or missing scope,
+            and leaving the wizard discard the draft. Other render modes retain their existing save/Back behavior.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="draft-fields" type="xs:string"><xs:annotation><xs:documentation>Comma-separated allowlist of
+            non-secret field names to keep for draft-form. Never include passwords, tokens or other credentials. Only
+            scalar values and arrays of scalar values are kept; all other fields remain server-provided.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="draft-parameter" type="xs:string"><xs:annotation><xs:documentation>The current URL parameter
+            that scopes the draft, such as emailAccountId. An empty or changed value clears the draft; a new mounted
+            wizard starts empty even for the same id.</xs:documentation></xs:annotation></xs:attribute>
+    </xs:complexType></xs:element>
+
+    <!-- ================ Sections ================ -->
+    <xs:element name="section" substitutionGroup="AllWidgets"><xs:complexType>
+        <xs:group ref="section-elements"/>
+        <xs:attribute name="name" type="name-plain" use="required">
+            <xs:annotation><xs:documentation>A name for the section, used for reference within the screen.
+                Must be specified and must be unique within the screen.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="ai-opt-out" type="boolean" default="false">
+            <xs:annotation><xs:documentation>True for a section whose content no AI model may read: an agent's
+                render runs nothing of it and shows "Not shared with AI" in its place, and in the browser its
+                rich-text fields offer no text actions and Assist leaves its forms out of the page state. As
+                the field attribute of the same name (mr-xml-form.xsd), for every field and text in the
+                section.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="condition" type="xs:string">
+            <xs:annotation><xs:documentation>A condition expression, just like the section.condition.expression
+                element but more concise.</xs:documentation></xs:annotation>
+        </xs:attribute>
+    </xs:complexType></xs:element>
+    <xs:element name="section-iterate" substitutionGroup="AllWidgets"><xs:complexType>
+        <xs:group ref="section-elements"/>
+        <xs:attribute name="name" type="name-plain" use="required">
+            <xs:annotation><xs:documentation>
+                A name for the section, used for external reference within the screen.
+            </xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="list" type="xs:string" use="required">
+            <xs:annotation><xs:documentation>
+                The name of the field that contains the list to iterate over.
+            </xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="ai-opt-out" type="boolean" default="false">
+            <xs:annotation><xs:documentation>As the section attribute: no AI model reads what the section shows for
+                any entry.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="entry" type="xs:string" use="required">
+            <xs:annotation><xs:documentation>
+                The name of the field that will contain each entry as we iterate through the list.
+            </xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="key" type="xs:string">
+            <xs:annotation><xs:documentation>
+                If list points to a Map or List of MapEntry the key will be put where this refers to, the value
+                where the entry attribute refers to.
+            </xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="condition" type="xs:string">
+            <xs:annotation><xs:documentation>A condition expression, just like the section-iterate.condition.expression
+                element but more concise.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="paginate" type="boolean" default="false">
+            <xs:annotation><xs:documentation>Indicate if this section is paginated or not, false by default.</xs:documentation></xs:annotation>
+        </xs:attribute>
+    </xs:complexType></xs:element>
+
+    <xs:element name="widgets"><xs:complexType>
+        <xs:group ref="widget-elements" minOccurs="0" maxOccurs="unbounded"/></xs:complexType></xs:element>
+    <xs:element name="fail-widgets"><xs:complexType>
+        <xs:group ref="widget-elements" minOccurs="0" maxOccurs="unbounded"/></xs:complexType></xs:element>
+
+    <xs:element name="section-include" substitutionGroup="AllWidgets"><xs:complexType>
+        <xs:attribute name="name" type="name-plain" use="required">
+            <xs:annotation><xs:documentation>
+                A name for the section, used for reference within the screen.
+                Must be specified and must be unique within the screen.
+            </xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="location" type="xs:string" use="required">
+            <xs:annotation><xs:documentation>
+                Location of the screen containing the section to include.
+            </xs:documentation></xs:annotation>
+        </xs:attribute>
+    </xs:complexType></xs:element>
+
+    <!-- ================ Containers ================ -->
+    <xs:element name="container" substitutionGroup="AllWidgets"><xs:complexType>
+        <xs:group ref="widget-elements" minOccurs="0" maxOccurs="unbounded"/>
+        <xs:attribute name="id" type="xs:string"/>
+        <xs:attribute name="style" type="xs:string"/>
+        <xs:attribute name="type" default="div"><xs:simpleType><xs:restriction base="xs:token">
+            <xs:enumeration value="div"/><xs:enumeration value="span"/>
+            <xs:enumeration value="ul"/><xs:enumeration value="ol"/><xs:enumeration value="li"/>
+            <xs:enumeration value="dl"/><xs:enumeration value="dd"/>
+            <xs:enumeration value="header"/><xs:enumeration value="footer"/>
+            <xs:enumeration value="code"/><xs:enumeration value="pre"/>
+            <xs:enumeration value="hr"/><xs:enumeration value="i"/>
+        </xs:restriction></xs:simpleType></xs:attribute>
+    </xs:complexType></xs:element>
+
+    <xs:element name="container-box" substitutionGroup="AllWidgets"><xs:complexType>
+        <xs:sequence>
+            <xs:element name="box-header"><xs:complexType>
+                <xs:group ref="widget-elements" minOccurs="0" maxOccurs="unbounded"/>
+                <xs:attribute name="title" type="xs:string"/>
+            </xs:complexType></xs:element>
+            <xs:element name="box-toolbar" minOccurs="0"><xs:complexType>
+                <xs:group ref="widget-elements" minOccurs="0" maxOccurs="unbounded"/></xs:complexType></xs:element>
+            <xs:element name="box-body" minOccurs="0"><xs:complexType>
+                <xs:group ref="widget-elements" minOccurs="0" maxOccurs="unbounded"/>
+                <xs:attribute name="height" type="xs:string"/></xs:complexType></xs:element>
+            <xs:element name="box-body-nopad" minOccurs="0"><xs:complexType>
+                <xs:group ref="widget-elements" minOccurs="0" maxOccurs="unbounded"/></xs:complexType></xs:element>
+        </xs:sequence>
+        <xs:attribute name="id" type="xs:string"><xs:annotation><xs:documentation>With an id the box opens as the user left it,
+            by this id and the screen that holds the box (the screen file rendering it, not the leaf of the path: a record
+            header's box is remembered on each of the record's subscreens); the browser keeps it in localStorage, the
+            terminal for the session (a box with an initial, the ones it opens and closes). See docs/ui/Qvt-Client.md, A box
+            remembers.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="type" type="color-context" default="default"/>
+        <xs:attribute name="initial" default="open"><xs:simpleType><xs:restriction base="xs:token">
+            <xs:enumeration value="open"/><xs:enumeration value="closed"/>
+            <!-- for future, save state in UserPreference: <xs:enumeration value="user"/> -->
+        </xs:restriction></xs:simpleType></xs:attribute>
+        <xs:attribute name="condition" type="xs:string">
+            <xs:annotation><xs:documentation>A condition expression, evaluated as a section's condition attribute is (in
+                the same context, by JavaScript truth). When it is false the box renders nothing: no header, toolbar or
+                body. A condition that fails to evaluate is logged and its error shown in place of the box, as for a
+                section. In the qvt-static mode it is a v-if over the box, as a section's.</xs:documentation></xs:annotation>
+        </xs:attribute>
+    </xs:complexType></xs:element>
+
+    <xs:element name="container-row" substitutionGroup="AllWidgets"><xs:annotation>
+        <xs:documentation>A responsive 12-column grid row. For the concept and one possible
+            implementation see http://getbootstrap.com/css/#grid. The columns are its row-col elements, and the row-col
+            elements of the widgets of a section, section-iterate (a column per entry) or section-include in it.</xs:documentation>
+    </xs:annotation><xs:complexType>
+        <xs:choice maxOccurs="unbounded"><xs:element ref="row-col"/><xs:element ref="section"/><xs:element ref="section-iterate"/>
+            <xs:element ref="section-include"/></xs:choice>
+        <xs:attribute name="id" type="xs:string"/>
+        <xs:attribute name="style" type="xs:string"/>
+    </xs:complexType></xs:element>
+    <xs:element name="row-col"><xs:complexType>
+        <xs:group ref="widget-elements" minOccurs="0" maxOccurs="unbounded"/>
+        <xs:attribute name="lg" type="xs:string"><xs:annotation><xs:documentation>The columns of 12 the column takes on a
+            large screen; this and md, sm and xs may be expressions (${wide ? 8 : 12}).</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="md" type="xs:string"/>
+        <xs:attribute name="sm" type="xs:string"/>
+        <xs:attribute name="xs" type="xs:string"/>
+        <xs:attribute name="style" type="xs:string"/>
+        <xs:attribute name="id" type="xs:string"><xs:annotation><xs:documentation>The column's id: an anchor a
+            screen-extend's widgets-extend names.</xs:documentation></xs:annotation></xs:attribute>
+    </xs:complexType></xs:element>
+
+    <xs:element name="container-panel" substitutionGroup="AllWidgets"><xs:annotation>
+        <xs:documentation>
+            This panel can have up to five areas: header, left, center, right, footer. Only the center area is required.
+            This can be re-used within the different areas as well, usually just the center area but could be used to
+            split up even the header and footer.
+
+            If there is an id for the outer container, and each area will have an automatic id as well (with a suffix
+            of: _header, _left, _center, _right, _footer).
+        </xs:documentation>
+    </xs:annotation><xs:complexType>
+        <xs:sequence>
+            <xs:element ref="panel-header" minOccurs="0"/>
+            <xs:element ref="panel-left" minOccurs="0"/>
+            <xs:element ref="panel-center"/>
+            <xs:element ref="panel-right" minOccurs="0"/>
+            <xs:element ref="panel-footer" minOccurs="0"/>
+        </xs:sequence>
+        <xs:attribute name="id" type="xs:string"/>
+    </xs:complexType></xs:element>
+    <xs:attributeGroup name="attlist.panel.header-footer">
+        <xs:attribute name="closable" default="true" type="boolean"/>
+        <xs:attribute name="resizable" default="false" type="boolean"/>
+        <xs:attribute name="spacing" type="xs:string" default="5"/>
+        <xs:attribute name="size" type="xs:string" default="auto"/>
+        <xs:attribute name="size-min" type="xs:float"/>
+        <xs:attribute name="size-max" type="xs:float"/>
+    </xs:attributeGroup>
+    <xs:attributeGroup name="attlist.panel.left-right">
+        <xs:attribute name="closable" default="true" type="boolean"/>
+        <xs:attribute name="resizable" default="true" type="boolean"/>
+        <xs:attribute name="spacing" type="xs:string" default="5"/>
+        <xs:attribute name="size" type="xs:string" default="180"/>
+        <xs:attribute name="size-min" type="xs:float"/>
+        <xs:attribute name="size-max" type="xs:float"/>
+    </xs:attributeGroup>
+    <xs:element name="panel-header"><xs:complexType>
+        <xs:group ref="widget-elements" minOccurs="0" maxOccurs="unbounded"/>
+        <xs:attributeGroup ref="attlist.panel.header-footer"/>
+    </xs:complexType></xs:element>
+    <xs:element name="panel-left"><xs:complexType>
+        <xs:group ref="widget-elements" minOccurs="0" maxOccurs="unbounded"/>
+        <xs:attributeGroup ref="attlist.panel.left-right"/>
+    </xs:complexType></xs:element>
+    <xs:element name="panel-center"><xs:complexType>
+        <xs:group ref="widget-elements" minOccurs="0" maxOccurs="unbounded"/></xs:complexType></xs:element>
+    <xs:element name="panel-right"><xs:complexType>
+        <xs:group ref="widget-elements" minOccurs="0" maxOccurs="unbounded"/>
+        <xs:attributeGroup ref="attlist.panel.left-right"/>
+    </xs:complexType></xs:element>
+    <xs:element name="panel-footer"><xs:complexType>
+        <xs:group ref="widget-elements" minOccurs="0" maxOccurs="unbounded"/>
+        <xs:attributeGroup ref="attlist.panel.header-footer"/>
+    </xs:complexType></xs:element>
+
+    <xs:element name="container-split" substitutionGroup="AllWidgets"><xs:annotation><xs:documentation>
+        A master list beside a detail pane (IronStone style-guide §3.8, §8.2): the split-side (a list, usually a form-list
+        narrowed by a header find) and the split-main (the selected record, often a dynamic-container or a reused record
+        screen). From 1024 px wide the side is side-width px beside the main pane, and its width can be dragged from 200 px
+        to what leaves min-main px to the main pane; the width is kept per id for the session and in the user's
+        preferences (SPLIT_WIDTH_{id}). Below 1024 px, or when the container is narrower than the side and min-main, the
+        panes stack: with a select-parameter the main pane shows (with a back button that clears it) when the URL has a
+        value for it and the side shows when it has none, and without one both show, the side first. The selection is read
+        from the URL in the browser, so a server-static screen can use it. In qvt an m-container-split (a q-splitter); in
+        html two columns (moqui-html.css .split) stacked below 1024 px with a back link; the text modes write the side and
+        then the main pane.
+    </xs:documentation></xs:annotation><xs:complexType>
+        <xs:sequence>
+            <xs:element ref="split-side"/>
+            <xs:element ref="split-main"/>
+        </xs:sequence>
+        <xs:attribute name="id" type="xs:string"><xs:annotation><xs:documentation>Needed for the side width to be
+            kept.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="side-width" type="xs:positiveInteger" default="320"><xs:annotation><xs:documentation>The width of
+            the side pane in px.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="min-main" type="xs:positiveInteger" default="480"><xs:annotation><xs:documentation>The narrowest
+            the main pane may be made by dragging, in px; a container narrower than the side and this stacks.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="side-position" default="left"><xs:simpleType><xs:restriction base="xs:token">
+            <xs:enumeration value="left"/><xs:enumeration value="right"/>
+        </xs:restriction></xs:simpleType></xs:attribute>
+        <xs:attribute name="select-parameter" type="xs:string"><xs:annotation><xs:documentation>The URL parameter that holds
+            the selected record (partyId). The side list's search-form-inputs should name it in skip-fields so the selection
+            does not filter the list.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="back-text" type="xs:string"><xs:annotation><xs:documentation>The label of the stacked layout's
+            back button, Back by default (localized).</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="height" type="xs:string"><xs:annotation><xs:documentation>A CSS height for the side-by-side
+            layout (calc(100vh - 180px)), so each pane scrolls on its own; by default the panes are as tall as their content
+            and scroll with the page.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="style" type="xs:string"/>
+    </xs:complexType></xs:element>
+    <xs:element name="split-side"><xs:complexType>
+        <xs:group ref="widget-elements" minOccurs="0" maxOccurs="unbounded"/></xs:complexType></xs:element>
+    <xs:element name="split-main"><xs:complexType>
+        <xs:group ref="widget-elements" minOccurs="0" maxOccurs="unbounded"/></xs:complexType></xs:element>
+
+    <xs:element name="container-dialog" substitutionGroup="AllWidgets"><xs:annotation>
+        <xs:documentation>The contents start out hidden with only a button with the button-text on it.
+            When the button is clicked on a dialog opens to show the contents.</xs:documentation>
+    </xs:annotation><xs:complexType>
+        <xs:group ref="widget-elements" minOccurs="0" maxOccurs="unbounded"/>
+        <xs:attribute name="id" type="xs:string" use="required"/>
+        <xs:attribute name="button-text" type="xs:string" use="required"/>
+        <xs:attribute name="button-style" type="xs:string"/>
+        <xs:attribute name="title" type="xs:string"/>
+        <xs:attribute name="width" type="xs:string" default="760"/>
+        <xs:attribute name="height" type="xs:string" default="600"/>
+        <xs:attribute name="condition" type="xs:string"/>
+        <xs:attribute name="disable-condition" type="xs:string"><xs:annotation><xs:documentation>
+            If specified and evaluates to true, the dialog's button (with no dialog) is shown disabled and does nothing: the user sees that the action exists
+            and why it is not theirs (disable-message), and can ask for it. Use it for an action the user lacks the authority
+            for; leave out with condition what makes no sense in the record's state, and what would crowd a row or a menu. It
+            is presentation only: the transition must still refuse the user.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="disable-message" type="xs:string"><xs:annotation><xs:documentation>
+            Why the action is disabled (disable-condition), in the user's words, such as "Exchange rates are maintained by a
+            finance administrator of every organization": the tooltip and accessible description in qvt and html, and the
+            hint and message in the terminal. Localized and expanded as the text is.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="type" type="color-context" default="primary"/>
+        <xs:attribute name="icon" type="xs:string"><xs:annotation><xs:documentation>
+            The icon of the button, in place of the default open_in_new: a Material Icons name (add, edit) or, with a space or an
+            fa prefix (fa fa-plus), CSS classes.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="tooltip" type="xs:string"><xs:annotation><xs:documentation>
+            Text shown when the pointer is over the button (a q-tooltip in qvt, the title in html), localized and expanded as the
+            button-text is; an icon-only button should have one.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="shortcut" type="xs:string"><xs:annotation><xs:documentation>
+            The key that opens the dialog, as on link: one character, from anywhere on the screen (or in the dialog this one is
+            in), while focus is not in a text field. Left out in a form-list row.
+        </xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="keep-open" type="boolean" default="false"><xs:annotation><xs:documentation>
+            The dialog stays open after a form in it submits without errors, to enter several records in a row (a run of lines,
+            payments or contacts). The form starts again with its first values (but the fields in keep-values), its first field (or
+            focus-field) takes the focus, the answer's message shows, and the screen behind loads again so its list shows the new
+            record (only the dynamic-container that the form's background-reload-id names, when it has one). The screen the
+            transition answers with is not gone to, and a background-hide-id naming this dialog does not close it. Esc or the close
+            button ends the run. The browser and the terminal; plain html has no dialogs that stay. See docs/ui/Qvt-Client.md
+            (Dialogs that stay open) and docs/ui/TUI.md (Dialogs).
+        </xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="keep-values" type="xs:string"><xs:annotation><xs:documentation>
+            With keep-open: the fields (names, comma separated) whose values stay as the user left them for the next entry, such
+            as the party or the date of a run of entries. The others go back to their first values.
+        </xs:documentation></xs:annotation></xs:attribute>
+    </xs:complexType></xs:element>
+
+    <xs:element name="dynamic-dialog" substitutionGroup="StandaloneFields"><xs:annotation>
+        <xs:documentation>When the button is pressed the dialog contents are loaded from the server at
+            the given transition.</xs:documentation>
+    </xs:annotation><xs:complexType>
+        <xs:sequence><xs:element minOccurs="0" maxOccurs="unbounded" ref="parameter"/></xs:sequence>
+        <xs:attribute name="id" type="xs:string" use="required"/>
+        <xs:attribute name="button-text" type="xs:string" use="required"/>
+        <xs:attribute name="button-style" type="xs:string"/>
+        <xs:attribute name="title" type="xs:string"/>
+        <xs:attribute name="width" type="xs:string" default="760"/>
+        <xs:attribute name="height" type="xs:string" default="600"/>
+        <xs:attribute name="transition" type="xs:string" use="required"/>
+        <xs:attribute name="parameter-map" type="xs:string"><xs:annotation><xs:documentation>A Map to get parameter
+            names and values from in addition to the parameter sub-elements.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="condition" type="xs:string"/>
+        <xs:attribute name="type" type="color-context" default="primary"/>
+        <xs:attribute name="icon" type="xs:string"><xs:annotation><xs:documentation>
+            The icon of the button, in place of the default open_in_new: a Material Icons name (visibility, edit) or, with a space
+            or an fa prefix (fa fa-eye), CSS classes.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="shortcut" type="xs:string"><xs:annotation><xs:documentation>
+            The key that opens the dialog, as on link: one character, from anywhere on the screen (or in the dialog this one is
+            in), while focus is not in a text field. Left out in a form-list row.
+        </xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="keep-open" type="boolean" default="false"><xs:annotation><xs:documentation>
+            The dialog stays open after a form in it submits without errors, to enter several records in a row (a run of lines,
+            payments or contacts). The form starts again with its first values (but the fields in keep-values), its first field (or
+            focus-field) takes the focus, the answer's message shows, and the screen behind loads again so its list shows the new
+            record (only the dynamic-container that the form's background-reload-id names, when it has one). The screen the
+            transition answers with is not gone to, and a background-hide-id naming this dialog does not close it. Esc or the close
+            button ends the run. The browser and the terminal; plain html has no dialogs that stay. See docs/ui/Qvt-Client.md
+            (Dialogs that stay open) and docs/ui/TUI.md (Dialogs).
+        </xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="keep-values" type="xs:string"><xs:annotation><xs:documentation>
+            With keep-open: the fields (names, comma separated) whose values stay as the user left them for the next entry, such
+            as the party or the date of a run of entries. The others go back to their first values.
+        </xs:documentation></xs:annotation></xs:attribute>
+    </xs:complexType></xs:element>
+    <xs:element name="dynamic-container" substitutionGroup="StandaloneFields"><xs:annotation>
+        <xs:documentation>Container contents are immediately loaded from the server at the given
+            transition. Contents may be reloaded based on other actions such as background form submissions.</xs:documentation>
+    </xs:annotation><xs:complexType>
+        <xs:sequence><xs:element minOccurs="0" maxOccurs="unbounded" ref="parameter"/></xs:sequence>
+        <xs:attribute name="id" type="xs:string" use="required"/>
+        <xs:attribute name="transition" type="xs:string" use="required"/>
+        <xs:attribute name="parameter-map" type="xs:string"><xs:annotation><xs:documentation>A Map to get parameter
+            names and values from in addition to the parameter sub-elements.</xs:documentation></xs:annotation></xs:attribute>
+    </xs:complexType></xs:element>
+
+    <xs:element name="button-menu" substitutionGroup="StandaloneFields"><xs:complexType>
+        <xs:sequence>
+            <xs:choice maxOccurs="unbounded">
+                <xs:element ref="link"/>
+                <xs:element ref="label"/>
+                <xs:element ref="dynamic-dialog"/>
+                <xs:element ref="container-dialog"/>
+            </xs:choice>
+        </xs:sequence>
+        <xs:attribute name="text" type="xs:string"/>
+        <xs:attribute name="text-map" type="xs:string">
+            <xs:annotation><xs:documentation>An expression that evaluates to a Map in the context that will be used
+                in addition to the context when expanding the @text value.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="encode" type="boolean" default="true">
+            <xs:annotation><xs:documentation>
+                If true text will be encoded so that it does not interfere with markup of the target output.
+
+                For example, if output is HTML then data presented will be HTML encoded so that all
+                HTML-specific characters are escaped.
+            </xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="icon" type="xs:string"><xs:annotation>
+            <xs:documentation>An icon before the text: a Material Icons name (more_vert, tune) or, with a space or an fa prefix
+                (fa fa-ellipsis-v), CSS classes for an 'i' element.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="badge" type="xs:string"><xs:annotation>
+            <xs:documentation>Text to put in a badge on the right side</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="tooltip" type="xs:string"/>
+        <xs:attribute name="style" type="xs:string"><xs:annotation><xs:documentation>A style (CSS classes) for the
+            menu button.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="btn-type" type="color-context" default="primary"><xs:annotation><xs:documentation>
+            The color of the menu button, as on link: tonal without it or in the given color, the filled primary button
+            with primary written explicitly.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="condition" type="xs:string"><xs:annotation><xs:documentation>
+            If specified and evaluates to false link is not rendered.</xs:documentation></xs:annotation></xs:attribute>
+    </xs:complexType></xs:element>
+
+
+    <!-- ================ Shell ================ -->
+    <xs:element name="context" substitutionGroup="AllWidgets"><xs:annotation><xs:documentation>
+        The screen context of the suite shell: what this screen shows, for quick create (the link chip and prefills),
+        Chatter, record files, the Today panel and Assist. In qvt it is an m-screen-context, which registers the values
+        with the shell's root while the screen is shown (the root's screenContext); in a server-static qvt screen the
+        expressions are bound in the browser over the screen's actions data. It renders nothing in the other modes. The
+        attributes may hold ${} expressions.
+    </xs:documentation></xs:annotation><xs:complexType>
+        <xs:attribute name="record-entity" type="xs:string"><xs:annotation><xs:documentation>The entity of the record the
+            screen shows (mantle.order.OrderHeader).</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="record-id" type="xs:string"><xs:annotation><xs:documentation>Its id, such as ${orderId}. The
+            record is in the context only with an entity and an id.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="title" type="xs:string"><xs:annotation><xs:documentation>The record's title, localized.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="selection-form" type="xs:string"><xs:annotation><xs:documentation>The form-list whose selected
+            rows are the selection.</xs:documentation></xs:annotation></xs:attribute>
+    </xs:complexType></xs:element>
+    <xs:attributeGroup name="AttlistRecordPanel">
+        <xs:attribute name="id" type="xs:string"><xs:annotation><xs:documentation>The id of the panel's dynamic container,
+            for a submit-reload-id or $root.reloadContainer().</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="record-entity" type="xs:string" use="required"><xs:annotation><xs:documentation>The entity of the
+            record (mantle.work.effort.WorkEffort).</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="record-id" type="xs:string" use="required"><xs:annotation><xs:documentation>Its id, such as
+            ${workEffortId}. Without an entity and an id nothing is loaded.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="condition" type="xs:string"><xs:annotation><xs:documentation>If specified and evaluates to
+            false the panel is not rendered.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="style" type="xs:string"><xs:annotation><xs:documentation>CSS classes for the panel.</xs:documentation></xs:annotation></xs:attribute>
+    </xs:attributeGroup>
+    <xs:element name="chatter" substitutionGroup="AllWidgets"><xs:annotation><xs:documentation>
+        The timeline of a record (IronStone design-drawers-commons §15): messages, notes, activities, followers and
+        changes, with the compose bar. The framework stays free of the data model behind it: the element loads the
+        subscreen of the current app root that the theme value STRT_CHATTER_SCREEN names (BOSS: Chatter, mounted in every
+        app root from Shared/Chatter.xml) as its own request, &lt;app root&gt;/&lt;name&gt;?recordEntity=&amp;recordId=&amp;appRoot=, so
+        the app's authorization and entity filters apply. In qvt an m-chatter, whose expressions are bound over the actions
+        data in a server-static screen; it renders nothing (logged once in the browser) when the theme value is empty, the
+        current app root does not mount that subscreen or the user may not view it. In html a plain link to that screen
+        when the html theme names one, else nothing; nothing in the other modes. The attributes may hold ${} expressions.
+    </xs:documentation></xs:annotation><xs:complexType>
+        <xs:attributeGroup ref="AttlistRecordPanel"/>
+        <xs:attribute name="default-tab" type="xs:string"><xs:annotation><xs:documentation>The compose tab the screen
+            opens on (design §15 per-app defaults): message (send a message), log (log a note) or activity (schedule an
+            activity). Passed as the defaultTab parameter; the screen chooses when it is empty.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="hide" type="xs:string"><xs:annotation><xs:documentation>A comma list of what the screen
+            leaves out on this record (message, activity...), as the hide parameter, such as hide="message" for the notes
+            and activities only of Warehouse.</xs:documentation></xs:annotation></xs:attribute>
+    </xs:complexType></xs:element>
+    <xs:element name="record-files" substitutionGroup="AllWidgets"><xs:annotation><xs:documentation>
+        The files of a record (IronStone design-drawers-commons §9 RecordFiles): upload, list, preview, share, as the
+        chatter element does it with the subscreen the theme value STRT_RECORD_FILES_SCREEN names (BOSS: RecordFiles,
+        from Shared/RecordFiles.xml), &lt;app root&gt;/&lt;name&gt;?recordEntity=&amp;recordId=&amp;appRoot=. In qvt an m-record-files; nothing
+        when the theme value is empty or the app root does not mount it; in html a plain link or nothing.
+    </xs:documentation></xs:annotation><xs:complexType>
+        <xs:attributeGroup ref="AttlistRecordPanel"/>
+    </xs:complexType></xs:element>
+    <xs:element name="html-view" substitutionGroup="AllWidgets"><xs:annotation><xs:documentation>
+        An email or other untrusted HTML body (IronStone design-drawers-commons §12 reading pane, §19 m-html-view), shown
+        in a frame sandboxed without scripts: in qvt an m-html-view, which cleans the HTML with DOMPurify in the browser,
+        blocks remote images (with a Show images bar) unless allow-remote, shows cid: images from cid-map, collapses the
+        reply history at the end, opens links in a new window, follows dark mode and is as tall as its content; bound over
+        the screen's data in a server-static screen. In html the HTML cleaned on the server (the safe set) in a sandboxed
+        frame that loads no image but data:, or the text escaped. The text and print modes write the text (or the HTML's
+        text). The attributes may hold ${} expressions.
+    </xs:documentation></xs:annotation><xs:complexType>
+        <xs:attribute name="id" type="xs:string"/>
+        <xs:attribute name="html" type="xs:string"><xs:annotation><xs:documentation>The HTML body, such as
+            ${emailMessage.body}. It is cleaned before it is shown; nothing in it runs.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="text" type="xs:string"><xs:annotation><xs:documentation>A text/plain body, shown when html is
+            empty: escaped, its addresses and URLs as links, the reply history collapsed.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="allow-remote" type="xs:string"><xs:annotation><xs:documentation>A condition: remote images show
+            at once (a trusted sender); otherwise they wait for Show images.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="cid-map" type="xs:string"><xs:annotation><xs:documentation>An expression of a Map from Content-ID
+            to an image URL of this server (or a data: URL), for the cid: images of the body.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="collapse-quotes" type="boolean" default="true"/>
+        <xs:attribute name="dark" default="auto"><xs:annotation><xs:documentation>auto follows the theme, on and off fix
+            it. A designed message (its own colors) stays a light card in dark mode.</xs:documentation></xs:annotation>
+            <xs:simpleType><xs:restriction base="xs:token"><xs:enumeration value="auto"/><xs:enumeration value="on"/>
+                <xs:enumeration value="off"/></xs:restriction></xs:simpleType></xs:attribute>
+        <xs:attribute name="condition" type="xs:string"/>
+        <xs:attribute name="style" type="xs:string"/>
+    </xs:complexType></xs:element>
+
+    <xs:element name="markdown-view" substitutionGroup="AllWidgets"><xs:annotation><xs:documentation>
+        Markdown text shown as HTML, such as a description or a wiki page: in qvt an m-markdown, which renders it with Marked
+        (GitHub flavored) and cleans it with DOMPurify in the browser, gives each heading an id from its text, resolves a
+        relative link from base-path, opens a link to another site in a new tab and follows an application link in the shell,
+        with tables and code blocks that read in dark mode, and draws a mermaid fenced block as its diagram (Mermaid with
+        strict security; a diagram that does not parse stays as its text); bound over the screen's data in a server-static
+        screen. In html and the text modes the text as it is, mermaid blocks included. The attributes may hold ${} expressions.
+    </xs:documentation></xs:annotation><xs:complexType>
+        <xs:attribute name="id" type="xs:string"/>
+        <xs:attribute name="text" type="xs:string" use="required"><xs:annotation><xs:documentation>The markdown, such as
+            ${wikiPage.text}. Raw HTML in it is cleaned; nothing in it runs.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="base-path" type="xs:string"><xs:annotation><xs:documentation>The path a relative link is
+            resolved from, a directory: a/b from /apps/wiki/Space is /apps/wiki/Space/a/b.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="heading-prefix" type="xs:string" default="md-"><xs:annotation><xs:documentation>The start of
+            each heading's id.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="strip-title" type="xs:string"><xs:annotation><xs:documentation>A first heading with this text
+            is left out (the screen shows the title already).</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="wiki-links" type="boolean" default="false"><xs:annotation><xs:documentation>[[path]] and
+            [[path|text]] are links to wiki:path.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="copy" type="boolean" default="false"><xs:annotation><xs:documentation>An icon button in the
+            top right corner that copies the markdown text (qvt).</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="condition" type="xs:string"/>
+        <xs:attribute name="style" type="xs:string"/>
+    </xs:complexType></xs:element>
+
+    <xs:element name="code-view" substitutionGroup="AllWidgets"><xs:annotation><xs:documentation>
+        Source code with line numbers, such as a file of a repository: in qvt an m-code, which highlights it with highlight.js
+        in the browser (Java, Groovy, Kotlin, XML and HTML, JavaScript, TypeScript, Rust, Python, SQL, YAML, JSON, Markdown,
+        CSS, shell and diff), marks the highlight-lines and scrolls to the first; bound over the screen's data in a
+        server-static screen. In html, print and tui a pre of the text; in the text modes the text as it is. The attributes
+        may hold ${} expressions.
+    </xs:documentation></xs:annotation><xs:complexType>
+        <xs:attribute name="id" type="xs:string"/>
+        <xs:attribute name="text" type="xs:string" use="required"><xs:annotation><xs:documentation>The code, such as
+            ${blobText}. Nothing in it runs or is compiled.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="language" type="xs:string"><xs:annotation><xs:documentation>A highlight.js language (java,
+            groovy, kotlin, xml, javascript, typescript, rust, python, sql, yaml, json, markdown, css, bash, diff); from
+            file-name's extension when empty, else plain text (a language is never guessed).</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="file-name" type="xs:string"><xs:annotation><xs:documentation>The file's name or path, whose
+            extension names the language when language is empty.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="line-numbers" type="boolean" default="true"/>
+        <xs:attribute name="highlight-lines" type="xs:string"><xs:annotation><xs:documentation>Lines to mark, as 3,5-7;
+            the first is scrolled to.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="condition" type="xs:string"/>
+        <xs:attribute name="style" type="xs:string"/>
+    </xs:complexType></xs:element>
+
+    <xs:element name="map-view" substitutionGroup="AllWidgets"><xs:annotation><xs:documentation>
+        A map (plans/archive/Maps.md §3.2): in qvt an m-map, which loads js/WebrootMap.js and the vendored OpenLayers bundle when it
+        first mounts and draws the profile's basemap (the Natural Earth country outline when no provider is configured), its
+        layers and the places given, with a scale line, attribution, a coordinate readout, Locate me (on request only) and,
+        with pick, the choice of a point; when the map cannot draw it lists the places instead. Bound over the screen's data
+        in a server-static screen. In html and print the places as text (label, coordinates, precision, source) and the
+        attribution, with no map image; in the text modes the same as lines; in tui the map component, the places as a list
+        over a braille land mask. Coordinates are WGS84 degrees, longitude first wherever they are a pair or a list
+        (GeoJSON's order); the text shows latitude, longitude, as people read them. Labels and other texts are plain
+        text, escaped where they are shown. The attributes may hold ${} expressions. A record shown through an adapter
+        is resolved by the effective configuration (config-transition), never by the browser.
+    </xs:documentation></xs:annotation><xs:complexType>
+        <xs:attribute name="id" type="xs:string"/>
+        <xs:attribute name="profile" type="xs:string"><xs:annotation><xs:documentation>A MapProfile ID (moqui.maps):
+            its basemap and default layers. Empty for the user's maps.profile preference, else the installation's
+            (OUTLINE when seeded); a profile that is missing or disabled is drawn as the outline.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="layers" type="xs:string"><xs:annotation><xs:documentation>Registered MapLayer IDs to draw
+            over the basemap besides the profile's, comma separated. An ID the effective configuration does not offer
+            the user is left out with a named status, never an error of the map.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="center" type="xs:string"><xs:annotation><xs:documentation>The initial center as
+            longitude,latitude in WGS84 degrees (-87.63,41.88). Empty for the place given, else the
+            profile's.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="zoom" type="xs:string"><xs:annotation><xs:documentation>The initial zoom level, 0 (the
+            world) to 22.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="extent" type="xs:string"><xs:annotation><xs:documentation>The area to fit as
+            west,south,east,north in WGS84 degrees; west greater than east crosses the antimeridian. It wins over center
+            and zoom, as an approximate position (a postal area) shows its area rather than a point.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="projection" type="xs:string"><xs:annotation><xs:documentation>The view's projection:
+            EPSG:3857 (Web Mercator, the default) or EPSG:4326. Interchange stays WGS84 whatever it
+            is.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="adapter" type="xs:string"><xs:annotation><xs:documentation>A registered map adapter's key
+            (moqui.maps.MapAdapter): the record's place, label, precision and actions come from its get#RecordMapContext
+            after its own access check, through the effective configuration. The browser sends only this
+            key.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="record-key" type="xs:string"><xs:annotation><xs:documentation>With adapter, an expression of
+            the record's primary key fields ({partyId}).</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="address-purpose" type="xs:string"><xs:annotation><xs:documentation>With adapter, which of
+            the record's locations: the adapter's own purpose ID; empty for its default.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="longitude" type="xs:string"><xs:annotation><xs:documentation>A plain point's longitude,
+            WGS84 degrees (-180 to 180). A plain point grants no record access.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="latitude" type="xs:string"><xs:annotation><xs:documentation>A plain point's latitude, WGS84
+            degrees (-90 to 90).</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="label" type="xs:string"><xs:annotation><xs:documentation>The plain point's label, plain
+            text.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="precision" type="xs:string"><xs:annotation><xs:documentation>How exact the plain point is: a
+            GeoPointPrecision enumId (GPP_USER_CONFIRMED, GPP_ADDRESS_MATCH, GPP_STREET_RANGE, GPP_POSTAL_AREA,
+            GPP_PLACE_ESTIMATE), shown as its description, or a text.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="source" type="xs:string"><xs:annotation><xs:documentation>Where the plain point came from,
+            in words (a data set and its edition, a user's confirmation).</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="points" type="xs:string"><xs:annotation><xs:documentation>An expression of a list of places,
+            each a map of longitude and latitude (or lon and lat), label, precisionEnumId (or precision), sourceText (or
+            source) and an optional id; drawn after the plain point. A place whose coordinates are not WGS84 degrees is
+            left out and logged.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="features" type="xs:string"><xs:annotation><xs:documentation>An expression of a GeoJSON
+            FeatureCollection in WGS84 (each feature's label property its label), such as a record's area or line as the
+            effective configuration's features give it, drawn over the basemap in qvt; the other modes list the places only.
+            At most 1000 features are taken.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="config-transition" type="xs:string"><xs:annotation><xs:documentation>A transition of the
+            screen (or a path) that answers the map's effective configuration as JSON (the shape documented in
+            js/WebrootMap.js and docs/ui/Qvt-Client.md); m-map asks it with profileId, layerIds, adapterKey, recordKey
+            (JSON) and addressPurpose, and the view and places given here win over its answer. Empty draws the places on
+            the outline.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="height" type="xs:string"><xs:annotation><xs:documentation>The map's CSS height; 360px by
+            default.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="pick" type="boolean-expandable" default="false"><xs:annotation><xs:documentation>The user may choose a
+            point: a click, Enter at the map's center from the keyboard, or a typed latitude and longitude. m-map emits
+            pick with {lon, lat} (WGS84) and dispatches the DOM event m-map-pick with that detail from its element; the
+            tui map takes the latitude and longitude as numbers. A choice saves nothing by itself.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="pick-form" type="xs:string"><xs:annotation><xs:documentation>With pick, the name of a form of the
+            screen whose latitude and longitude fields a choice fills (in qvt), so the form posts the point: the local-map
+            dialog's Choose location. In the other modes the fields are typed.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="condition" type="xs:string"/>
+        <xs:attribute name="style" type="xs:string"/>
+    </xs:complexType></xs:element>
+
+    <!-- ================ Status ================ -->
+    <xs:element name="status-bar" substitutionGroup="AllWidgets"><xs:annotation><xs:documentation>
+        The status of a record in its flow, for the title row of a detail screen (IronStone style-guide §3.3, §5.2, §8.2): a
+        row of stage chips (the done ones checked and tinted, the current one filled in its color, the ones to come outlined)
+        and the transitions the user may take from the current status as buttons: the next stage as the primary action, the
+        others (Hold, Cancel) as secondary ones, those that end badly in the negative color. Each button posts the transition
+        with the new status in parameter-name (statusId) and the parameters, after a confirmation. The stages and transitions
+        come from org.moqui.ui.StatusServices.get#StatusBar (the StatusItem rows of the type in sequence order and the
+        StatusFlowTransition rows of the flow); the colors from the status color map (StatusItem.statusColor, else the words of
+        the status id: get#StatusColors). In qvt an m-status-bar; in a server-static screen the attributes are bound over the
+        screen's actions data and the browser asks the root screen's statusBar transition for the flow. In html chips and
+        buttons; in text and print the status description. The attributes may hold ${} expressions.
+    </xs:documentation></xs:annotation><xs:complexType>
+        <xs:sequence><xs:element minOccurs="0" maxOccurs="unbounded" ref="parameter"/></xs:sequence>
+        <xs:attribute name="id" type="xs:string"/>
+        <xs:attribute name="status-id" type="xs:string" use="required"><xs:annotation><xs:documentation>The current
+            status, such as ${workEffort.statusId}. Nothing is written when it is empty.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="status-type-id" type="xs:string"><xs:annotation><xs:documentation>The status type whose items
+            are the stages. Defaults to the type of the current status.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="status-flow-id" type="xs:string" default="Default"><xs:annotation><xs:documentation>The status
+            flow whose transitions are offered (a record's statusFlowId); Default by default.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="stages" type="xs:string"><xs:annotation><xs:documentation>The stages in order, a comma list of
+            status ids or an expression of a list (${['WeInPlanning', 'WeInProgress', 'WeComplete']}). By default the statuses of
+            the type in sequence order, without those that wait or end badly (On Hold, Cancelled), which show only when
+            current.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="transition" type="xs:string"><xs:annotation><xs:documentation>The transition each button posts,
+            with the new status and the parameters; it changes the record's status and answers with the screen, so the bar
+            shows the new status. Without it the bar shows the stages and no buttons.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="parameter-name" type="xs:string" default="statusId"><xs:annotation><xs:documentation>The
+            parameter that takes the new status.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="parameter-map" type="xs:string"><xs:annotation><xs:documentation>A map of parameters posted with
+            the new status, such as {workEffortId:workEffortId}, beside the parameter sub-elements.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="allowed-status-ids" type="xs:string"><xs:annotation><xs:documentation>The statuses the user may
+            move the record to, a comma list or an expression of a list; all the flow's transitions by default (those with a
+            userPermissionId only with that permission). An empty list allows none.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="read-only" type="xs:string"><xs:annotation><xs:documentation>When true (it may be an
+            expression, ${!canUpdate}) only the stages show, as for a role that may not change the record: the same layout
+            with the actions gone.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="labels" type="xs:string"><xs:annotation><xs:documentation>The app's own titles of statuses
+            over their StatusItem descriptions (Draft for OrderOpen), as a view-board's column-labels: a comma list of
+            value:title pairs (a status id up to its first colon; each title localized; a ${} in the pairs expanded over the
+            whole text before it is split, in a server-static screen too), or one ${}
+            expression of a map, a Map, a list of value:title texts or [value, title] pairs, or a value:title text (titles
+            not localized). A status it names takes the title on its stage chip, as the current status (the text and print
+            modes' status too), and on a transition's button and its confirmation unless the transition has a name of its own
+            (StatusFlowTransition.transitionName); a status it does not name, or gives an empty title, keeps its description.
+            Titles are looked up as own properties, so a status such as constructor is no member of the map. An expression
+            that fails is logged as an error naming the screen and the bar, and every stage keeps its description; in a
+            server-static screen the browser evaluates it over the scope, with no titles when it fails.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="title" type="xs:string"><xs:annotation><xs:documentation>The record's name in the confirmation
+            of a change ("Approve: SO10023?"); without it the confirmation is the transition's label.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="confirm" type="boolean-expandable" default="true"><xs:annotation><xs:documentation>Whether a change
+            asks first. Every status change confirms by the style guide. A ${} expression is expanded over the screen's context,
+            so a bar that offers one move at a time can ask for some moves only (Marble's Order Detail asks before Send, and
+            before Approve only when it has warnings).</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="shortcuts" type="xs:string"><xs:annotation><xs:documentation>The screen keys of its buttons
+            (a shortcut, as on a link: one printable character, a capital being the letter with Shift), by the status each
+            moves to: a comma list of status:key pairs, such as OrderApproved:a, OrderCompleted:F. Fixed text, no ${}. A key
+            acts while its button is shown (the status is one the user may move to now), with the button's confirmation; the
+            terminal gives the key to the transition's link. moqui lint --screens reports a key that never acts (reserved,
+            not one character, or taken earlier in the screen).</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="condition" type="xs:string"><xs:annotation><xs:documentation>If specified and evaluates to
+            false the bar is not rendered.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="style" type="xs:string"><xs:annotation><xs:documentation>CSS classes for the bar.</xs:documentation></xs:annotation></xs:attribute>
+    </xs:complexType></xs:element>
+
+    <xs:element name="report-panel" substitutionGroup="AllWidgets"><xs:annotation><xs:documentation>
+        Render an authorized server-computed columnar frame with a panel definition. Data attributes are expressions.
+        qvt uses m-report-panel, tui its native twin, and html/print/text/CSV/XML render the same values.
+    </xs:documentation></xs:annotation><xs:complexType>
+        <xs:attribute name="id" type="xs:string"/>
+        <xs:attribute name="frame" type="xs:string" use="required"/>
+        <xs:attribute name="panel" type="xs:string"/>
+        <xs:attribute name="title" type="xs:string"/>
+        <xs:attribute name="condition" type="xs:string"/>
+    </xs:complexType></xs:element>
+    <xs:element name="report-dashboard" substitutionGroup="AllWidgets"><xs:annotation><xs:documentation>
+        Render a dashboard body and its authorized frames keyed by panel id. Data attributes are expressions.
+        This does not change the existing dashboard grid widget.
+    </xs:documentation></xs:annotation><xs:complexType>
+        <xs:attribute name="id" type="xs:string"/>
+        <xs:attribute name="dashboard" type="xs:string" use="required"/>
+        <xs:attribute name="frames" type="xs:string" use="required"/>
+        <xs:attribute name="condition" type="xs:string"/>
+    </xs:complexType></xs:element>
+    <xs:element name="report-embed" substitutionGroup="AllWidgets"><xs:annotation><xs:documentation>
+        Place a saved dashboard, or a library panel, on any screen, such as an app landing page or a record page. The
+        server renders it as the viewer (render#Dashboard), with the viewer's dataset permissions and row filters, so it
+        never widens access. It renders nothing for a visitor who is not signed in (such as on a public site), or when the
+        viewer may not read the definition; the rest of the screen still renders. In qvt it is an m-dashboard in a compact
+        embedded form with a link to open it in the Dashboards app, in tui a report-dashboard, and html/print/text/CSV/XML
+        render the same values as report-dashboard. A screen with one is not a server-static template.
+    </xs:documentation></xs:annotation><xs:complexType>
+        <xs:attribute name="id" type="xs:string"/>
+        <xs:attribute name="definition-id" type="xs:string" use="required"><xs:annotation><xs:documentation>
+            The id of a dashboard or library panel definition. Expanded as a string.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="panel-id" type="xs:string"><xs:annotation><xs:documentation>
+            One panel of the dashboard to show alone. Expanded as a string.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="from" type="xs:string"><xs:annotation><xs:documentation>
+            The start of the time range, relative (now-7d, now/d) or absolute; defaults to now-7d. Expanded as a string.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="thru" type="xs:string"><xs:annotation><xs:documentation>
+            The exclusive end of the time range; defaults to now. Expanded as a string.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="variables" type="xs:string"><xs:annotation><xs:documentation>
+            An expression for a map of dashboard variable values by name, such as {customerId:partyId}.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="condition" type="xs:string"/>
+    </xs:complexType></xs:element>
+
+    <!-- ================ Dashboards ================ -->
+    <xs:element name="dashboard" substitutionGroup="AllWidgets"><xs:annotation><xs:documentation>
+        Lays out number cards and other widgets in a responsive grid: as many columns as fit, each at least min-width
+        pixels wide (CSS grid auto-fill), so a row of cards wraps on a narrow screen. Each child is a cell; a child that
+        renders nothing (a false condition) leaves no gap. The landings and 360s of the IronStone style guide (§3.1) put
+        their counters in one. There is no arrangement by the user yet. In qvt a div.m-dashboard, in html a div.dashboard;
+        the text and print modes write the children one after another.
+    </xs:documentation></xs:annotation><xs:complexType>
+        <xs:group ref="widget-elements" minOccurs="0" maxOccurs="unbounded"/>
+        <xs:attribute name="id" type="xs:string"/>
+        <xs:attribute name="min-width" type="xs:positiveInteger"><xs:annotation><xs:documentation>The narrowest a
+            column may be, in pixels. Defaults to 200 (in the style sheets).</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="style" type="xs:string"><xs:annotation><xs:documentation>CSS classes for the grid.</xs:documentation></xs:annotation></xs:attribute>
+    </xs:complexType></xs:element>
+    <xs:element name="number-card" substitutionGroup="AllWidgets"><xs:annotation><xs:documentation>
+        A counter: a label over a large number, with an optional change and icon, the whole card a link into the list it
+        counts (IronStone style-guide §8.2). In qvt an m-number-card, a q-card flat bordered with the title as text-overline
+        and the value as text-h5; in a server-static screen the attributes are bound over the screen's actions data, as a
+        label's text is. In html a plain card (the link an anchor); in text "Title: value (delta)". The attributes may
+        hold ${} expressions.
+    </xs:documentation></xs:annotation><xs:complexType>
+        <xs:attribute name="id" type="xs:string"/>
+        <xs:attribute name="title" type="xs:string" use="required"><xs:annotation><xs:documentation>The label, localized
+            (Open orders).</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="value" type="xs:string" use="required"><xs:annotation><xs:documentation>The number as shown,
+            such as ${openOrderCount} or ${ec.l10n.formatCurrency(total, currencyUomId)}.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="delta" type="xs:string"><xs:annotation><xs:documentation>The change, as shown (+3, -12%). Its
+            sign, a leading + or - or the number's, with delta-good chooses its color and arrow; no sign is neutral.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="delta-good" default="up"><xs:annotation><xs:documentation>Which way is good: up (a rise is
+            positive, green) or down (a fall is, as for late shipments).</xs:documentation></xs:annotation>
+            <xs:simpleType><xs:restriction base="xs:token"><xs:enumeration value="up"/><xs:enumeration value="down"/></xs:restriction></xs:simpleType>
+        </xs:attribute>
+        <xs:attribute name="icon" type="xs:string"><xs:annotation><xs:documentation>A Quasar icon name, Material Symbols
+            outlined (sym_o_receipt_long) or Material Icons, or CSS classes when it has a space.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="sparkline" type="xs:string"><xs:annotation><xs:documentation>The value's recent history, drawn
+            small under it: numbers with commas, oldest first, as a list expands (${loadSeries}); an empty place is a gap,
+            and fewer than two numbers draw nothing. A line in qvt and html, bars in tui; text and print show the value
+            alone.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="link" type="xs:string"><xs:annotation><xs:documentation>Where the card goes: a screen path or
+            transition of this screen, as the url of a link with url-type transition, with a query string for the filter
+            (../Tasks?dueToday=true); a link to something other than a screen is a plain anchor.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="size" default="md"><xs:annotation><xs:documentation>The size of the value: sm (text-h6), md
+            (text-h5) or lg (text-h4).</xs:documentation></xs:annotation>
+            <xs:simpleType><xs:restriction base="xs:token"><xs:enumeration value="sm"/><xs:enumeration value="md"/><xs:enumeration value="lg"/></xs:restriction></xs:simpleType>
+        </xs:attribute>
+        <xs:attribute name="condition" type="xs:string"><xs:annotation><xs:documentation>If specified and evaluates to
+            false the card is not rendered.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="style" type="xs:string"><xs:annotation><xs:documentation>CSS classes for the card.</xs:documentation></xs:annotation></xs:attribute>
+    </xs:complexType></xs:element>
+    <xs:element name="saved-find-pins" substitutionGroup="AllWidgets"><xs:annotation><xs:documentation>
+        An app home's pins: the current user's saved finds (FormListFind, theirs by FormListFindUser) whose form is in a
+        screen under screen-root, each a link to that screen with the find (formListFindId) and the count of rows the find
+        gives. The count is the list's own: the screen's implicit actions/&lt;form&gt; request with the find,
+        rendered as the user from screen-root, so the list's authorization, entity filters and always-actions apply; a
+        refusal, an error or a screen not under screen-root leaves the pin without a count (the screen not mounted: no pin).
+        The first 12 pins are counted, within 3 seconds; counts are kept 60 seconds per user (and active organization).
+        Read when the screen loads as a section of links,
+        so every render mode draws it, the terminal as a line of links (org.moqui.ui.HomeServices.get#SavedFindPins;
+        docs/ui/Qvt-Client.md, Home pins and recent records).</xs:documentation></xs:annotation><xs:complexType>
+        <xs:attribute name="id" type="xs:string" default="SavedFindPins"><xs:annotation><xs:documentation>The section's
+            name and the container's id; a name.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="screen-root" type="xs:string" use="required"><xs:annotation><xs:documentation>The location of
+            the screen the pins' paths are under, the app's root (component://my-app/screen/MyApp.xml).</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="link-base" type="xs:string" default=".."><xs:annotation><xs:documentation>The path from the
+            screen that holds the pins to screen-root: names and .., no expression.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="under" type="xs:string"><xs:annotation><xs:documentation>A form location prefix the finds'
+            forms start with (component://my-app/screen/); by default every saved find whose screen is under
+            screen-root.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="limit" type="xs:string" default="12"><xs:annotation><xs:documentation>The most pins, 1 to
+            100, by the finds' descriptions.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="counts" type="boolean" default="true"/>
+        <xs:attribute name="title" type="xs:string"><xs:annotation><xs:documentation>A label before the pins.</xs:documentation></xs:annotation></xs:attribute>
+    </xs:complexType></xs:element>
+    <xs:element name="recent-records" substitutionGroup="AllWidgets"><xs:annotation><xs:documentation>
+        The records the current user last opened in an app, newest first, each a link to its screen with its parameters:
+        the server's list (moqui.screen.UserRecentRecord) that the browser and the terminal write when a screen with a
+        context element (record-entity and record-id) is shown, once a minute per record, the latest 50 per user. A record
+        is listed only while its screen still shows it to the user: the screen at its path under screen-root, with its
+        parameters, is rendered as the user (its authorization, always-actions, and actions under the user's entity
+        filters), fenced and only as a screen (never a transition), and must have that record's context; no entity the
+        client named is read. Read when the screen loads as a
+        section of links, so every render mode draws it (org.moqui.ui.HomeServices.get#RecentRecords; docs/ui/Qvt-Client.md,
+        Home pins and recent records).</xs:documentation></xs:annotation><xs:complexType>
+        <xs:attribute name="id" type="xs:string" default="RecentRecords"/>
+        <xs:attribute name="app" type="xs:string" use="required"><xs:annotation><xs:documentation>The app's name, the first
+            name of its screens' paths under the apps root (marble for /qapps/marble/...).</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="screen-root" type="xs:string" use="required"><xs:annotation><xs:documentation>The location of the
+            app's root screen, under which a record's screen is rendered to see whether it still shows the record.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="link-base" type="xs:string" default=".."><xs:annotation><xs:documentation>The path from the
+            screen that holds the list to the app's root: names and .., no expression.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="limit" type="xs:string" default="10"/>
+        <xs:attribute name="title" type="xs:string"/>
+    </xs:complexType></xs:element>
+    <xs:element name="nav-card" substitutionGroup="AllWidgets"><xs:annotation><xs:documentation>
+        A navigation tile: an icon, a title and one line saying what is there, the whole card a link to a screen, with up
+        to three secondary links along its bottom (the featured screens of an app home, the shortcuts of a landing). Put
+        them in a dashboard, which lays them out as it does number cards. In qvt an m-nav-card, a q-card flat bordered
+        with the icon in a tonal avatar, the title as text-subtitle1 and the text as text-caption, the child links as text
+        links in its default slot; in a server-static screen the attributes are bound over the screen's actions data, as
+        a label's text is. In html a plain card whose title is the anchor; in tui a container of a link (the title), the
+        text and the child links; in text and print "Title: text". The attributes may hold ${} expressions.
+    </xs:documentation></xs:annotation><xs:complexType>
+        <xs:sequence>
+            <xs:element ref="link" minOccurs="0" maxOccurs="3"><xs:annotation><xs:documentation>A secondary link (a
+                screen under the card's, a filtered list), written as a text link whatever its link-type; one whose
+                condition is false or whose target the user may not see is left out as any link is.</xs:documentation></xs:annotation></xs:element>
+        </xs:sequence>
+        <xs:attribute name="id" type="xs:string"/>
+        <xs:attribute name="title" type="xs:string" use="required"><xs:annotation><xs:documentation>The name of what
+            the card opens, localized (Data grid).</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="text" type="xs:string"><xs:annotation><xs:documentation>One line saying what is there,
+            localized (Browse and edit the records of any entity).</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="icon" type="xs:string"><xs:annotation><xs:documentation>A Quasar icon name, Material Symbols
+            outlined (sym_o_table) or Material Icons, or CSS classes when it has a space.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="link" type="xs:string"><xs:annotation><xs:documentation>Where the card goes, as a
+            number-card's link: a screen path or transition of this screen, as the url of a link with url-type
+            transition, with a query string if any (../Data/Grid); a link to something other than a screen is a plain
+            anchor. A card whose link the user may not follow is not a link.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="size" default="md"><xs:annotation><xs:documentation>md: the icon beside the title and the
+            text, for a row of several; lg: a larger icon and more room, for the few featured screens of a home.</xs:documentation></xs:annotation>
+            <xs:simpleType><xs:restriction base="xs:token"><xs:enumeration value="md"/><xs:enumeration value="lg"/></xs:restriction></xs:simpleType>
+        </xs:attribute>
+        <xs:attribute name="condition" type="xs:string"><xs:annotation><xs:documentation>If specified and evaluates to
+            false the card is not rendered.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="style" type="xs:string"><xs:annotation><xs:documentation>CSS classes for the card.</xs:documentation></xs:annotation></xs:attribute>
+    </xs:complexType></xs:element>
+
+    <!-- ================ Includes ================ -->
+    <!-- possible good idea, but not implementing in 1.0; should use render-mode.text instead
+    <xs:element name="include-content" substitutionGroup="AllWidgets">
+        <xs:complexType>
+            <xs:attribute name="content-path" type="xs:string"/>
+            <xs:attribute name="sub-content-key" type="xs:string" use="optional"/>
+            <xs:attribute name="xml-escape" default="false" type="boolean"/>
+        </xs:complexType>
+    </xs:element>
+    -->
+    <xs:element name="include-screen" substitutionGroup="AllWidgets"><xs:complexType>
+        <xs:attribute name="location" type="xs:string" use="required"/>
+        <xs:attribute name="share-scope" default="false" type="boolean"/>
+    </xs:complexType></xs:element>
+
+    <!-- ============== Tree ============== -->
+    <!-- Based on jstree, see http://www.jstree.com/docs/json/ -->
+    <xs:element name="tree" substitutionGroup="AllWidgets"><xs:complexType>
+        <xs:sequence>
+            <xs:element minOccurs="0" maxOccurs="unbounded" ref="parameter"><xs:annotation><xs:documentation>
+                The parameters are for remote request of sub-nodes for a node when lazy loading and are in the
+                context of the initial rendering of the tree in the screen.</xs:documentation></xs:annotation></xs:element>
+            <xs:element maxOccurs="unbounded" ref="tree-node"/>
+            <xs:element maxOccurs="unbounded" ref="tree-sub-node"/>
+        </xs:sequence>
+        <xs:attribute type="xs:string" name="name" use="required"/>
+        <xs:attribute type="xs:string" name="transition">
+            <xs:annotation><xs:documentation>If not specified uses actions/${tree.@name}</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute type="xs:string" name="open-path" use="optional"/>
+        <!-- <xs:attribute type="xs:string" name="open-depth" default="0"/> -->
+    </xs:complexType></xs:element>
+    <xs:element name="tree-node"><xs:complexType>
+        <xs:sequence>
+            <xs:element minOccurs="0" ref="condition"/>
+            <xs:element minOccurs="0" ref="actions"/>
+            <xs:choice>
+                <xs:element ref="link"/>
+                <xs:element ref="label"/>
+            </xs:choice>
+            <xs:element minOccurs="0" maxOccurs="unbounded" ref="tree-sub-node"/>
+        </xs:sequence>
+        <xs:attribute type="xs:string" name="name" use="required"/>
+    </xs:complexType></xs:element>
+    <xs:element name="tree-sub-node"><xs:complexType>
+        <xs:sequence>
+            <xs:element minOccurs="0" ref="actions"/>
+        </xs:sequence>
+        <xs:attribute type="xs:string" name="node-name" use="required"/>
+        <xs:attribute type="xs:string" name="list" use="required"/>
+    </xs:complexType></xs:element>
+
+    <!-- ============== Render Mode Elements =============== -->
+    <xs:element name="render-mode" substitutionGroup="AllWidgets"><xs:complexType>
+        <xs:choice maxOccurs="unbounded">
+            <xs:element ref="text"/>
+            <!-- the gwt and swing elements are just placeholders for now, won't be implemented in this version -->
+            <!-- <xs:element ref="gwt"/> -->
+            <!-- <xs:element ref="swing"/> -->
+        </xs:choice>
+    </xs:complexType></xs:element>
+    
+    <!-- ============== Text Specific Elements =============== -->
+    <xs:element name="text" substitutionGroup="AllWidgets"><xs:complexType>
+        <xs:simpleContent>
+            <xs:extension base="xs:string">
+                <xs:attribute name="type" type="xs:string" default="any">
+                    <xs:annotation><xs:documentation>
+                        Can be any valid render mode. Default supported modes include: text, html, html-print (alias xsl-fo), xml, csv, qvt, qjs, qvue, and tui.
+                        Values can be comma separated to apply to multiple render modes.
+                        A value of "any" will cause it to be used if no other element matches the current output type.
+                        A screen that goes custom in one render mode is written again for each other mode it should work in:
+                        a text of type qvt (or a qvue screen) gets a text of type tui beside it for the terminal client, whose
+                        content is the JSON of one node or an array of nodes of the tui screen model, every value through
+                        JSON.stringify. Without one the terminal shows a placeholder with the browser address
+                        (docs/ui/TUI.md; moqui lint --screens lists them).
+                    </xs:documentation></xs:annotation>
+                </xs:attribute>
+                <xs:attribute name="location" type="xs:string">
+                    <xs:annotation><xs:documentation>
+                        This is the template or text file location and can be any location supported by the Resource
+                        Facade including file, http, component, content, etc.
+                    </xs:documentation></xs:annotation>
+                </xs:attribute>
+                <xs:attribute name="template" type="boolean" default="true">
+                    <xs:annotation><xs:documentation>
+                        Interpret the text at the location as an FTL or other template?
+                        Supports any template type supported by the Resource Facade.
+                        Defaults to true, set to false if you want the text included literally. A template location is
+                        a component's own file (component://, or a path under the components or beside the screen),
+                        never one with .. or another scheme (dbresource://, file:, git://, runtime://): such a location
+                        is logged and renders nothing, as a template runs as server script.
+                    </xs:documentation></xs:annotation>
+                </xs:attribute>
+                <xs:attribute name="encode" default="false" type="boolean">
+                    <xs:annotation><xs:documentation>
+                        If true the text will be encoded so that it does not interfere with markup of the target output.
+                        Templates ignore this setting and are never encoded.
+
+                        For example, if output is HTML then data presented will be HTML encoded so that all
+                        HTML-specific characters are escaped.
+                    </xs:documentation></xs:annotation>
+                </xs:attribute>
+                <xs:attribute name="no-boundary-comment" type="boolean" default="false">
+                    <xs:annotation><xs:documentation>
+                        Defaults to false. If true won't ever put boundary comments before this (for opening ?xml tag, etc).
+                    </xs:documentation></xs:annotation>
+                </xs:attribute>
+            </xs:extension>
+        </xs:simpleContent>
+    </xs:complexType></xs:element>
+</xs:schema>

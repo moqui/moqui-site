@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+This software is in the public domain under CC0 1.0 Universal plus a
+Grant of Patent License.
+
+To the extent possible under law, the author(s) have dedicated all
+copyright and related and neighboring rights to this software to the
+public domain worldwide. This software is distributed without any
+warranty.
+
+You should have received a copy of the CC0 Public Domain Dedication
+along with this software (see the LICENSE.md file). If not, see
+<http://creativecommons.org/publicdomain/zero/1.0/>.
+-->
+<!-- gitECA rules: *.gitecas.xml files in a component's service directory. No Java counterpart (MR Moqui). Guide:
+    docs/interfaces/Git-Hosting.md; the values each event puts in the context are described by the
+    org.moqui.GitServices.process#GitEca service interface. -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+    <xs:include schemaLocation="mr-xml-actions.xsd"/>
+
+    <xs:element name="gitecas">
+        <xs:complexType><xs:sequence><xs:element maxOccurs="unbounded" ref="giteca"/></xs:sequence></xs:complexType>
+    </xs:element>
+    <xs:element name="giteca">
+        <xs:annotation>
+            <xs:documentation>
+                Run the actions, when the condition is met, on an event of a git repository: a push to it, a fetch of
+                a mirror, an import, or a write through a git:// location.
+
+                The pre events run before a ref changes, for every way one does: a push (source push), a merge,
+                commit#GitFiles, create#GitRef, delete#GitRef and a write through git:// (source write), an import
+                and a mirror's fetch. An error the actions leave in the message facade refuses the change
+                (pre-receive) or that ref (pre-ref-update): a push shows it on the client as remote: lines, and a
+                service call has it as its error. A rule that must hold for every way names every source
+                (push,fetch,import,write). The post events run after the refs changed, each rule in a transaction of its own; a
+                rule that fails is logged and recorded on the moqui.resource.GitUpdate, and the others still run.
+                Rules run with authorization off.
+
+                The context has repositoryId, source, transport, userId, updateId and refUpdates (a List of Maps:
+                refName, refType, shortName, oldId, newId, changeType), and for a per-ref event those fields of its
+                ref with isDefaultBranch and newCommitIds; commit (commitId, shortId, summary, body, message,
+                trailers, authorName, authorEmail, authorDate, committerName, committerEmail, committerDate,
+                parentIds, moquiUserId) with refName and isDefaultBranch for a commit event; tag (tagName, targetId,
+                commitId, annotated, message, taggerName, taggerEmail, taggerDate) for a tag event; pushOptions for a
+                push; for the pre events the commits the change would bring, as newCommits (each as commit) and
+                newCommitIds, with newCommitsTruncated when there are more than git-server eca-max-commits; forReview;
+                for a merge through a service isMerge, mergeRequestId, mergeMethodEnumId and mergeSourceCommitId; and
+                for the pre events of a push the bytes of the pack it sent, as packBytes (0 with no pack), for a rule
+                that keeps a quota.
+            </xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element minOccurs="0" ref="condition"/>
+                <xs:element ref="actions"/>
+            </xs:sequence>
+            <xs:attribute name="rule-name" type="xs:string" use="required"/>
+            <xs:attribute name="id" type="xs:string">
+                <xs:annotation><xs:documentation>A later rule with the same id (in a component loaded later) replaces
+                    this one.</xs:documentation></xs:annotation>
+            </xs:attribute>
+            <xs:attribute name="event" use="required">
+                <xs:simpleType>
+                    <xs:restriction base="xs:token">
+                        <xs:enumeration value="pre-receive"><xs:annotation><xs:documentation>Once per push, or
+                            other change of refs, before any ref changes.</xs:documentation></xs:annotation></xs:enumeration>
+                        <xs:enumeration value="pre-ref-update"><xs:annotation><xs:documentation>Once per ref of a
+                            push, or other change, before it changes.</xs:documentation></xs:annotation></xs:enumeration>
+                        <xs:enumeration value="ref-update"><xs:annotation><xs:documentation>Once per ref that
+                            changed: created, moved or deleted.</xs:documentation></xs:annotation></xs:enumeration>
+                        <xs:enumeration value="commit"><xs:annotation><xs:documentation>Once per commit new to the
+                            repository, oldest first, with the ref it came on.</xs:documentation></xs:annotation></xs:enumeration>
+                        <xs:enumeration value="tag"><xs:annotation><xs:documentation>Once per tag
+                            created.</xs:documentation></xs:annotation></xs:enumeration>
+                        <xs:enumeration value="post-receive"><xs:annotation><xs:documentation>Once per change, after
+                            the others.</xs:documentation></xs:annotation></xs:enumeration>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:attribute>
+            <xs:attribute name="source" type="xs:string" default="push,fetch,import">
+                <xs:annotation><xs:documentation>A comma-separated list of push, fetch, import and write. A write
+                    (each save of a git:// file, such as a wiki page, and each ref a service writes: a merge,
+                    commit#GitFiles, create#GitRef, delete#GitRef) only runs rules that name it.</xs:documentation></xs:annotation>
+            </xs:attribute>
+            <xs:attribute name="repository-pattern" type="xs:string">
+                <xs:annotation><xs:documentation>A regular expression the whole repositoryId must match.</xs:documentation></xs:annotation>
+            </xs:attribute>
+            <xs:attribute name="ref-pattern" type="xs:string">
+                <xs:annotation><xs:documentation>A regular expression the whole ref name (refs/heads/main) must match;
+                    an event without a ref does not match.</xs:documentation></xs:annotation>
+            </xs:attribute>
+            <xs:attribute name="ref-type">
+                <xs:simpleType>
+                    <xs:restriction base="xs:token">
+                        <xs:enumeration value="branch"/>
+                        <xs:enumeration value="tag"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:attribute>
+            <xs:attribute name="default-branch-only" type="boolean" default="false">
+                <xs:annotation><xs:documentation>Only for the repository's default branch (a commit event: a commit
+                    that came on it).</xs:documentation></xs:annotation>
+            </xs:attribute>
+            <xs:attribute name="priority" type="xs:positiveInteger" default="5"/>
+            <xs:attribute name="run-on-error" type="boolean" default="false">
+                <xs:annotation><xs:documentation>Run even after another rule of the same change failed.</xs:documentation></xs:annotation>
+            </xs:attribute>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

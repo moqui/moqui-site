@@ -1,0 +1,1709 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+This software is in the public domain under CC0 1.0 Universal plus a
+Grant of Patent License.
+
+To the extent possible under law, the author(s) have dedicated all
+copyright and related and neighboring rights to this software to the
+public domain worldwide. This software is distributed without any
+warranty.
+
+You should have received a copy of the CC0 Public Domain Dedication
+along with this software (see the LICENSE.md file). If not, see
+<http://creativecommons.org/publicdomain/zero/1.0/>.
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+    <xs:include schemaLocation="mr-common-types.xsd"/>
+    <xs:include schemaLocation="mr-xml-actions.xsd"/>
+
+    <xs:element name="AllWidgets" abstract="true"/>
+    <xs:element name="StandaloneFields" abstract="true"/>
+
+    <xs:simpleType name="auto-field-type"><xs:restriction base="xs:token">
+        <xs:enumeration value="edit"/>
+        <xs:enumeration value="find"/>
+        <xs:enumeration value="display"/>
+        <xs:enumeration value="find-display"/>
+        <xs:enumeration value="hidden"/>
+    </xs:restriction></xs:simpleType>
+
+    <xs:element name="parameter"><xs:complexType>
+        <xs:attribute name="name" type="xs:string" use="required"/>
+        <xs:attribute name="from" type="xs:string"/>
+        <xs:attribute name="value" type="xs:string"/>
+        <xs:attribute name="required" default="false" type="boolean"><xs:annotation><xs:documentation>The parameter
+            element is used in many places, only some (such as screen.parameter) use this attribute.</xs:documentation></xs:annotation></xs:attribute>
+    </xs:complexType></xs:element>
+
+    <!-- ================== Widget Templates ==================== -->
+
+    <xs:element name="widget-templates"><xs:complexType>
+        <xs:sequence><xs:element minOccurs="0" maxOccurs="unbounded" ref="widget-template"/></xs:sequence>
+    </xs:complexType></xs:element>
+    <xs:element name="widget-template"><xs:complexType>
+        <xs:sequence>
+            <xs:choice>
+                <xs:element minOccurs="0" ref="SubFields"/>
+                <xs:element minOccurs="0" ref="AllWidgets"/>
+            </xs:choice>
+            <xs:element minOccurs="0" maxOccurs="unbounded" ref="StandaloneFields"/>
+        </xs:sequence>
+        <xs:attribute name="name" type="xs:string" use="required"/>
+    </xs:complexType></xs:element>
+
+    <!-- ================== form ==================== -->
+    <xs:element name="form-single" substitutionGroup="AllWidgets"><xs:annotation>
+        <xs:documentation>A single form is used to view or edit fields of a single map/hash/record/etc.</xs:documentation>
+    </xs:annotation><xs:complexType>
+        <xs:sequence>
+            <xs:choice minOccurs="0" maxOccurs="unbounded">
+                <xs:element minOccurs="0" ref="auto-fields-service"/>
+                <xs:element minOccurs="0" ref="auto-fields-entity"/>
+                <xs:element minOccurs="0" name="field" type="form-field-single"/>
+            </xs:choice>
+            <xs:element minOccurs="0" ref="field-layout"/>
+        </xs:sequence>
+        <xs:attribute name="name" type="name-upper" use="required">
+            <xs:annotation><xs:documentation>The name of the form. Used to reference the form along with the XML Screen
+                file location. For HTML output this is the form name and id, and for other output may also be used to identify the
+                part of the output corresponding to the form.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="extends" type="xs:string">
+            <xs:annotation><xs:documentation>The location and name separated by a hash/pound sign (#) of the form to
+                extend. If there is no location it is treated as a form name in the current screen.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="owner-form" type="xs:string">
+            <xs:annotation><xs:documentation>The name (HTML id) of a form that will own the fields in this form. When used no
+                form elements are generated, only fields, and each will have the form attribute populated with the value of this
+                attribute.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="transition" type="xs:string">
+            <xs:annotation><xs:documentation>The transition in the current screen to submit the form to.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="map" type="xs:string" default="fieldValues">
+            <xs:annotation><xs:documentation>The Map to get field values from. Is often a EntityValue object or a
+                Map with data pulled from various places to populate in the form. Map keys are matched against field
+                names. This is ignored if the field.@from attribute is used, that is evaluated against the
+                context in place at the time each field is rendered. Defaults to "fieldValues".</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="focus-field" type="xs:string">
+            <xs:annotation><xs:documentation>The name of the field to focus on when the form is rendered.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="skip-start" type="boolean" default="false">
+            <xs:annotation><xs:documentation>Skip the starting rendered elements of the form. When used after a form
+                with skip-end=true this will effectively combine the forms into one.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="skip-end" type="boolean" default="false">
+            <xs:annotation><xs:documentation>Skip the ending rendered elements of the form. Use this to leave a form
+                open so that additional forms can be combined with it.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="dynamic" type="boolean" default="false">
+            <xs:annotation><xs:documentation>If true this form will be considered dynamic and the internal
+                definition will be built up each time it is used instead of only when first referred to. This is
+                necessary when auto-fields-* elements have ${} string expansion for service or entity names.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="db-form-as-of" type="xs:string">
+            <xs:annotation><xs:documentation>For a form that extends a dated DbForm (extends="DbForm#formId"), or that a DbForm
+                modifies for a user group: an expression for the date its fields, options and dependencies are read as of (a
+                Timestamp, date-time text or epoch millis). Empty, or an expression that gives nothing, is now. It is on the form
+                and not read from the context, so a request parameter cannot move the date. See docs/ui/Db-Forms.md.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="db-form-include-drafts" type="xs:string">
+            <xs:annotation><xs:documentation>For a form that extends a dated DbForm: an expression, true (or "true" or "Y") to
+                include the DbForm's drafts (rows with no fromDate), as a preview does. Empty is false: a form shows no drafts
+                unless its screen asks for them here.</xs:documentation></xs:annotation>
+        </xs:attribute>
+
+        <xs:attribute name="background-submit" type="boolean" default="false">
+            <xs:annotation><xs:documentation>Submit the form in the background without reloading the screen.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="background-reload-id" type="xs:string">
+            <xs:annotation><xs:documentation>After the form is submitted in the background reload the
+                dynamic-container with this id; _screen reloads the screen the page shows (the page behind a dialog the form
+                is in). It and background-hide-id may hold ${} expressions.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="background-hide-id" type="xs:string">
+            <xs:annotation><xs:documentation>After the form is submitted in the background hide the element (usually
+                a dialog) with the specified id.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="background-message" type="xs:string">
+            <xs:annotation><xs:documentation>After the form is submitted in the background show this message in a dialog.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="server-static" type="xs:string">
+            <xs:annotation><xs:documentation>See details for the screen.@server-static attribute. Defaults to the screen's value.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="body-parameters" type="xs:string">
+            <xs:annotation><xs:documentation>Comma separated list of field names (no spaces) to make sure are passed as body
+                parameters, for vuet mode only and forms that have a non-transition target where form-link is used.</xs:documentation></xs:annotation>
+        </xs:attribute>
+
+        <xs:attribute name="pass-through-parameters" type="boolean" default="false">
+            <xs:annotation><xs:documentation>Add hidden input elements for all parameters (for companion form-list find options, etc)</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="exclude-empty-fields" type="boolean" default="false">
+            <xs:annotation><xs:documentation>If true exclude empty fields when the form is submitted instead of including (as zero length string); NOTE: currently only supported in qvt and vuet render modes</xs:documentation></xs:annotation>
+        </xs:attribute>
+    </xs:complexType></xs:element>
+
+    <xs:element name="form-list" substitutionGroup="AllWidgets"><xs:annotation>
+        <xs:documentation>
+            A list form is a list of individual forms in a table (could be called a tabular form), it has a list of
+            sets of values and creates one form for each list element.
+
+            A variation on the list form is the multi form (set the attribute multi=true). In the multi mode all
+            list elements will be put into a single large form with suffixes on each field for each row, with a
+            single submit button at the bottom instead of a submit button on each row.
+        </xs:documentation>
+    </xs:annotation><xs:complexType>
+        <xs:sequence>
+            <xs:element minOccurs="0" ref="entity-find"/>
+            <xs:element minOccurs="0" ref="row-actions"/>
+            <xs:element minOccurs="0" name="row-selection"><xs:complexType>
+                <xs:annotation><xs:documentation>Configuration for selected row action forms. NOTE: supported in the 'qvt' and 'tui' render modes; html and the text modes write the list without it</xs:documentation></xs:annotation>
+                <xs:sequence>
+                    <xs:element name="action" maxOccurs="unbounded"><xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="dialog" minOccurs="0"><xs:complexType>
+                                <xs:annotation><xs:documentation>Put the action widget (form-single) in a dialog, supports standalone widgets displayed in dialog above the action widget</xs:documentation></xs:annotation>
+                                <xs:sequence><xs:element minOccurs="0" maxOccurs="unbounded" ref="StandaloneFields"/></xs:sequence>
+                                <xs:attribute name="button-text" type="xs:string" use="required"/>
+                                <xs:attribute name="button-type" type="color-context" default="primary"/>
+                                <xs:attribute name="button-icon" type="xs:string"/>
+                                <xs:attribute name="title" type="xs:string"/>
+                            </xs:complexType></xs:element>
+                            <xs:choice>
+                                <!-- action widgets - for now just form-single, may support others in the future -->
+                                <xs:element ref="form-single"/>
+                            </xs:choice>
+                        </xs:sequence>
+                        <xs:attribute name="condition" type="xs:string"><xs:annotation><xs:documentation>
+                            A boolean expression in the screen's context, as row-selection's condition. When false, or
+                            when evaluation fails, this action's dialog and form are omitted (qvt and tui). A server-static
+                            qvt template evaluates it over the screen's scope. This controls presentation only: the
+                            transition must still enforce the user's authority.
+                        </xs:documentation></xs:annotation></xs:attribute>
+                        <!-- consider these in the future, not needed now (and more flexible to use conditional-field in the form-single)
+                        <xs:attribute name="disable-condition" type="xs:string"/>
+                        <xs:attribute name="disable-message" type="xs:string"/>
+                        -->
+                    </xs:complexType></xs:element>
+                </xs:sequence>
+                <xs:attribute name="id-field" type="xs:string" use="required">
+                    <xs:annotation><xs:documentation>Form field name for the ID field to include in row-selection action
+                        requests following the multi-submit pattern (_{rowNumber} suffix)</xs:documentation></xs:annotation></xs:attribute>
+                <xs:attribute name="parameter" type="xs:string">
+                    <xs:annotation><xs:documentation>If specified use instead of the id-field value for the parameter name</xs:documentation></xs:annotation></xs:attribute>
+                <xs:attribute name="list-mode" type="boolean" default="false">
+                    <xs:annotation><xs:documentation>If true pass values as a comma-separated list in a single parameter instead of a list of parameters with underscore suffixes, also does not set _isMulti=true parameter</xs:documentation></xs:annotation></xs:attribute>
+                <xs:attribute name="condition" type="xs:string">
+                    <xs:annotation><xs:documentation>A boolean expression evaluated when the list renders, with the screen's
+                        context (not a row's), as a section's condition is. When it is false the list is written as if it had
+                        no row-selection: no checkbox column, no select-all, no row actions menu and none of the actions' forms
+                        or dialogs (qvt and tui). A condition that fails to evaluate is logged and counts as false. In a
+                        server-static qvt screen the template evaluates it in the browser over the screen's scope, as a
+                        section's condition there. Only what is shown: each action's transition must still refuse a user
+                        who may not use it. For example condition="!isClientContact" to offer the bulk actions to staff
+                        only.</xs:documentation></xs:annotation></xs:attribute>
+            </xs:complexType></xs:element>
+
+            <xs:element minOccurs="0" name="hidden-parameters"><xs:complexType>
+                <xs:annotation><xs:documentation>
+                    Parameters specific here will be passed through hidden inputs for all forms generated by form-list including
+                    header, first/second/last row, and multi or per-row forms. Meant to be used for context pass through parameters.
+
+                    For multi=true these will be global, not per row (named without row number extension, expressions evaluated without row data).
+                </xs:documentation></xs:annotation>
+                <xs:sequence><xs:element minOccurs="0" maxOccurs="unbounded" ref="parameter"/></xs:sequence>
+                <xs:attribute name="parameter-map" type="xs:string"><xs:annotation>
+                    <xs:documentation>A Map to get parameter names and values from in addition to the parameter sub-elements.</xs:documentation></xs:annotation></xs:attribute>
+            </xs:complexType></xs:element>
+            <xs:choice minOccurs="0" maxOccurs="unbounded">
+                <xs:element minOccurs="0" ref="auto-fields-service"/>
+                <xs:element minOccurs="0" ref="auto-fields-entity"/>
+                <xs:element minOccurs="0" name="field" type="form-field-list"/>
+            </xs:choice>
+            <xs:element name="form-list-column" minOccurs="0" maxOccurs="unbounded"><xs:annotation>
+                <xs:documentation>Fields in this set will be in the same column in the list form table.</xs:documentation>
+            </xs:annotation><xs:complexType>
+                <xs:sequence><xs:element maxOccurs="unbounded" ref="field-ref"/></xs:sequence>
+            </xs:complexType></xs:element>
+
+            <xs:element name="columns" minOccurs="0" maxOccurs="unbounded"><xs:annotation>
+                <xs:documentation>Configuration for default columns and fields in each</xs:documentation>
+            </xs:annotation><xs:complexType>
+                <xs:sequence>
+                    <xs:element name="column" minOccurs="0" maxOccurs="unbounded"><xs:annotation>
+                        <xs:documentation>Fields in this set will be in the same column in the list form table (alternative to old form-list-column element).</xs:documentation>
+                    </xs:annotation><xs:complexType>
+                        <xs:sequence><xs:element maxOccurs="unbounded" ref="field-ref"/></xs:sequence>
+                    </xs:complexType></xs:element>
+                </xs:sequence>
+                <xs:attribute name="type" type="xs:string"><xs:annotation><xs:documentation>
+                    Used to distinguish multiple columns configurations, can be anything used in the '_uiType' parameter (or context field).
+                    If type not specified used as a default for any _uiType value not specified in another columns elements.
+                    Initially 'desktop' and 'mobile' are supported.
+                    Corresponds to FormConfig.configTypeEnumId for per-user and other saved form configurations.
+                </xs:documentation></xs:annotation></xs:attribute>
+            </xs:complexType></xs:element>
+            <xs:element name="view-board" minOccurs="0"><xs:annotation><xs:documentation>
+                The list's rows as cards in columns by a field (IronStone style-guide §3.6, §8.2): a column for each value of
+                group-field, with its count (and the sum of sum-field) in its header; a card shows the title field's cell (its
+                link opens the record), a badge and two to four fields. The columns follow the status flow when group-field is
+                a status (statusId or a name ending in StatusId, or status-type-id given: every status of the type in sequence
+                order, with its label and color), else column-order, else the values in the order of the rows. A card dragged
+                to another column posts transition with the row's key fields and the new value; a refused move goes back with
+                the answer's message. The board is a view of the list (form-list views): the same rows, so its filters, sort,
+                saved finds and page apply, and the list's page size. In qvt the cards are the fields' cells as the list
+                writes them (m-list-views); html shows the list.
+            </xs:documentation></xs:annotation><xs:complexType>
+                <xs:attribute name="group-field" type="xs:string"><xs:annotation><xs:documentation>The field
+                    whose value is a card's column, usually the status. Required unless group-fields is given.</xs:documentation></xs:annotation></xs:attribute>
+                <xs:attribute name="group-fields" type="xs:string"><xs:annotation><xs:documentation>A comma list of the
+                    fields the board may group by, the first the default (group-field, when given, is the default and need
+                    not be in the list): a Group by choice in the board's bar, kept for the tab. A move posts the field's name
+                    as groupField and the new value under the field's name (parameter-name for group-field). column-order and
+                    status-type-id apply to the default field; a status field (statusId or a name ending in StatusId) has its
+                    statuses as columns and its flow's hints, another field the values of the rows.</xs:documentation></xs:annotation></xs:attribute>
+                <xs:attribute name="card-title-field" type="xs:string"><xs:annotation><xs:documentation>The field whose cell is
+                    the title of a card; a click on the card follows its link. Defaults to the first field of the list.</xs:documentation></xs:annotation></xs:attribute>
+                <xs:attribute name="card-fields" type="xs:string"><xs:annotation><xs:documentation>A comma list of two to four
+                    fields shown under the title with their titles.</xs:documentation></xs:annotation></xs:attribute>
+                <xs:attribute name="badge-field" type="xs:string"><xs:annotation><xs:documentation>A field shown as a tinted
+                    badge by the title.</xs:documentation></xs:annotation></xs:attribute>
+                <xs:attribute name="sum-field" type="xs:string"><xs:annotation><xs:documentation>A number field summed in each
+                    column's header.</xs:documentation></xs:annotation></xs:attribute>
+                <xs:attribute name="sum-format" type="xs:string"><xs:annotation><xs:documentation>The number pattern of the sum,
+                    #,##0.## by default.</xs:documentation></xs:annotation></xs:attribute>
+                <xs:attribute name="transition" type="xs:string"><xs:annotation><xs:documentation>The transition a move posts:
+                    the key fields, the transition's parameters and the list's hidden-parameters, and the new value as
+                    parameter-name. Without it the cards do not move.</xs:documentation></xs:annotation></xs:attribute>
+                <xs:attribute name="move-condition" type="xs:string"><xs:annotation><xs:documentation>A boolean expression
+                    evaluated when the list renders, with the screen's context: when it is false the board is written as
+                    one without transition, so the cards do not move (qvt and tui). A condition that fails to evaluate is
+                    logged and counts as false. In a server-static qvt screen the template evaluates it in the browser over
+                    the screen's scope. Only what is shown: the transition must still refuse a user who may not move a
+                    card. For example move-condition="!isClientContact".</xs:documentation></xs:annotation></xs:attribute>
+                <xs:attribute name="parameter-name" type="xs:string"><xs:annotation><xs:documentation>The name the new value is
+                    posted as; group-field by default.</xs:documentation></xs:annotation></xs:attribute>
+                <xs:attribute name="key-fields" type="xs:string"><xs:annotation><xs:documentation>A comma list of the fields that
+                    identify a row; by default the fields whose widget is hidden, else the row-selection id-field.</xs:documentation></xs:annotation></xs:attribute>
+                <xs:attribute name="column-order" type="xs:string"><xs:annotation><xs:documentation>A comma list (or a ${}
+                    expression of a list) of the column values in order; each is a column even with no card. A status or an
+                    enumeration takes its description as the column label.</xs:documentation></xs:annotation></xs:attribute>
+                <xs:attribute name="column-labels" type="xs:string"><xs:annotation><xs:documentation>The column titles an app
+                    uses in its own words, over the descriptions: a comma list of value:title pairs (a value up to its first
+                    colon, each title localized; a ${} in the list is expanded, as column-order's is), or one ${} expression
+                    of a map from column value to title, of a list of value:title texts or [value, title] pairs, or of a
+                    value:title text. A column it names takes that title, an empty one (column-order with no card) too; any
+                    other column, or one whose title is empty, keeps its status's or enumeration's description (or its
+                    value). Applies to group-field, as column-order does. An expression that fails to evaluate is logged as
+                    an error and the columns keep their descriptions. In a server-static qvt screen the template evaluates a
+                    ${} expression in the browser over the screen's scope, and a ${} inside the pairs is not expanded. For
+                    example column-labels="WeInPlanning:Draft,WeApproved:Released,WeInProgress:Running".</xs:documentation></xs:annotation></xs:attribute>
+                <xs:attribute name="status-type-id" type="xs:string"><xs:annotation><xs:documentation>The status type whose
+                    statuses are the columns, when the rows may not show every status.</xs:documentation></xs:annotation></xs:attribute>
+                <xs:attribute name="status-flow-id" type="xs:string"><xs:annotation><xs:documentation>The status flow whose
+                    transitions tell a dragged card where it may go (the columns outlined and dimmed); Default when not given.
+                    Only the hints: the transition still decides, by the record's own flow.</xs:documentation></xs:annotation></xs:attribute>
+                <xs:attribute name="all-rows" type="xs:boolean" default="false"><xs:annotation><xs:documentation>The board
+                    shows every row of the find, not the list's page: while it shows, it asks the screen's form request (the
+                    actions transition, /actions/{form name}) for the list's find with its filters and no paging
+                    (pageNoLimit), as view-calendar range-find does, and shows its first max-rows rows. The list and the calendar keep the list's page. A row that is
+                    not on the list's page shows the title and the card slot without the list's cells.</xs:documentation></xs:annotation></xs:attribute>
+                <xs:attribute name="max-rows" type="xs:positiveInteger" default="500"><xs:annotation><xs:documentation>The
+                    most rows all-rows shows. They are cut in the browser: a pageSize in the request would be kept as the
+                    user's page size.</xs:documentation></xs:annotation></xs:attribute>
+            </xs:complexType></xs:element>
+            <xs:element name="view-calendar" minOccurs="0"><xs:annotation><xs:documentation>
+                The list's rows on a calendar (IronStone style-guide §3.7, §8.2): month, week, day and list (agenda) modes over
+                each row's start-field (and end-field), titled by title-field and colored by color-field (a status by the
+                status color map, else color-map, else a brand color by the value). A drag moves an event and its lower edge
+                resizes it, posting transition with the key fields and the new start and end (epoch millis for a time stamp, a
+                date for a date). A click on empty time opens the quick create: create-screen in a dialog with the start and
+                end as parameters, else a form that posts create-transition with the title, start and end. With resource-field
+                the day mode has a column for each resource, and a move to another column posts the new resource. The same
+                rows as the list: its filters, saved finds and page select what is shown. In qvt an m-list-views; html shows
+                the list.
+            </xs:documentation></xs:annotation><xs:complexType>
+                <xs:attribute name="start-field" type="xs:string" use="required"/>
+                <xs:attribute name="end-field" type="xs:string"><xs:annotation><xs:documentation>Without it a timed event is an
+                    hour long and an all-day event one day.</xs:documentation></xs:annotation></xs:attribute>
+                <xs:attribute name="title-field" type="xs:string"><xs:annotation><xs:documentation>The field whose text titles an
+                    event; the view-board's card-title-field, else the first field, by default.</xs:documentation></xs:annotation></xs:attribute>
+                <xs:attribute name="color-field" type="xs:string"/>
+                <xs:attribute name="color-map" type="xs:string"><xs:annotation><xs:documentation>Colors by value of color-field,
+                    as value:color pairs in a comma list (EXT_MADE_UP:info,EXT_REAL_WORLD:positive); the brand color names of
+                    style-guide §5.1.</xs:documentation></xs:annotation></xs:attribute>
+                <xs:attribute name="all-day-field" type="xs:string"><xs:annotation><xs:documentation>A Y/N field: Y is an
+                    all-day event (a date start is one too).</xs:documentation></xs:annotation></xs:attribute>
+                <xs:attribute name="resource-field" type="xs:string"><xs:annotation><xs:documentation>The room, equipment or
+                    person of an event: the day mode has a column for each.</xs:documentation></xs:annotation></xs:attribute>
+                <xs:attribute name="transition" type="xs:string"><xs:annotation><xs:documentation>The transition a move or resize
+                    posts; without it events do not move.</xs:documentation></xs:annotation></xs:attribute>
+                <xs:attribute name="create-transition" type="xs:string"><xs:annotation><xs:documentation>The transition the quick
+                    create form posts (title-field, start-field, end-field, all-day-field and resource-field).</xs:documentation></xs:annotation></xs:attribute>
+                <xs:attribute name="create-screen" type="xs:string"><xs:annotation><xs:documentation>A screen (a path or
+                    transition of this one) loaded in the quick create dialog, with the start and end (yyyy-MM-dd HH:mm) and
+                    resource as parameters.</xs:documentation></xs:annotation></xs:attribute>
+                <xs:attribute name="key-fields" type="xs:string"><xs:annotation><xs:documentation>As view-board key-fields.</xs:documentation></xs:annotation></xs:attribute>
+                <xs:attribute name="modes" type="xs:string" default="month,week,day,list"><xs:annotation><xs:documentation>The
+                    modes offered, the first shown first; on a phone day and list.</xs:documentation></xs:annotation></xs:attribute>
+                <xs:attribute name="card-fields" type="xs:string"><xs:annotation><xs:documentation>The fields of the card an event
+                    shows when clicked; the view-board's card-fields by default.</xs:documentation></xs:annotation></xs:attribute>
+                <xs:attribute name="range-find" type="xs:boolean" default="false"><xs:annotation><xs:documentation>The calendar
+                    shows the rows of the dates it shows, not the list's page: as its dates change it asks the screen's form
+                    request (the actions transition, /actions/{form name}) for the list's find with the start-field and
+                    end-field range added ({field}_from and {field}_thru, which search-form-inputs reads) and no paging
+                    (pageNoLimit), with the list's other parameters (its filters). A list prepared by the screen's actions
+                    that reads none of these shows what it gives. The list and the board keep the list's page. A row that is
+                    not on the list's page shows the title and the card slot without the list's cells.</xs:documentation></xs:annotation></xs:attribute>
+            </xs:complexType></xs:element>
+            <xs:element name="view-tree" minOccurs="0"><xs:annotation><xs:documentation>
+                The list's rows as a tree under their parents (IronStone style-guide §3.15, §8.2), in the list's columns: the
+                first column indented a level at a time with a chevron to open and close a row, its children fetched when it
+                opens (children-transition, with the list's find and the row's key as parent-field), the roll-up fields of a
+                row in columns of their own at the right and a totals row of the top-level rows. A row of the list's page
+                whose parent is not on the page is placed under it: ancestor-transition answers the parents the find left
+                out, shown muted. The branches that hold a row of the page start open; Expand to level 1, 2, 3 or all is in
+                the bar (the level in the URL as treeLevel), and the open rows are kept for the tab. With transition a row
+                is dragged onto the upper or lower edge of another to go before or after it, or onto its middle to go under
+                it as the last child, and Tab and Shift+Tab indent it under the sibling above or outdent it to its
+                grandparent (Alt+Up and Alt+Down move it among its siblings); each posts the key fields, parent-field (the
+                new parent, empty at the top) and previousSiblingId (empty for the first), and the list loads again. A row
+                of the page has the list's cells, its in-place edits and links; a row fetched later has the text of its
+                fields (an m-static-form-list gives it its row template). The keys are the treegrid's: Up and Down, Right to
+                open or to the first child, Left to close or to the parent, Home, End, Enter the row's first link. In html
+                the page's rows as a nested table when the tree is the view chosen; in tui an indented outline with + and -
+                markers.
+            </xs:documentation></xs:annotation><xs:complexType>
+                <xs:attribute name="parent-field" type="xs:string" use="required"><xs:annotation><xs:documentation>The field
+                    with the key of a row's parent; empty for a top-level row.</xs:documentation></xs:annotation></xs:attribute>
+                <xs:attribute name="children-transition" type="xs:string"><xs:annotation><xs:documentation>The transition
+                    that answers one level: asked (GET) with the list's find (the screen's parameters without paging), the
+                    parent's key as parent-field, and no paging (pageNoLimit; 200 rows are shown, then a Show more row for the
+                    next 200); its answer a list of rows, or an object holding one (the form-list's list first). The screen's
+                    form request (/actions/{form name}) by default, whose search-form-inputs reads parent-field as a find.</xs:documentation></xs:annotation></xs:attribute>
+                <xs:attribute name="ancestor-transition" type="xs:string"><xs:annotation><xs:documentation>The transition
+                    that answers the rows of the keys in ids (a comma list), as children-transition does: the parents of the
+                    page's rows that are not on it. Asked again for the parents its answer leaves out, so it may answer only
+                    the parents or each one's chain to the top. Without it a row whose parent is not on the page is a
+                    top-level row.</xs:documentation></xs:annotation></xs:attribute>
+                <xs:attribute name="rollup-fields" type="xs:string"><xs:annotation><xs:documentation>A comma list of the
+                    fields with a row's branch totals, computed by the list's actions and the transitions (never summed in the
+                    browser): a column each at the right, headed by the field's title (Total and its name when it is no field
+                    of the form), muted for a row with no children. Not columns of the tree's own part of the row.</xs:documentation></xs:annotation></xs:attribute>
+                <xs:attribute name="child-count-field" type="xs:string"><xs:annotation><xs:documentation>The field with a
+                    row's number of children: a row with none has no chevron. Without it each row has a chevron until it has
+                    been opened and has none.</xs:documentation></xs:annotation></xs:attribute>
+                <xs:attribute name="transition" type="xs:string"><xs:annotation><xs:documentation>The transition a move posts:
+                    the key fields, the transition's parameters and the list's hidden-parameters, parent-field and
+                    previousSiblingId. Without it rows do not move.</xs:documentation></xs:annotation></xs:attribute>
+                <xs:attribute name="move-condition" type="xs:string"><xs:annotation><xs:documentation>As view-board
+                    move-condition: when it is false the tree is written as one without transition, so rows are not
+                    dragged, indented or outdented (the terminal's tree has no moves).</xs:documentation></xs:annotation></xs:attribute>
+                <xs:attribute name="key-fields" type="xs:string"><xs:annotation><xs:documentation>As view-board key-fields;
+                    the first is the key that parent-field holds.</xs:documentation></xs:annotation></xs:attribute>
+                <xs:attribute name="confirm-move" type="boolean" default="false"><xs:annotation><xs:documentation>
+                    In qvt, ask for confirmation before a drag or keyboard move, showing the row and its old/new parent
+                    labels. The default preserves existing trees. HTML is read only; terminal applications can provide
+                    an explicit Move form for the same transition. The first key-field may be an occurrence ID, with the
+                    record and original edge fields following it so a multi-parent graph move names one dated edge.
+                </xs:documentation></xs:annotation></xs:attribute>
+            </xs:complexType></xs:element>
+
+        </xs:sequence>
+        <xs:attribute name="name" type="name-upper" use="required">
+            <xs:annotation><xs:documentation>The name of the form. Used to reference the form along with the XML Screen
+                file location. For HTML output this is the form name and id, and for other output may also be used to identify the
+                part of the output corresponding to the form.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="extends" type="xs:string">
+            <xs:annotation><xs:documentation>The location and name separated by a hash/pound sign (#) of the form to
+                extend. If there is no location it is treated as a form name in the current screen.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="transition" type="xs:string">
+            <xs:annotation><xs:documentation>The transition in the current screen to submit the main form(s) to.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="transition-first-row" type="xs:string">
+            <xs:annotation><xs:documentation>The transition in the current screen to submit the first row form to.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="transition-second-row" type="xs:string">
+            <xs:annotation><xs:documentation>The transition in the current screen to submit the second row form to.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="transition-last-row" type="xs:string">
+            <xs:annotation><xs:documentation>The transition in the current screen to submit the last row form to.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="map-first-row" type="xs:string">
+            <xs:annotation><xs:documentation>The Map to use for field values in the first-row fields, like form-single.@map.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="map-second-row" type="xs:string">
+            <xs:annotation><xs:documentation>The Map to use for field values in the second-row fields, like form-single.@map.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="map-last-row" type="xs:string">
+            <xs:annotation><xs:documentation>The Map to use for field values in the last-row fields, like form-single.@map.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="multi" default="false" type="boolean">
+            <xs:annotation><xs:documentation>Make the form a multi-submit form where all rows on a page are
+                submitted together in a single request with a "_${rowNumber}" suffix on each field. Also passes a
+                _isMulti=true parameter so the Service Facade knows to run the service (for a single service-call in a
+                transition) for each row. Defaults to false, so set to true to enable this behavior and have a
+                separate form (submitted separately) for each row.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="list" type="xs:string">
+            <xs:annotation><xs:documentation>A Groovy expression that evaluates to a list to iterate over.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="list-entry" type="xs:string">
+            <xs:annotation><xs:documentation>If specified each list entry will be put in the context with this
+                name, otherwise the list entry must be a Map and the entries in the Map will be put into the context
+                for each row.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="style" type="xs:string"/>
+        <xs:attribute name="paginate" type="xs:string" default="true">
+            <xs:annotation><xs:documentation>Indicate if this form should paginate or not. Defaults to true.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="paginate-always-show" type="xs:string" default="true">
+            <xs:annotation><xs:documentation>Always show the pagination control with count of rows, even when there
+                is only one page? Defaults to true.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="focus-field" type="xs:string">
+            <xs:annotation><xs:documentation>The name of the field to focus on in the first row that takes input in it when the
+                form is rendered: a first-row or second-row with a transition of its own (transition-first-row,
+                transition-second-row), else the first data row, else a last-row with its transition (the add row of an entry
+                list). A field that only shows a value (a display) in a row does not count. A first, second or last row with a
+                transition puts the cursor back in this field after its own save is answered with the screen, or in its first
+                field when it has none of this name, so the next line is typed at once. The browser focuses the control; the
+                terminal draws those rows as forms after the list and focuses the add row's field, or the list for a data row
+                (its rows are edited in their own scope). See docs/ui/Qvt-Client.md and docs/ui/TUI.md, Keys.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="row-open-field" type="xs:string">
+            <xs:annotation><xs:documentation>The name of the field whose link opens a row, where a row has no single
+                record to open by itself (a log line's Surrounding entries beside its User and Trace links). The terminal
+                client opens it with Enter and Right on the row, and a board card or calendar event with it, before any
+                other link of the row; without it the row opens its first link to another screen. The link may post
+                (a hidden-form-link to a transition that reads a notification and redirects to its record): Enter posts
+                it, after its confirmation, and goes where it answers; when the field has none on a row (a condition
+                fails) the row opens as without the attribute. The browser's row keys open the same link with Enter on a
+                focused row. See docs/ui/TUI.md, Keys, and docs/ui/Qvt-Client.md, Keys.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="skip-start" type="boolean" default="false"/>
+        <xs:attribute name="skip-end" type="boolean" default="false"/>
+        <xs:attribute name="skip-form" type="boolean" default="false">
+            <xs:annotation><xs:documentation>Make the output a plain table, not submittable (in HTML don't generate
+                'form' elements). Useful for view-only list forms to minimize output.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="skip-header" type="boolean" default="false">
+            <xs:annotation><xs:documentation>Skip the table header element.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="header-dialog" type="boolean" default="false">
+            <xs:annotation><xs:documentation>Put header-field widgets in a dialog instead of the table header.
+                Includes all fields with header widgets, not just those displayed.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="select-columns" type="boolean" default="false">
+            <xs:annotation><xs:documentation>Enable per-user selection of which columns to display.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="saved-finds" type="boolean" default="false">
+            <xs:annotation><xs:documentation>Enable saved finds (query parameters, order by).</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="show-csv-button" type="boolean" default="false">
+            <xs:annotation><xs:documentation>Show a button to export as CSV (renderMode=csv), if the pagination header is displayed</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="show-xlsx-button" type="boolean" default="false">
+            <xs:annotation><xs:documentation>Show a button to export as XLS (renderMode=xlsx), if the pagination header is displayed</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="show-text-button" type="boolean" default="false">
+            <xs:annotation><xs:documentation>Show a button to export as plain text (renderMode=text), if the pagination header
+                is displayed. Because fixed-width text output is limited by nature and the default of evenly sizing all columns
+                is not very useful in most cases, this should only be set to true when the field.@print-width and @align
+                attributes are used for the form-list.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="show-pdf-button" type="boolean" default="false">
+            <xs:annotation><xs:documentation>Show a button to render the screen as XSL-FO (renderMode=xsl-fo) and convert to
+                PDF, if the pagination header is displayed. Because fixed-width text output is limited by nature and the default
+                of evenly sizing all columns is not very useful in most cases, this should only be set to true when the
+                field.@print-width and @align attributes are used for the form-list.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="show-all-button" type="boolean" default="false">
+            <xs:annotation><xs:documentation>Show a button to display all results (pageNoLimit=true), if the pagination header is displayed</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="show-page-size" type="boolean" default="false">
+            <xs:annotation><xs:documentation>Show a drop-down to select different page sizes, if the pagination header is displayed</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="dynamic" type="boolean" default="false">
+            <xs:annotation><xs:documentation>If true then this form will be considered dynamic and the internal
+                definition will be built up each time it is used instead of only when first referred to.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="db-form-as-of" type="xs:string">
+            <xs:annotation><xs:documentation>For a form that extends a dated DbForm (extends="DbForm#formId"), or that a DbForm
+                modifies for a user group: an expression for the date its fields, options and dependencies are read as of (a
+                Timestamp, date-time text or epoch millis). Empty, or an expression that gives nothing, is now. It is on the form
+                and not read from the context, so a request parameter cannot move the date. See docs/ui/Db-Forms.md.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="db-form-include-drafts" type="xs:string">
+            <xs:annotation><xs:documentation>For a form that extends a dated DbForm: an expression, true (or "true" or "Y") to
+                include the DbForm's drafts (rows with no fromDate), as a preview does. Empty is false: a form shows no drafts
+                unless its screen asks for them here.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="views" type="xs:string">
+            <xs:annotation><xs:documentation>The views of the list the user may switch between (IronStone style-guide §8.2), a comma
+                list of list, board, calendar and tree, the first shown first: board needs a view-board element, calendar a
+                view-calendar and tree a view-tree. A view is a client switch over the same rows, so the filters, sort, saved finds
+                and page apply to each.
+                The switch is above the list; the choice is kept as the user's LIST_VIEW_ preference for the form, and a view
+                parameter in the URL picks one. Without it, list and the view elements there are.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="peek-url" type="xs:string">
+            <xs:annotation><xs:documentation>A Peek pane (IronStone style-guide §3.8): the transition or screen of a row's
+                detail, loaded with the row's first key field (view-board key-fields, else the hidden fields, else the
+                row-selection id-field) and peek=true, so the screen can render compact. A Peek toggle beside the view switch,
+                kept per user (the LIST_PEEK_ preference), puts the list beside a pane on the right (a container-split, 55% of
+                the width at first, resizable); a click on a row, a card or a tree row (not on a control of it) opens it
+                there, Up and Down open the previous and next row, Escape closes the pane. The selected key is in the URL as
+                peekId. Off below 1280 px, where a row opens as it does without it.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="server-static" type="xs:string">
+            <xs:annotation><xs:documentation>See details for the screen.@server-static attribute. Defaults to the screen's value.</xs:documentation></xs:annotation>
+        </xs:attribute>
+    </xs:complexType></xs:element>
+    <xs:element name="row-actions"><xs:complexType>
+        <xs:sequence><xs:group minOccurs="0" maxOccurs="unbounded" ref="AllOperations"/></xs:sequence>
+        <xs:attributeGroup ref="client-context"/>
+    </xs:complexType></xs:element>
+    <!-- On row-actions here, and on a screen's always-actions, pre-actions and actions, a section's and a section-iterate's
+         actions, and a screen-extend's actions-extend (mr-xml-screen.xsd). -->
+    <xs:attributeGroup name="client-context">
+        <xs:attribute name="client-context" type="xs:string"><xs:annotation><xs:documentation>
+            Context names these actions set that are always sent to the client in the data of a server-static screen
+            (GET {screen}/actions), and in the rows of any screen's GET {screen}/actions/{form} for row-actions (a
+            screen that is not server-static sends its rows only to its list views: board, calendar, tree), as a comma or space
+            separated list, even when the screen's template does not show that it reads them. Without this the data holds
+            only the names the screen's compiled template reads, plus hideNav (and, in a row, the form's fields and the
+            fields its row-selection and views name): list here a name the template reads in a way the build cannot see,
+            such as by a computed name ($scope[expr]), which the build logs as a warning, or one a client component reads
+            by itself. A name sent is sent whole, with all its value holds. On a section-iterate's actions the names are
+            sent inside each entry; on a screen-extend's actions-extend they are added to the screen's.
+        </xs:documentation></xs:annotation></xs:attribute>
+    </xs:attributeGroup>
+    <xs:element name="auto-fields-service"><xs:complexType>
+        <xs:sequence>
+            <xs:element name="exclude" minOccurs="0" maxOccurs="unbounded"><xs:complexType>
+                <xs:attribute name="parameter-name" type="name-field" use="required"/></xs:complexType></xs:element>
+        </xs:sequence>
+        <xs:attribute name="service-name" type="name-full" use="required"/>
+        <xs:attribute name="field-type" default="edit" type="auto-field-type"/>
+        <xs:attribute name="include" default="in">
+            <xs:simpleType>
+                <xs:restriction base="xs:token">
+                    <xs:enumeration value="in"/>
+                    <xs:enumeration value="out"/>
+                    <xs:enumeration value="all"/>
+                </xs:restriction>
+            </xs:simpleType>
+        </xs:attribute>
+    </xs:complexType></xs:element>
+    <xs:element name="auto-fields-entity"><xs:complexType>
+        <xs:sequence>
+            <xs:element name="exclude" minOccurs="0" maxOccurs="unbounded"><xs:complexType>
+                <xs:attribute name="field-name" type="name-field" use="required"/></xs:complexType></xs:element>
+        </xs:sequence>
+        <xs:attribute name="entity-name" type="name-full" use="required"/>
+        <xs:attribute name="include" default="all">
+            <xs:simpleType>
+                <xs:restriction base="xs:token">
+                    <xs:enumeration value="pk"/>
+                    <xs:enumeration value="nonpk"/>
+                    <xs:enumeration value="all"/>
+                </xs:restriction>
+            </xs:simpleType>
+        </xs:attribute>
+        <xs:attribute name="field-type" default="find-display" type="auto-field-type"/>
+        <xs:attribute name="auto-columns" default="true" type="boolean"/>
+    </xs:complexType></xs:element>
+    <xs:element name="field-layout"><xs:complexType>
+        <xs:choice minOccurs="0" maxOccurs="unbounded">
+            <xs:element ref="field-group"/>
+            <xs:element name="field-accordion"><xs:complexType>
+                <xs:sequence><xs:element maxOccurs="unbounded" ref="field-group"/></xs:sequence>
+                <xs:attribute name="active" type="xs:string"><xs:annotation><xs:documentation>
+                    Use this to specify the accordion section index to be open, or false for all to be closed.</xs:documentation></xs:annotation></xs:attribute>
+            </xs:complexType></xs:element>
+            <xs:element ref="field-ref"/>
+            <xs:element ref="fields-not-referenced"/>
+            <xs:element ref="field-row"/>
+            <xs:element ref="field-row-big"/>
+            <xs:element name="field-col-row"><xs:complexType>
+                <xs:sequence><xs:element maxOccurs="unbounded" name="field-col"><xs:complexType>
+                    <xs:choice minOccurs="0" maxOccurs="unbounded">
+                        <xs:element ref="field-group"/>
+                        <xs:element name="field-accordion"><xs:complexType>
+                            <xs:sequence><xs:element maxOccurs="unbounded" ref="field-group"/></xs:sequence>
+                            <xs:attribute name="active" type="xs:string"/>
+                        </xs:complexType></xs:element>
+                        <xs:element ref="field-ref"/>
+                        <xs:element ref="fields-not-referenced"/>
+                        <xs:element ref="field-row"/>
+                        <xs:element ref="field-row-big"/>
+                    </xs:choice>
+                    <xs:attribute name="lg" type="xs:positiveInteger"/>
+                    <xs:attribute name="md" type="xs:positiveInteger"/>
+                    <xs:attribute name="sm" type="xs:positiveInteger"/>
+                    <xs:attribute name="xs" type="xs:positiveInteger"/>
+                    <xs:attribute name="label-cols" type="xs:positiveInteger"/>
+                    <xs:attribute name="style" type="xs:string"/>
+                </xs:complexType></xs:element></xs:sequence>
+                <xs:attribute name="style" type="xs:string"/>
+            </xs:complexType></xs:element>
+        </xs:choice>
+        <xs:attribute name="id" type="xs:string"/>
+    </xs:complexType></xs:element>
+    <xs:element name="field-group"><xs:complexType>
+        <xs:choice minOccurs="0" maxOccurs="unbounded">
+            <xs:element ref="field-ref"/>
+            <xs:element ref="fields-not-referenced"/>
+            <xs:element ref="field-row"/>
+            <xs:element ref="field-row-big"/>
+        </xs:choice>
+        <xs:attribute name="title" type="xs:string" use="required"/>
+        <xs:attribute name="style" type="xs:string"/>
+        <xs:attribute name="box" type="boolean" default="false"/>
+    </xs:complexType></xs:element>
+    <xs:element name="field-row"><xs:annotation>
+        <xs:documentation>Fields in the field-row sit side by side in equal columns from 600px up (two fields in halves,
+            three in thirds, four in quarters) and stack below that. For fields that should flow on one line at their own
+            width, such as a row of buttons, use field-row-big.</xs:documentation>
+    </xs:annotation><xs:complexType>
+        <xs:sequence><xs:element minOccurs="0" maxOccurs="4" ref="field-ref"/></xs:sequence>
+    </xs:complexType></xs:element>
+    <xs:element name="field-row-big"><xs:annotation>
+        <xs:documentation>All fields go in a single column, with an optional title column first. Fields
+            will be "floated" left so that they stack up on a single line as long as them will fit, and then will
+            overflow to the next line, etc.</xs:documentation>
+    </xs:annotation><xs:complexType>
+        <xs:sequence><xs:element minOccurs="0" maxOccurs="unbounded" ref="field-ref"/></xs:sequence>
+        <xs:attribute name="title" type="xs:string"/>
+        <xs:attribute name="justify" type="xs:string"><xs:annotation><xs:documentation>How the fields sit on the
+            row: a CSS justify-content value (center, flex-end, space-between).</xs:documentation></xs:annotation></xs:attribute>
+    </xs:complexType></xs:element>
+    <xs:element name="field-ref"><xs:complexType>
+        <xs:attribute name="name" type="name-parameter" use="required"/></xs:complexType></xs:element>
+    <xs:element name="fields-not-referenced">
+        <xs:annotation><xs:documentation>Fields not explicitly referenced will be inserted where this element is. If
+            this element is left out the non-referenced fields will not be displayed.</xs:documentation></xs:annotation>
+    </xs:element>
+
+    <!-- ================== Standalone Fields ==================== -->
+    <xs:element name="link" substitutionGroup="StandaloneFields"><xs:complexType>
+        <xs:sequence>
+            <xs:element minOccurs="0" maxOccurs="unbounded" ref="parameter"/>
+            <xs:element minOccurs="0" ref="image"/>
+        </xs:sequence>
+
+        <xs:attribute name="id" type="xs:string"/>
+        <xs:attribute name="link-type" default="auto">
+            <xs:simpleType>
+                <xs:restriction base="xs:token">
+                    <xs:enumeration value="auto"><xs:annotation><xs:documentation>
+                        If selected the hidden-form type will be used if the url-mode is transition and the
+                        transition has actions, otherwise the anchor-button type will be used.
+                    </xs:documentation></xs:annotation></xs:enumeration>
+                    <xs:enumeration value="anchor"/>
+                    <xs:enumeration value="anchor-button"/>
+                    <xs:enumeration value="hidden-form"/>
+                    <xs:enumeration value="hidden-form-link"/>
+                </xs:restriction>
+            </xs:simpleType>
+        </xs:attribute>
+        <xs:attribute name="url" type="xs:string" use="required"/>
+        <xs:attribute name="url-type" type="url-type" default="transition"><xs:annotation><xs:documentation>
+            The type for the url attribute. Defaults to transition (on this screen).
+        </xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="url-noparam" type="boolean" default="false">
+            <xs:annotation><xs:documentation>If true don't add parameters to the URL (mainly for anchors).</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="text" type="xs:string"/>
+        <xs:attribute name="text-map" type="xs:string">
+            <xs:annotation><xs:documentation>An expression that evaluates to a Map in the context that will be used
+                in addition to the context when expanding the @text value.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="encode" type="boolean" default="true">
+            <xs:annotation><xs:documentation>
+                If true text will be encoded so that it does not interfere with markup of the target output.
+
+                For example, if output is HTML then data presented will be HTML encoded so that all
+                HTML-specific characters are escaped.
+            </xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="icon" type="xs:string"><xs:annotation>
+            <xs:documentation>An icon before the text: a Material Icons name (add, edit, open_in_new) or, with a space or an fa prefix
+                (fa fa-plus), CSS classes for an 'i' element.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="badge" type="xs:string"><xs:annotation>
+            <xs:documentation>Text to put in a badge on the right side</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="tooltip" type="xs:string"/>
+        <xs:attribute name="target-window" type="xs:string"/>
+        <xs:attribute name="confirmation" type="xs:string"><xs:annotation><xs:documentation>
+            If there is a message here it will show in a confirmation box when the link is clicked on.
+        </xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="parameter-map" type="xs:string"><xs:annotation><xs:documentation>
+            A Map to get parameter names and values from in addition to the parameter sub-elements.
+        </xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="pass-through-parameters" type="boolean" default="false">
+            <xs:annotation><xs:documentation>Add URL parameters or hidden input elements for all parameters (for companion form-list find options, etc)</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="expand-transition-url" default="true" type="boolean">
+            <xs:annotation><xs:documentation>If this target transition has no condition, no actions, no
+                conditional responses and the default-response type is "url" and url-type is "screen-path" then
+                URLs to this transition may be expanded. Set this to true to expand them to what the
+                default-response points to instead of a URL to this transition.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="style" type="xs:string"/>
+        <xs:attribute name="btn-type" type="color-context" default="primary"><xs:annotation><xs:documentation>
+            The color of a button link. Without this attribute the button is the tonal (soft tinted) secondary kind; with
+            success, info, warning or danger it is tonal in that color; with primary written explicitly it is the filled
+            primary button, for the one main action of a title row. A text link (link-type anchor, or a screen link in a
+            form-list cell) and a hidden-form-link (flat) keep their kind and take only the color.
+        </xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="dynamic-load-id" type="xs:string"><xs:annotation><xs:documentation>
+            If specified URL will be loaded into the dynamic-container with this ID. In a tree, a link through a transition
+            that is not read-only is sent as a POST with the session token and its parameters in the body, then the
+            container's own screen loads again (a GET of it with URL parameters is refused).
+        </xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="background-submit" type="boolean" default="false"><xs:annotation><xs:documentation>
+            For a link that posts through a hidden form (link-type hidden-form or hidden-form-link, or auto for a transition
+            with actions), as the form-single attribute: post in the background without reloading the screen. The qvt client
+            always posts such a form in the background; in html it is this or any of the three below.
+        </xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="background-reload-id" type="xs:string"><xs:annotation><xs:documentation>
+            For a link that posts through a hidden form: after the post reload the dynamic-container with this id.
+        </xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="background-hide-id" type="xs:string"><xs:annotation><xs:documentation>
+            For a link that posts through a hidden form: after the post hide the dialog (a container-dialog or dynamic-dialog)
+            with this id.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="background-message" type="xs:string"><xs:annotation><xs:documentation>
+            For a link that posts through a hidden form: after the post show this message.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="condition" type="xs:string"><xs:annotation><xs:documentation>
+            If specified and evaluates to false link is not rendered.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="disable-condition" type="xs:string"><xs:annotation><xs:documentation>
+            If specified and evaluates to true, the link is shown disabled and does nothing: the user sees that the action exists
+            and why it is not theirs (disable-message), and can ask for it. Use it for an action the user lacks the authority
+            for; leave out with condition what makes no sense in the record's state, and what would crowd a row or a menu. It
+            is presentation only: the transition must still refuse the user.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="disable-message" type="xs:string"><xs:annotation><xs:documentation>
+            Why the action is disabled (disable-condition), in the user's words, such as "Exchange rates are maintained by a
+            finance administrator of every organization": the tooltip and accessible description in qvt and html, and the
+            hint and message in the terminal. Localized and expanded as the text is.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="entity-name" type="xs:string"/>
+        <xs:attribute name="entity-key-name" type="xs:string"/>
+        <xs:attribute name="entity-use-cache" default="true" type="boolean"/>
+        <xs:attribute name="shortcut" type="xs:string"><xs:annotation><xs:documentation>
+            The key of this action (h, H for Shift+h): one character, typed with no Ctrl or Alt, that presses it from anywhere
+            on the screen, or in the dialog it is in, while focus is not in a text field. The browser client shows it in the
+            button and in its ? list, and clicks the element; the terminal shows it on the key line (h=Hold), in F1 and beside
+            the label in F10's list, and follows the link; plain html sets it as the accesskey. On an item of a button-menu it
+            picks the item while the menu is open. It never takes a key the client keeps (the terminal's single keys of either
+            scheme such as j k e f s v o n, the digits, ? and g, the browser's c, and [ and ]): such a key does nothing and
+            moqui lint --screens reports it. It is left out in a form-list row, where every row would have it. Fixed text, no
+            ${}. Use the same letter for the same action on every screen (docs/ui/TUI.md, Keys).
+        </xs:documentation></xs:annotation></xs:attribute>
+    </xs:complexType></xs:element>
+
+    <xs:element name="image" substitutionGroup="StandaloneFields"><xs:complexType>
+        <xs:sequence>
+            <xs:element minOccurs="0" maxOccurs="unbounded" ref="parameter"/>
+        </xs:sequence>
+        <xs:attribute name="id" type="xs:string"/>
+        <xs:attribute name="url" type="xs:string" use="required"/>
+        <xs:attribute name="url-type" type="url-type" default="content"/>
+        <xs:attribute name="width" type="xs:string"/>
+        <xs:attribute name="height" type="xs:string"/>
+        <xs:attribute name="alt" type="xs:string"/>
+        <xs:attribute name="style" type="xs:string"/>
+        <xs:attribute name="hover" type="boolean" default="false"/>
+        <xs:attribute name="parameter-map" type="xs:string"><xs:annotation><xs:documentation>
+            A Map to get parameter names and values from in addition to the parameter sub-elements.
+        </xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="condition" type="xs:string"><xs:annotation><xs:documentation>
+            If specified and evaluates to false image is not rendered.</xs:documentation></xs:annotation></xs:attribute>
+    </xs:complexType></xs:element>
+
+    <xs:element name="label" substitutionGroup="StandaloneFields"><xs:complexType>
+        <xs:attribute name="text" type="xs:string" use="required"/>
+        <xs:attribute name="text-map" type="xs:string">
+            <xs:annotation><xs:documentation>An expression that evaluates to a Map in the context that will be used
+                in addition to the context when expanding the @text value.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="type" default="span">
+            <xs:simpleType><xs:restriction base="xs:token">
+                <xs:enumeration value="p"/>
+                <xs:enumeration value="pre"/><xs:enumeration value="code"/>
+                <xs:enumeration value="div"/><xs:enumeration value="span"/>
+                <xs:enumeration value="strong"/><xs:enumeration value="i"/>
+                <xs:enumeration value="h1"/><xs:enumeration value="h2"/><xs:enumeration value="h3"/>
+                <xs:enumeration value="h4"/><xs:enumeration value="h5"/><xs:enumeration value="h6"/>
+                <xs:enumeration value="dt"/><xs:enumeration value="dd"/>
+            </xs:restriction></xs:simpleType>
+        </xs:attribute>
+        <xs:attribute name="id" type="xs:string"/>
+        <xs:attribute name="encode" type="boolean" default="true">
+            <xs:annotation><xs:documentation>
+                If true text will be encoded so that it does not interfere with markup of the target output.
+
+                For example, if output is HTML then data presented will be HTML encoded so that all
+                HTML-specific characters are escaped.
+            </xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="display-if-empty" type="boolean" default="false">
+            <xs:annotation><xs:documentation>Generate text container even if text value is empty (or just whitespace)?
+                Defaults to false.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="style" type="xs:string"/>
+        <xs:attribute name="condition" type="xs:string"><xs:annotation><xs:documentation>
+            If specified and evaluates to false label is not rendered.
+        </xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="tooltip" type="xs:string"/>
+    </xs:complexType></xs:element>
+
+    <xs:element name="editable" substitutionGroup="StandaloneFields"><xs:complexType>
+        <xs:sequence>
+            <xs:element minOccurs="0" maxOccurs="unbounded" ref="parameter"/>
+            <xs:element minOccurs="0" ref="editable-load"/>
+            <xs:choice minOccurs="0" maxOccurs="unbounded"><xs:annotation><xs:documentation>The options of a select, as a
+                drop-down's.</xs:documentation></xs:annotation>
+                <xs:element ref="entity-options"/><xs:element ref="list-options"/><xs:element ref="option"/></xs:choice>
+        </xs:sequence>
+        <xs:attribute name="id" type="xs:string" use="required"/>
+        <xs:attribute name="text" type="xs:string" use="required"/>
+        <xs:attribute name="type" default="span">
+            <xs:simpleType><xs:restriction base="xs:token">
+                <xs:enumeration value="p"/><xs:enumeration value="pre"/>
+                <xs:enumeration value="span"/><xs:enumeration value="div"/><xs:enumeration value="strong"/>
+                <xs:enumeration value="h1"/><xs:enumeration value="h2"/><xs:enumeration value="h3"/>
+                <xs:enumeration value="h4"/><xs:enumeration value="h5"/>
+            </xs:restriction></xs:simpleType>
+        </xs:attribute>
+        <xs:attribute name="widget-type" default="textarea">
+            <xs:annotation><xs:documentation>The editor: textarea; text-line; select, whose options are the option,
+                list-options and entity-options elements, or what editable-load answers (a list of value and label, or a map
+                of key to label with the current key under selected); date (yyyy-MM-dd) or date-time (yyyy-MM-dd HH:mm), a
+                date picker.</xs:documentation></xs:annotation>
+            <xs:simpleType><xs:restriction base="xs:token">
+                <xs:enumeration value="textarea"/>
+                <xs:enumeration value="text-line"/>
+                <xs:enumeration value="select"/>
+                <xs:enumeration value="date"/>
+                <xs:enumeration value="date-time"/>
+            </xs:restriction></xs:simpleType>
+        </xs:attribute>
+        <xs:attribute name="value" type="xs:string"><xs:annotation><xs:documentation>The current value of a select (the
+            key of its option) when the text is its label; by default the option whose label is the text.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="encode" type="boolean" default="true">
+            <xs:annotation><xs:documentation>
+                The text is HTML encoded, its line breaks shown as such, so that a record's text shows as written and
+                never runs as markup; false writes the text as HTML, for a text the screen built from markup it controls.
+                True by default, as label and display (SEC-SCR-08; Java's default was false).
+            </xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="display-if-empty" type="boolean" default="false">
+            <xs:annotation><xs:documentation>Generate text container even if text value is empty (or just whitespace)?
+                Defaults to false.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="transition" type="xs:string" use="required"/>
+        <xs:attribute name="parameter-name" type="xs:string" default="value"><xs:annotation><xs:documentation>The name of the
+            parameter to pass the edited value in.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="parameter-map" type="xs:string"><xs:annotation><xs:documentation>A Map to get parameter
+            names and values from in addition to the parameter sub-elements.</xs:documentation></xs:annotation></xs:attribute>
+    </xs:complexType></xs:element>
+    <xs:element name="editable-load"><xs:complexType>
+        <xs:sequence><xs:element minOccurs="0" maxOccurs="unbounded" ref="parameter"/></xs:sequence>
+        <xs:attribute name="transition" type="xs:string" use="required"/>
+        <xs:attribute name="parameter-map" type="xs:string"><xs:annotation><xs:documentation>A Map to get parameter
+            names and values from in addition to the parameter sub-elements.</xs:documentation></xs:annotation></xs:attribute>
+    </xs:complexType></xs:element>
+
+  <!-- ================== Input Fields ==================== -->
+    <xs:element name="SubFields" abstract="true"/>
+
+    <xs:complexType name="form-field-base">
+        <xs:attribute name="name" type="name-parameter" use="required">
+            <xs:annotation><xs:documentation>A unique name for this field. Used for the parameter name, referencing
+                the field in other places, etc.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="ai-opt-out" type="boolean" default="false">
+            <xs:annotation><xs:documentation>True for a field whose text no AI model may read or write, such as a
+                confidential note: in the browser its rich-text editor offers no text actions (Rewrite, Shorten,
+                Translate, Fix grammar) and Assist leaves its value out of the page state it reads and never fills
+                it; in an agent's render (an Assist screen session, the data tool, agent-apps) the field shows
+                "Not shared with AI" in place of its value, posts no hidden value, has no find field, and data
+                neither finds nor sorts by it. The person's own browser and terminal show it as always. Mark the
+                entity field too (entity-definition field ai-opt-out), which keeps the text out of the data tool's
+                entity reads and Update with AI. See docs/ai/Assist.md "AI opt-out".</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="after" type="xs:string">
+            <xs:annotation><xs:documentation>For a field a form extension adds (a screen-extend's form-single or
+                form-list, or a form that extends another): the name of the field it goes after, among the form's
+                fields (the order a form with no layout or columns shows). In a form with a
+                field-layout its field-ref goes after that field's, in the same row or group; in a form-list with
+                form-list-column elements it gets a column of its own after the column that holds that field. With
+                no after, or a name the form does not have, it goes last.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="from" type="xs:string"><!-- was 'entry-name' -->
+            <xs:annotation><xs:documentation>A Groovy expression to get the value of the field from the context; may be a simple
+                context field name, arithmetic expression, include function calls, etc.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="hide" type="xs:string">
+            <xs:annotation><xs:documentation>If false field will always be visible (at least the title if nothing
+                else). If true will always be hidden regardless of title and widgets defined. If empty (default)
+                will guess based on definition of field.
+
+                Note that for form-list fields this governs the entire column for the field, and not just a single
+                row.</xs:documentation></xs:annotation>
+        </xs:attribute>
+    </xs:complexType>
+    <xs:complexType name="form-field-single"><xs:complexContent><xs:extension base="form-field-base">
+        <xs:sequence>
+            <xs:element minOccurs="0" maxOccurs="unbounded" ref="conditional-field"/>
+            <xs:element minOccurs="0" ref="default-field"/>
+            <!-- tabled, not to be part of 1.0: <xs:element minOccurs="0" maxOccurs="unbounded" ref="visible-when"/> -->
+        </xs:sequence>
+        <xs:attribute name="align" default="left"><xs:annotation><xs:documentation>The alignment of the field's
+            value, as on a form-list field.</xs:documentation></xs:annotation>
+            <xs:simpleType><xs:restriction base="xs:token">
+                <xs:enumeration value="left"/>
+                <xs:enumeration value="center"/>
+                <xs:enumeration value="right"/>
+            </xs:restriction></xs:simpleType>
+        </xs:attribute>
+    </xs:extension></xs:complexContent></xs:complexType>
+    <xs:complexType name="form-field-list"><xs:complexContent><xs:extension base="form-field-base">
+        <xs:sequence>
+            <xs:element minOccurs="0" ref="header-field"/>
+            <xs:element minOccurs="0" ref="first-row-field"/>
+            <xs:element minOccurs="0" ref="second-row-field"/>
+            <xs:element minOccurs="0" maxOccurs="unbounded" ref="conditional-field"/>
+            <xs:element minOccurs="0" ref="default-field"/>
+            <xs:element minOccurs="0" ref="last-row-field"/>
+        </xs:sequence>
+        <xs:attribute name="print-width" type="xs:nonNegativeInteger"><xs:annotation><xs:documentation>
+            Column width when printing (formatted text, xsl-fo render modes); when there are multiple fields in a
+            column the highest width is used; not on form-list-column because that is dynamic with select-columns.
+
+            By default display, display-entity, are printed and link is printed if it is an anchor (not a button).
+            Set to zero (0) to not print this field.
+        </xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="print-width-type" default="percent"><xs:annotation><xs:documentation>The type of print
+            width, default to percent and can be characters.</xs:documentation></xs:annotation>
+            <xs:simpleType><xs:restriction base="xs:token">
+                <xs:enumeration value="percent"/>
+                <xs:enumeration value="characters"/>
+            </xs:restriction></xs:simpleType>
+        </xs:attribute>
+        <xs:attribute name="align" default="left">
+            <xs:simpleType><xs:restriction base="xs:token">
+                <xs:enumeration value="left"/>
+                <xs:enumeration value="center"/>
+                <xs:enumeration value="right"/>
+            </xs:restriction></xs:simpleType>
+        </xs:attribute>
+        <xs:attribute name="priority" type="xs:positiveInteger"><xs:annotation><xs:documentation>
+            For form-list only: how long the browser client keeps this field's column as the list narrows (columns chosen
+            by width, docs/ui/Qvt-Client.md "Lists by width"). 1 is kept longest and never left out; the column of the
+            largest number goes first, and of one number the rightmost first, until the rest fit the list's width; as it
+            widens they come back; a column the list is filtered by stays. A column of several fields takes the smallest
+            of theirs. With none the column's own kind decides: the first column 1; a column of links, buttons, inputs,
+            numbers or statuses 2, and the first column of text that wraps 2; else by its width on one line, an id, a date
+            or a short text 3, a text up to 20rem 4, a longer text 5. The columns are those the list
+            draws, the user's choice (select-columns) applied first, so width leaves out only of what the user chose. The
+            list's header then has a +n control that shows the columns left out. Plain html and the terminal show every
+            column (the terminal scrolls a wide list sideways).
+        </xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="aggregate">
+            <xs:annotation><xs:documentation>
+                For form-list only. Use to combine rows during render with summary fields (where this is a function), or in
+                a sub-list under a row with values common among the combined rows.
+
+                To use this at least one field must have at least one field with aggregate=group-by for efficiently finding
+                rows to combine.
+            </xs:documentation></xs:annotation>
+            <xs:simpleType><xs:restriction base="xs:token">
+                <xs:enumeration value="min"/><xs:enumeration value="max"/><xs:enumeration value="sum"/>
+                <xs:enumeration value="avg"/><xs:enumeration value="count"/>
+                <xs:enumeration value="group-by"/>
+                <xs:enumeration value="sub-list"/>
+            </xs:restriction></xs:simpleType>
+        </xs:attribute>
+        <xs:attribute name="show-total" default="false">
+            <xs:annotation><xs:documentation>
+                For form-list only. If anything but false for any field a totals row is added to the output based on the
+                rows currently displayed. The 'true' option is the same as 'sum'.
+            </xs:documentation></xs:annotation>
+            <xs:simpleType><xs:restriction base="xs:token">
+                <xs:enumeration value="true"/><xs:enumeration value="false"/><xs:enumeration value="sum"/>
+                <xs:enumeration value="min"/><xs:enumeration value="max"/>
+                <xs:enumeration value="avg"/><xs:enumeration value="count"/>
+                <xs:enumeration value="first"/><xs:enumeration value="last"/>
+            </xs:restriction></xs:simpleType>
+        </xs:attribute>
+    </xs:extension></xs:complexContent></xs:complexType>
+
+    <xs:element name="header-field"><xs:annotation>
+        <xs:documentation>
+            Only applicable to fields until a form-list element.
+            Used to show a field to filter the results by (instead of a separate search form), and/or to show the
+            order-by option in the header.
+        </xs:documentation>
+    </xs:annotation><xs:complexType>
+        <xs:sequence>
+            <xs:choice>
+                <xs:element minOccurs="0" ref="SubFields"/>
+                <xs:element minOccurs="0" maxOccurs="unbounded" ref="AllWidgets"/>
+            </xs:choice>
+            <xs:element minOccurs="0" maxOccurs="unbounded" ref="StandaloneFields"/>
+            <xs:element minOccurs="0" maxOccurs="unbounded" ref="set"/>
+        </xs:sequence>
+        <xs:attribute name="title" type="xs:string">
+            <xs:annotation><xs:documentation>The name of this field that will be shown to the user; can use the ${}
+                and map.key (dot) syntax to insert values from the context.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="show-order-by" default="false">
+            <xs:annotation><xs:documentation>Only applicable to multi and list type forms. If true header links for
+                ordering by this field will be displayed.</xs:documentation></xs:annotation>
+            <xs:simpleType>
+                <xs:restriction base="xs:token">
+                    <xs:enumeration value="true"/>
+                    <xs:enumeration value="false"/>
+                    <xs:enumeration value="case-insensitive"/>
+                </xs:restriction>
+            </xs:simpleType>
+        </xs:attribute>
+        <xs:attribute name="container-style" type="xs:string"><xs:annotation><xs:documentation>A style (HTML class)
+            for the container around the field (table cell, etc).</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="tooltip" type="xs:string"><xs:annotation><xs:documentation>A hint shown with the
+            header's find widget, as a default-field's tooltip is with its widget.</xs:documentation></xs:annotation></xs:attribute>
+    </xs:complexType></xs:element>
+    <xs:element name="conditional-field" type="form-list-conditional-field"/>
+    <xs:element name="default-field" type="form-list-default-field"/>
+    <xs:element name="first-row-field" type="form-list-default-field"/>
+    <xs:element name="second-row-field" type="form-list-default-field"/>
+    <xs:element name="last-row-field" type="form-list-default-field"/>
+    <xs:complexType name="form-list-default-field">
+        <xs:sequence>
+            <xs:element minOccurs="0" maxOccurs="unbounded" ref="StandaloneFields"/>
+            <!-- StandaloneFields* (SubFields? | AllWidgets*) StandaloneFields*, written so a parser can tell the two
+                StandaloneFields runs apart (Unique Particle Attribution) -->
+            <xs:sequence minOccurs="0">
+                <xs:choice>
+                    <xs:element ref="SubFields"/>
+                    <xs:element maxOccurs="unbounded" ref="AllWidgets"/>
+                </xs:choice>
+                <xs:element minOccurs="0" maxOccurs="unbounded" ref="StandaloneFields"/>
+            </xs:sequence>
+            <xs:element minOccurs="0" maxOccurs="unbounded" ref="set"/>
+            <xs:element minOccurs="0" ref="visible-when"/>
+            <xs:element minOccurs="0" ref="require-when"/>
+        </xs:sequence>
+        <xs:attribute name="required" type="boolean"><xs:annotation><xs:documentation>The field must have a value, as
+            when its validate-service parameter is required (a DbForm field's isRequired writes it); the server checks
+            its own rules again.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="title" type="xs:string">
+            <xs:annotation><xs:documentation>The name of this field that will be shown to the user; can use the ${}
+                and map.key (dot) syntax to insert values from the context.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="tooltip" type="xs:string">
+            <xs:annotation><xs:documentation>The text to show on mouse over or help for more information; can use
+                the ${} and map.key (dot) syntax to insert values from the context.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="red-when" default="by-name">
+            <xs:annotation><xs:documentation>The widget/interaction part will be red if the date value is before-now
+                (for thruDate), after-now (for fromDate), or by-name (if the field's @name, @from, fromDate,
+                or thruDate the corresponding action will be done); only applicable when the field is a timestamp.</xs:documentation></xs:annotation>
+            <xs:simpleType>
+                <xs:restriction base="xs:token">
+                    <xs:enumeration value="never"/>
+                    <xs:enumeration value="before-now"/>
+                    <xs:enumeration value="after-now"/>
+                    <xs:enumeration value="by-name"/>
+                </xs:restriction>
+            </xs:simpleType>
+        </xs:attribute>
+        <xs:attribute name="container-style" type="xs:string"><xs:annotation><xs:documentation>A style (HTML class) for
+            the container around the field (table cell, etc).</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="validate-service" type="xs:string"/>
+        <xs:attribute name="validate-parameter" type="xs:string"/>
+        <xs:attribute name="validate-entity" type="xs:string"/>
+        <xs:attribute name="validate-field" type="xs:string"/>
+    </xs:complexType>
+    <xs:complexType name="form-list-conditional-field"><xs:annotation><xs:documentation>
+        In a form-list, when neither the header-field nor the default-field has a title, the first conditional-field's title
+        heads the column (an empty one a blank header), not the field name in words as Java does.
+    </xs:documentation></xs:annotation><xs:complexContent><xs:extension base="form-list-default-field">
+        <xs:attribute name="condition" type="xs:string" use="required">
+            <xs:annotation><xs:documentation>A boolean expression in Groovy.</xs:documentation></xs:annotation>
+        </xs:attribute>
+    </xs:extension></xs:complexContent></xs:complexType>
+
+    <xs:attributeGroup name="WhenAttributes">
+        <xs:attribute name="field" type="xs:string" use="required"><xs:annotation><xs:documentation>
+            The name of the field of the same form (usually a drop-down) whose value decides
+        </xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="value" type="xs:string"><xs:annotation><xs:documentation>
+            The value the field should match, may be a list of comma-separated values
+        </xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="from" type="xs:string"><xs:annotation><xs:documentation>
+            An expression that evaluates to a String or Collection, in place of value
+        </xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="operator" default="equals"><xs:annotation><xs:documentation>
+            equals: the field's value is the value or one of the list (with several values, as a multiple select has,
+            any one of them); not-equals: none of them is; empty: the field has no value; not-empty: it has one (the
+            value is not used for these two). The same rule in every render mode and in
+            org.moqui.impl.ScreenServices.evaluate#DbFormDependencies.
+        </xs:documentation></xs:annotation>
+            <xs:simpleType><xs:restriction base="xs:token">
+                <xs:enumeration value="equals"/>
+                <xs:enumeration value="not-equals"/>
+                <xs:enumeration value="empty"/>
+                <xs:enumeration value="not-empty"/>
+            </xs:restriction></xs:simpleType>
+        </xs:attribute>
+    </xs:attributeGroup>
+    <xs:element name="visible-when">
+        <xs:annotation><xs:documentation>
+            Used to dynamically show or hide a field based on the value of another field (usually a drop-down).
+            If this element is present the field is hidden unless the value of the named field meets the operator
+            (by default: matches the value/from String or is in the value/from Collection). Implemented in the qvt,
+            html (js/moqui-form-when.js) and tui render modes; the server does not see it, so a rule the server must
+            keep is checked there too (for a DbForm, evaluate#DbFormDependencies).
+        </xs:documentation></xs:annotation>
+        <xs:complexType><xs:attributeGroup ref="WhenAttributes"/></xs:complexType>
+    </xs:element>
+    <xs:element name="require-when">
+        <xs:annotation><xs:documentation>
+            The field is required while the value of the named field meets the operator, as visible-when decides when
+            a field shows; a field hidden by its visible-when is not required. Implemented in the qvt (text-line,
+            password and date-time widgets), html (js/moqui-form-when.js, any widget) and tui render modes; the server
+            checks it again (for a DbForm, evaluate#DbFormDependencies).
+        </xs:documentation></xs:annotation>
+        <xs:complexType><xs:attributeGroup ref="WhenAttributes"/></xs:complexType>
+    </xs:element>
+
+  <!-- ================== Field Sub-Elements ==================== -->
+    <xs:element name="auto-widget-service" substitutionGroup="SubFields"><xs:complexType>
+        <xs:attribute name="service-name" type="name-full" use="required"/>
+        <xs:attribute name="parameter-name" type="xs:string"/>
+        <xs:attribute name="field-type" default="edit" type="auto-field-type"/>
+    </xs:complexType></xs:element>
+    <xs:element name="auto-widget-entity" substitutionGroup="SubFields"><xs:complexType>
+        <xs:attribute name="entity-name" type="name-full" use="required"/>
+        <xs:attribute name="field-name" type="xs:string"/>
+        <xs:attribute name="field-type" default="find-display" type="auto-field-type"/>
+    </xs:complexType></xs:element>
+    <xs:element name="widget-template-include" substitutionGroup="SubFields"><xs:complexType>
+        <xs:sequence>
+            <xs:element minOccurs="0" maxOccurs="unbounded" ref="set"/>
+        </xs:sequence>
+        <xs:attribute name="location" type="xs:string" use="required"/>
+    </xs:complexType></xs:element>
+    <xs:element name="check" substitutionGroup="SubFields"><xs:complexType>
+        <xs:choice minOccurs="0" maxOccurs="unbounded">
+            <xs:element ref="entity-options"/>
+            <xs:element ref="list-options"/>
+            <xs:element ref="option"/>
+        </xs:choice>
+        <xs:attribute name="no-current-selected-key" type="xs:string"/>
+        <xs:attribute name="all-checked" type="xs:string"/>
+        <xs:attribute name="container-style" type="xs:string"/>
+        <xs:attribute name="no-wrapper" type="boolean" default="false"><xs:annotation><xs:documentation>The check boxes
+            alone, without the field's wrapper and label (a row's selection box).</xs:documentation></xs:annotation></xs:attribute>
+    </xs:complexType></xs:element>
+    <xs:element name="date-find" substitutionGroup="SubFields"><xs:complexType>
+        <xs:attribute name="type" default="timestamp">
+            <xs:simpleType>
+                <xs:restriction base="xs:token">
+                    <xs:enumeration value="timestamp"/>
+                    <xs:enumeration value="date-time"/>
+                    <xs:enumeration value="date"/>
+                    <xs:enumeration value="time"/>
+                </xs:restriction>
+            </xs:simpleType>
+        </xs:attribute>
+        <xs:attribute name="format" type="xs:string">
+            <xs:annotation><xs:documentation>Used to format the output of Time/Date/Timestamp objects. With
+                auto-fields-service will inherit from service parameter.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="default-value-from" type="xs:string"/>
+        <xs:attribute name="default-value-thru" type="xs:string"/>
+    </xs:complexType></xs:element>
+    <xs:element name="date-period" substitutionGroup="SubFields"><xs:complexType>
+        <xs:attribute name="allow-empty" default="true" type="boolean"/>
+        <xs:attribute name="time" default="false" type="boolean">
+            <xs:annotation><xs:documentation>In explicit from/thru date mode allow time entry?</xs:documentation></xs:annotation></xs:attribute>
+    </xs:complexType></xs:element>
+    <xs:element name="time-range" substitutionGroup="SubFields"><xs:complexType>
+        <xs:annotation><xs:documentation>A range of time as two date math texts, a from and a through, for a report query or a
+            search over telemetry: now-7d, now/d, now-1M/M, or a date (2026-11-01, 2026-11-01 08:00) or an ISO time. The field
+            is one control named by the range ("Last 7 days"), with the quick ranges and the two texts in its menu. It posts
+            the two parameters from-name and thru-name; the field's own name is not posted.</xs:documentation></xs:annotation>
+        <xs:attribute name="from-name" type="xs:string" default="from">
+            <xs:annotation><xs:documentation>The parameter the from text posts as.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="thru-name" type="xs:string" default="thru">
+            <xs:annotation><xs:documentation>The parameter the through text posts as.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="default-from" type="xs:string" default="now-7d">
+            <xs:annotation><xs:documentation>The from with no parameter; may be an expression in ${}.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="default-thru" type="xs:string" default="now">
+            <xs:annotation><xs:documentation>The through with no parameter; may be an expression in ${}.</xs:documentation></xs:annotation></xs:attribute>
+    </xs:complexType></xs:element>
+    <xs:element name="date-time" substitutionGroup="SubFields"><xs:complexType>
+        <xs:attribute name="type" default="timestamp">
+            <xs:simpleType>
+                <xs:restriction base="xs:token">
+                    <xs:enumeration value="timestamp"/>
+                    <xs:enumeration value="date-time"/>
+                    <xs:enumeration value="date"/>
+                    <xs:enumeration value="time"/>
+                </xs:restriction>
+            </xs:simpleType>
+        </xs:attribute>
+        <xs:attribute name="format" type="xs:string">
+            <xs:annotation><xs:documentation>Used to format the output of Time/Date/Timestamp objects. With
+                auto-fields-service will inherit from service parameter.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="default-value" type="xs:string"/>
+        <xs:attribute name="size" type="xs:positiveInteger"/>
+        <xs:attribute name="max-length" type="xs:positiveInteger"/>
+        <xs:attribute name="auto-year" default="true" type="boolean"/>
+        <xs:attribute name="minute-stepping" type="xs:positiveInteger" default="5"/>
+    </xs:complexType></xs:element>
+    <xs:element name="display" substitutionGroup="SubFields"><xs:complexType>
+        <xs:sequence>
+            <xs:element minOccurs="0" maxOccurs="unbounded" ref="depends-on">
+                <xs:annotation><xs:documentation>For dynamic values only (see dynamic-transition). When getting
+                    data from the server the value of this field will be passed in the request. When this field
+                    changes the value in the dynamic display will be updated.</xs:documentation></xs:annotation>
+            </xs:element>
+        </xs:sequence>
+        <xs:attribute name="also-hidden" default="true" type="boolean">
+            <xs:annotation><xs:documentation>If set to true, a hidden form field is also rendered, with the name of
+                the field and its value.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="text" type="xs:string">
+            <xs:annotation><xs:documentation>Specifies the string to display, can use the ${} syntax to insert
+                context values; if empty the value of the field will be printed for a default.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="text-map" type="xs:string">
+            <xs:annotation><xs:documentation>An expression that evaluates to a Map in the context that will be used
+                in addition to the context when expanding the @text value.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="style" type="xs:string"/>
+        <xs:attribute name="currency-unit-field" type="xs:string">
+            <xs:annotation><xs:documentation>Specifies the currency uomId (ISO code) used to format the value.
+            Will only format as currency if this is specified.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="currency-hide-symbol" default="false" type="xs:string">
+            <xs:annotation><xs:documentation>When currency-unit-field has value, defines whether currency symbol will be
+            hidden or displayed normally.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="format" type="xs:string">
+            <xs:annotation><xs:documentation>Used to format the output of Number/Time/Date/Timestamp/etc objects.
+                With auto-fields-service will inherit from service parameter.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="text-format" type="xs:string"><xs:annotation><xs:documentation>
+            Used to format the output of Number/Time/Date/Timestamp/etc objects for text output.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="encode" default="true" type="boolean">
+            <xs:annotation><xs:documentation>
+                If true the text will be encoded so that it does not interfere with markup of the target output.
+            </xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="dynamic-transition" type="xs:string">
+            <xs:annotation><xs:documentation>If specified the text-line will get a default dynamically using depends-on fields
+                and parameters in the parameter-map attribute.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="parameter-map" type="xs:string">
+            <xs:annotation><xs:documentation>Used only with dynamic-transition. A Map to get parameter names and values from for dynamic value requests.
+                This is named to follow the pattern for parameters used elsewhere.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="depends-optional" type="boolean" default="false">
+            <xs:annotation><xs:documentation>Used only with dynamic-transition. Set to true to get dynamic value even if a depends-on field is empty.</xs:documentation></xs:annotation>
+        </xs:attribute>
+    </xs:complexType></xs:element>
+    <xs:element name="display-entity" substitutionGroup="SubFields"><xs:annotation>
+        <xs:documentation>This is just like display but looks up a description using the Entity Facade;
+            note that if also-hidden is true then it uses the key as the value, not the shown description.</xs:documentation>
+    </xs:annotation><xs:complexType>
+        <xs:attribute name="entity-name" type="xs:string" use="required"/>
+        <xs:attribute name="key-field-name" type="xs:string"/>
+        <xs:attribute name="use-cache" default="true" type="boolean"/>
+        <xs:attribute name="text" type="xs:string" default="${description}"/>
+        <xs:attribute name="default-text" type="xs:string"><xs:annotation><xs:documentation>
+            Displayed if no record found.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="style" type="xs:string"/>
+        <xs:attribute name="also-hidden" default="true" type="boolean"/>
+        <xs:attribute name="encode" default="true" type="boolean"><xs:annotation><xs:documentation>
+            If true text will be encoded so that it does not interfere with markup of the target output.</xs:documentation></xs:annotation></xs:attribute>
+    </xs:complexType></xs:element>
+    <xs:element name="drop-down" substitutionGroup="SubFields"><xs:complexType>
+        <xs:sequence>
+            <xs:choice minOccurs="0" maxOccurs="unbounded">
+                <xs:element ref="entity-options"/>
+                <xs:element ref="list-options"/>
+                <xs:element ref="option"/>
+            </xs:choice>
+            <xs:element minOccurs="0" ref="dynamic-options"/>
+        </xs:sequence>
+        <xs:attribute name="allow-empty" type="boolean-expandable" default="false"/>
+        <xs:attribute name="allow-multiple" type="boolean-expandable" default="false"/>
+        <xs:attribute name="size" type="xs:integer" default="1"/>
+        <xs:attribute name="current" default="selected"><xs:simpleType><xs:restriction base="xs:token">
+            <xs:enumeration value="first-in-list"/><xs:enumeration value="selected"/></xs:restriction></xs:simpleType></xs:attribute>
+        <xs:attribute name="no-current-selected-key" type="xs:string">
+            <xs:annotation><xs:documentation>The key to mark as selected when there is no current entry value.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="required-manual-select" type="boolean">
+            <xs:annotation><xs:documentation>If true and allow-empty is not true (required, no empty option) don't auto-select the first option,
+                require user to manually select unless there is only 1 option (qvt only as of 2020-12-10)</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="submit-on-select" type="boolean" default="false">
+            <xs:annotation><xs:documentation>If true submit the form when an option is selected (qvt only as of 2022-02-23)</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="current-description" type="xs:string"/>
+        <xs:attribute name="combo-box" type="boolean" default="false"><xs:annotation><xs:documentation>Text may be
+            entered as well as an option selected: a value that is not an option is kept as typed.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="show-not" type="xs:string" default="false"/>
+        <xs:attribute name="style" type="xs:string"/>
+    </xs:complexType></xs:element>
+    <xs:element name="file" substitutionGroup="SubFields"><xs:complexType>
+        <xs:attribute name="size" type="xs:positiveInteger" default="30"/>
+        <xs:attribute name="maxlength" type="xs:positiveInteger"/>
+        <xs:attribute name="default-value" type="xs:string"/>
+        <xs:attribute name="multiple" type="xs:string" default="false"/>
+        <xs:attribute name="accept" type="xs:string" />
+    </xs:complexType></xs:element>
+    <xs:element name="hidden" substitutionGroup="SubFields"><xs:complexType>
+        <xs:attribute name="default-value" type="xs:string"/>
+    </xs:complexType></xs:element>
+    <xs:element name="ignored" substitutionGroup="SubFields"><xs:complexType/></xs:element>
+    <!-- TABLED, not to be part of 1.0:
+    <xs:element name="lookup" substitutionGroup="SubFields">
+        <xs:complexType>
+            <xs:attribute name="target-screen" type="xs:string" use="required"/>
+            <xs:attribute name="size" type="xs:positiveInteger" default="30"/>
+            <xs:attribute name="maxlength" type="xs:positiveInteger"/>
+            <xs:attribute name="default-value" type="xs:string"/>
+            <xs:attribute name="disabled" default="false" type="boolean"/>
+            <xs:attribute name="secondary-field" type="xs:string"/>
+        </xs:complexType>
+    </xs:element>
+    -->
+    <xs:element name="password" substitutionGroup="SubFields"><xs:complexType>
+        <xs:attribute name="size" type="xs:positiveInteger" default="30"/>
+        <xs:attribute name="maxlength" type="xs:positiveInteger"/>
+        <xs:attribute name="autocomplete" type="xs:string" default="new-password"><xs:annotation><xs:documentation>The
+            autocomplete token of the input. The default, new-password, keeps the browser from filling in the user's own
+            sign-in password (a mail server's app password, an API key, another user's new password); use current-password
+            only where the user types their own password to prove who they are (the old password of a change).
+        </xs:documentation></xs:annotation></xs:attribute>
+    </xs:complexType></xs:element>
+    <xs:element name="radio" substitutionGroup="SubFields"><xs:complexType>
+        <xs:choice minOccurs="0" maxOccurs="unbounded">
+            <xs:element ref="entity-options"/>
+            <xs:element ref="list-options"/>
+            <xs:element ref="option"/>
+        </xs:choice>
+        <xs:attribute name="no-current-selected-key" type="xs:string"/>
+    </xs:complexType></xs:element>
+    <xs:element name="range-find" substitutionGroup="SubFields"><xs:complexType>
+        <xs:attribute name="size" type="xs:positiveInteger" default="10"/>
+        <xs:attribute name="maxlength" type="xs:positiveInteger"/>
+        <xs:attribute name="default-value-from" type="xs:string"/>
+        <xs:attribute name="default-value-thru" type="xs:string"/>
+    </xs:complexType></xs:element>
+    <xs:element name="reset" substitutionGroup="SubFields"><xs:complexType/></xs:element>
+    <xs:element name="submit" substitutionGroup="SubFields"><xs:complexType>
+        <xs:sequence>
+            <xs:element minOccurs="0" ref="image"/>
+        </xs:sequence>
+        <xs:attribute name="text" type="xs:string"><xs:annotation><xs:documentation>
+            Optional text for submit button. If not specified the field title is used.
+        </xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="confirmation" type="xs:string"><xs:annotation><xs:documentation>
+            If there is a message here it will show in a confirmation box when the button is clicked on.
+        </xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="type" type="color-context" default="primary"/>
+        <xs:attribute name="icon" type="xs:string"><xs:annotation><xs:documentation>
+            An icon before the text: a Material Icons name (check, arrow_forward) or, with a space or an fa prefix (fa fa-check),
+            CSS classes for an 'i' element.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="shortcut" type="xs:string"><xs:annotation><xs:documentation>
+            The key that presses this button, as on link: one character, from anywhere on the screen or in the dialog the form
+            is in, while focus is not in a text field. Left out in a form-list row.
+        </xs:documentation></xs:annotation></xs:attribute>
+    </xs:complexType></xs:element>
+    <xs:element name="text-line" substitutionGroup="SubFields"><xs:complexType>
+        <xs:sequence>
+            <xs:element minOccurs="0" maxOccurs="unbounded" ref="depends-on">
+                <xs:annotation><xs:documentation>For auto-complete only (at least ac-transition set). When getting
+                    data from the server the value of this field will be passed in the request. When this field
+                    changes the value in the autocomplete text-line will be cleared.</xs:documentation></xs:annotation>
+            </xs:element>
+        </xs:sequence>
+        <xs:attribute name="size" type="xs:positiveInteger" default="30"/>
+        <xs:attribute name="maxlength" type="xs:positiveInteger"/>
+        <xs:attribute name="default-value" type="xs:string"/>
+        <xs:attribute name="disabled" default="false" type="boolean"/>
+        <xs:attribute name="format" type="xs:string">
+            <xs:annotation><xs:documentation>Used to parse and format the output of Number/Time/Date/Timestamp/etc objects.
+                With auto-fields-service will inherit from service parameter.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="mask" type="xs:string">
+            <xs:annotation><xs:documentation>A mask for guiding and filtering input, uses RobinHerbots/Inputmask.
+                For a simple mask use '9' for digits, 'a' for letters, and '*' for digits or letters.
+                This may also be an alias for a predefined mask.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="input-type" type="xs:string">
+            <xs:annotation><xs:documentation>Can be any valid HTML input type, but use with caution as some types don't make sense
+                for use with text-line and all except 'text' result in native browser behavior that varies by browser and is
+                sometimes unexpected and problematic. If not specified defaults to 'email' or 'url' when applicable based on
+                validations configured (in target service in parameters) or 'text' otherwise.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="prefix" type="xs:string">
+            <xs:annotation><xs:documentation>Text displayed to the left of the input box, expanded and localized</xs:documentation></xs:annotation>
+        </xs:attribute>
+
+        <xs:attribute name="ac-transition" type="xs:string">
+            <xs:annotation><xs:documentation>If specified the text-line will have auto-complete added to it with
+                this transition as the source of the auto-complete options.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="ac-delay" type="xs:positiveInteger" default="300"/>
+        <xs:attribute name="ac-min-length" type="xs:nonNegativeInteger" default="1"/>
+        <xs:attribute name="ac-show-value" type="boolean" default="false">
+            <xs:annotation><xs:documentation>If true the value of the currently selected option will show next to
+                the autocomplete input box.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="ac-initial-text" type="xs:string"/>
+        <xs:attribute name="ac-use-actual" type="boolean" default="false">
+            <xs:annotation><xs:documentation>If true the value enterred in the input box will be used even if no
+                autocomplete option is selected.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="default-transition" type="xs:string">
+            <xs:annotation><xs:documentation>If specified the text-line will get a default dynamically using depends-on fields
+                and parameters in the parameter-map attribute.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="parameter-map" type="xs:string">
+            <xs:annotation><xs:documentation>A Map to get parameter names and values from for autocomplete and dynamic default requests.
+                This is named to follow the pattern for parameters used elsewhere.</xs:documentation></xs:annotation>
+        </xs:attribute>
+    </xs:complexType></xs:element>
+    <xs:element name="scan-input" substitutionGroup="SubFields"><xs:annotation><xs:documentation>
+        A field for a barcode scanner (keyboard wedge: fast keys ending in Enter, or Tab) and for typed codes. The text goes to
+        the resolver service through the scanResolve transition every screen has; the resolver answers the identities the text
+        names. One match fills the field with its id and submits the form (with confirm="true" it waits for Confirm), several
+        open a chooser, and none names the failure and keeps the focus in the field for the next scan.
+
+        The resolver is not protected by the form: it runs for any request that names this form and field, even where a
+        conditional-field or a section's condition leaves the field out of the page, and the parameter and depends-on values
+        it gets are whatever the request sends (the values the screen rendered come back from the client). A resolver checks
+        the user's permission and the facility, task and other context again itself, as any service does.
+
+        The form posts the field's name with the id, name_type with the identityType, name_scanText with the text scanned and
+        the scan-id-field (scanId by default) with a client id made for each scan intent: a transition passes it on as its
+        operation key, so a double scan or a second Confirm answers the first. A repeat of the same text within two seconds of
+        its first scan is the same intent. The scan's fields are emptied after the form's answer, so a later submit carries no
+        scan id. The scan id is chosen by the client: an operation-key lookup on it is scoped to the user (and the operation). A transition reads the GS1 fields again from name_scanText (ec.resource.parseGs1) and does not trust
+        values the client parsed.
+
+        The html mode writes a text input that posts to the same resolver from moqui-html.js (without JavaScript the text posts
+        as name_scanText); the tui mode is a drop-down that searches the resolver (a GET, which scanResolve takes as the read
+        it is; a POST must carry the session token), posting the id and a scanId made when the screen rendered.
+    </xs:documentation></xs:annotation><xs:complexType>
+        <xs:sequence>
+            <xs:element minOccurs="0" maxOccurs="unbounded" ref="parameter">
+                <xs:annotation><xs:documentation>The screen's context passed to the resolver, such as facilityId or the
+                    workEffortId of the task, evaluated when the screen renders and sent back by the client, so client input.
+                    Only the names declared here and in depends-on reach the resolver.</xs:documentation></xs:annotation>
+            </xs:element>
+            <xs:element minOccurs="0" maxOccurs="unbounded" ref="depends-on">
+                <xs:annotation><xs:documentation>A field of the form whose value is passed to the resolver when the scan is
+                    resolved (its parameter name, else the field name).</xs:documentation></xs:annotation>
+            </xs:element>
+        </xs:sequence>
+        <xs:attribute name="resolver" type="xs:string" use="required">
+            <xs:annotation><xs:documentation>The service that resolves a scan. In: scanText, allowedTypes (a List, empty for
+                any), scanId, and the parameter and depends-on names. Out: matches, a List of Maps with identityType, id, label
+                and detail; and parsed, the GS1 fields of the text as ec.resource.parseGs1 answers them (when the resolver
+                answers no parsed, the framework parses the text itself and adds what parses). The service checks the user's
+                permissions and the context itself; the framework keeps only matches of the allowed types.
+            </xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="allowed-types" type="xs:string">
+            <xs:annotation><xs:documentation>Comma separated identity types the field takes, such as
+                asset,location,container,lot,product,shipment. Empty for any type the resolver answers.
+            </xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="scan-id-field" type="xs:string" default="scanId">
+            <xs:annotation><xs:documentation>The name the scan intent's id posts under. Each scan-input of a form needs its
+                own: the scanResolve transition refuses a form whose scan inputs share one, and assembling it logs an error.
+            </xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="auto-submit" type="boolean" default="true">
+            <xs:annotation><xs:documentation>Whether one match (or a choice from the chooser) submits the form. When false the
+                field is filled and the form waits for its own submit.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="confirm" type="boolean" default="false">
+            <xs:annotation><xs:documentation>Explicit confirmation: a match is shown with a Confirm button (Enter confirms)
+                and submits only then.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="placeholder" type="xs:string">
+            <xs:annotation><xs:documentation>The hint in the empty field, localized; Scan or type by default.
+            </xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="size" type="xs:positiveInteger"/>
+        <xs:attribute name="maxlength" type="xs:positiveInteger" default="512"/>
+    </xs:complexType></xs:element>
+    <xs:element name="text-area" substitutionGroup="SubFields"><xs:complexType>
+        <xs:attribute name="cols" type="xs:positiveInteger" default="60"/>
+        <xs:attribute name="rows" type="xs:positiveInteger" default="3"/>
+        <xs:attribute name="maxlength" type="xs:positiveInteger"/>
+        <xs:attribute name="default-value" type="xs:string"/>
+        <xs:attribute name="read-only" default="false" type="boolean"/>
+        <xs:attribute name="editor-type" type="xs:string">
+            <xs:annotation><xs:documentation>Use a WYSIWYG editor, can be an expanded string expression (with ${}),
+                such as 'html' or 'md', support depends on what the active text-area macro does. In qvt: html is the Quasar
+                editor, md a text area with a preview, rich the Tiptap editor (m-rich-text: paragraphs and headings, bold,
+                italic, lists, links, images by URL, tables, code, quotes, mentions, record links, a plain-text toggle) and
+                rich-light its compact form for notes and chat (bold, italic, link, list, code, and mentions and record links
+                when their transitions are set). The rich editors write only HTML that a service
+                parameter with allow-html="safe" keeps, and fall back to the html editor when their library does not load.
+                code is the code editor (m-code-editor, on CodeMirror) in the language attribute's language, a plain text
+                area when its library does not load.
+                In html every editor-type is a plain text area.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="language" type="xs:string">
+            <xs:annotation><xs:documentation>For editor-type code: the language of the text, one of xml, html, vue,
+                javascript, json, css, markdown, sql, yaml or rust; plain text when empty.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="mention-transition" type="xs:string">
+            <xs:annotation><xs:documentation>For editor-type rich or rich-light: the transition (or URL) the @ mentions
+                search. It is asked with the text after the @ as the term parameter and answers a JSON list of {id, label}.
+                A mention is written as &lt;span data-mention-id="id"&gt;@label&lt;/span&gt;.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="record-transition" type="xs:string">
+            <xs:annotation><xs:documentation>For editor-type rich or rich-light: the transition (or URL) the # record links
+                search. It is asked with the text after the # as the term parameter and answers a JSON list of {id, label, entity}
+                (recordId and recordEntityName are read too). A record link is written as
+                &lt;span data-record-entity="entity" data-record-id="id"&gt;#label&lt;/span&gt;. It is not a user mention.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="editor-theme" type="xs:string">
+            <xs:annotation><xs:documentation>If applicable for the editor-type a screenThemeId for the CSS
+                (resourceTypeEnumId=STRT_STYLESHEET) files to use for the editor context, defaults to active screen theme.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="autogrow" default="false" type="boolean">
+            <xs:annotation><xs:documentation>Auto-grow the text area to fit the contents;
+                currently only supported in qvt mode (Vue + Quasar)</xs:documentation></xs:annotation>
+        </xs:attribute>
+    </xs:complexType></xs:element>
+    <xs:element name="text-find" substitutionGroup="SubFields"><xs:complexType>
+        <xs:attribute name="size" type="xs:positiveInteger" default="30"/>
+        <xs:attribute name="maxlength" type="xs:positiveInteger"/>
+        <xs:attribute name="default-value" type="xs:string"/>
+        <xs:attribute name="ignore-case" default="true" type="boolean"/>
+        <xs:attribute name="default-operator" default="contains">
+            <xs:simpleType>
+                <xs:restriction base="xs:string">
+                    <xs:enumeration value="equals"/>
+                    <xs:enumeration value="like"/>
+                    <xs:enumeration value="contains"/>
+                    <xs:enumeration value="begins"/>
+                    <xs:enumeration value="empty"/>
+                </xs:restriction>
+            </xs:simpleType>
+        </xs:attribute>
+        <xs:attribute name="hide-options" default="false">
+            <xs:simpleType>
+                <xs:restriction base="xs:token">
+                    <xs:enumeration value="true"/>
+                    <xs:enumeration value="false"/>
+                    <xs:enumeration value="ignore-case"/>
+                    <xs:enumeration value="operator"/>
+                </xs:restriction>
+            </xs:simpleType>
+        </xs:attribute>
+    </xs:complexType></xs:element>
+
+    <!-- ================== Field Sub-Sub-Elements ==================== -->
+    <xs:element name="entity-options"><xs:annotation>
+        <xs:documentation>Look up options for the field using the named entity.</xs:documentation>
+    </xs:annotation><xs:complexType>
+        <xs:sequence>
+            <xs:element minOccurs="0" ref="entity-find"/>
+        </xs:sequence>
+        <xs:attribute name="key" type="xs:string">
+            <xs:annotation><xs:documentation>The text representing the key. Use the ${} syntax to insert entries
+                from the entity value or from the context. If empty will use the first primary key field name to
+                lookup a value in the context.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="text" type="xs:string">
+            <xs:annotation><xs:documentation>Actual text shown to the user. Use the ${} syntax to insert variables.
+                If empty defaults to the value of the key.</xs:documentation></xs:annotation>
+        </xs:attribute>
+    </xs:complexType></xs:element>
+    <xs:element name="list-options"><xs:annotation>
+        <xs:documentation>Create options based on data in a List of Maps.</xs:documentation>
+    </xs:annotation><xs:complexType>
+        <xs:attribute name="list" type="xs:string" use="required">
+            <xs:annotation><xs:documentation>The name of the list to iterate through to get values.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="key" type="xs:string">
+            <xs:annotation><xs:documentation>The text representing the key. Use the ${} syntax to insert entries
+                from a Map in the list or from the context. If empty and the List contains EntityValue instances
+                then will use the first primary key field name to lookup a value in the context, otherwise will
+                use the name of the field to lookup a value in the context.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="text" type="xs:string">
+            <xs:annotation><xs:documentation>Actual text shown to the user. Use the ${} syntax to insert entries
+                from a Map in the list or from the context. If empty defaults to the value of the key.</xs:documentation></xs:annotation>
+        </xs:attribute>
+    </xs:complexType></xs:element>
+    <xs:element name="option"><xs:complexType>
+        <xs:attribute name="key" type="xs:string" use="required"/>
+        <xs:attribute name="text" type="xs:string">
+            <xs:annotation><xs:documentation>What the user will see in the widget; defaults to the value of the key
+                attribute.</xs:documentation></xs:annotation>
+        </xs:attribute>
+    </xs:complexType></xs:element>
+    <xs:element name="dynamic-options"><xs:annotation>
+        <xs:documentation>Look up options for the field using a JSON over HTTP call to a server.</xs:documentation>
+    </xs:annotation><xs:complexType>
+        <xs:sequence>
+            <xs:element minOccurs="0" maxOccurs="unbounded" ref="depends-on">
+                <xs:annotation><xs:documentation>When getting data from the server the value of this field will be
+                    passed in the request. When the field named here changes these options will be updated.</xs:documentation></xs:annotation>
+            </xs:element>
+        </xs:sequence>
+        <xs:attribute name="transition" type="xs:string">
+            <xs:annotation><xs:documentation>The transition in this screen to get the option list from.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="value-field" type="xs:string" default="value">
+            <xs:annotation><xs:documentation>The field in the result that represents the value (key) for the option.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="label-field" type="xs:string" default="label">
+            <xs:annotation><xs:documentation>The field in the result that represents the label for the option.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="depends-optional" type="boolean" default="false">
+            <xs:annotation><xs:documentation>Set to true to get options even if a depends-on field is empty.</xs:documentation></xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="server-search" type="boolean" default="false">
+            <xs:annotation><xs:documentation>For drop-down if true pass search term to server to filter results.
+                Transition that processes results should limit options. Sort of like an autocomplete and supports the same
+                transitions as text-line with @ac-transition unless pagination (infinite scroll) is needed then transition must
+                return object with options, pageSize, and count properties.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="delay" type="xs:positiveInteger" default="300"><xs:annotation><xs:documentation>
+            Key press debounce delay for server-search.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="min-length" type="xs:nonNegativeInteger" default="1"><xs:annotation><xs:documentation>
+            Min term length to search for server-search, can be zero to populate immediately.</xs:documentation></xs:annotation></xs:attribute>
+        <xs:attribute name="parameter-map" type="xs:string">
+            <xs:annotation><xs:documentation>A Map to get parameter names and values from for search and dynamic default requests.
+                This is named to follow the pattern for parameters used elsewhere.</xs:documentation></xs:annotation>
+        </xs:attribute>
+    </xs:complexType></xs:element>
+    <xs:element name="depends-on"><xs:complexType>
+        <xs:attribute name="field" type="xs:string" use="required"/>
+        <xs:attribute name="parameter" type="xs:string">
+            <xs:annotation><xs:documentation>If specified used as the parameter to pass instead of the field name.</xs:documentation></xs:annotation>
+        </xs:attribute>
+    </xs:complexType></xs:element>
+</xs:schema>
