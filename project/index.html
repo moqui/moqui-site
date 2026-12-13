@@ -3,27 +3,102 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Project · MR Moqui</title>
+  <title>Project history · MR Moqui</title>
+  <meta name="description" content="Follow 25 years of open source business software from The Open for Business Project through Moqui Java to MR Moqui, with original releases and design notes.">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/project/history.css">
   <script src="/assets/site.js" defer></script>
 </head>
 <body>
-<header><a href="/">MR Moqui</a> · <a href="/java/">Moqui Java</a></header>
-<main id="main" class="page wrap spread">
-  <p class="label"><i></i>A brief service record</p>
-  <h1>Project</h1>
-  <h2>2001 · Open for Business</h2>
-  <p>The Open for Business Project began at ofbiz.org. Today it’s <a href="https://ofbiz.apache.org/">Apache OFBiz</a>. Building real order, inventory and accounting systems there helped shape the relational data model and service approach behind Moqui.</p>
-  <h2>Moqui Java</h2>
-  <p>Moqui brought those lessons into a framework organized around reusable entities, services and screens. Mantle supplied business records and rules. Marble ERP put them to work.</p>
-  <a href="/java/">Visit the Moqui Java site →</a>
-  <h2>MR Moqui</h2>
-  <p>The Rust rebuild keeps the XML descriptions and moves scripting to JavaScript. AI helped with the port and new development. The design record includes decisions, tests and the work still ahead.</p>
-  <p><a href="https://github.com/moqui/mr-moqui/tree/master/plans">Project plans ↗</a> · <a href="https://github.com/moqui/mr-moqui/blob/master/plans/Remaining-Work.md">Remaining work ↗</a> · <a href="https://github.com/moqui/mr-moqui/blob/master/ReleaseNotes.md">Release notes ↗</a></p>
-  <h2>Get involved</h2>
-  <p><a href="https://forum.moqui.org/">Join the forum</a> · <a href="https://github.com/moqui/mr-moqui/blob/master/docs/dev/Contributions.md">Contribution guide</a> · <a href="https://github.com/moqui/mr-moqui/blob/master/AUTHORS.md">Authors</a></p>
+<header><a href="/get/">Get MR Moqui</a> · <a href="/java/">Moqui Java</a></header>
+<main id="main">
+  <div class="wrap record-head">
+    <div>
+      <p class="label"><i></i> Project history / 2001–2026</p>
+      <h1>25 years<br><em>on the job.</em></h1>
+      <p class="question">How do you get a shop, a warehouse and an accountant to agree on what happened to one order? We’ve been working on that since 2001.</p>
+      <nav aria-label="Project history">
+        <a href="#ofbiz">OFBiz ↓</a>
+        <a href="#java">Moqui Java ↓</a>
+        <a href="#rust">MR Moqui ↓</a>
+      </nav>
+    </div>
+    <aside class="audit" aria-label="MR Marble’s audit">
+      <img src="/assets/marble.webp" width="560" height="560" alt="MR Marble checks the figures at his keyboard.">
+      <div class="meter">
+        <span>Estimated mistakes</span>
+        <strong role="img" aria-label="25,001"><span>2</span><span>5</span><span>0</span><span>0</span><span>1</span></strong>
+      </div>
+      <details>
+        <summary>Check the math</summary>
+        <p>25 years × about 1,000 mistakes a year.<br>Allow for an occasional off-by-one.</p>
+      </details>
+    </aside>
+  </div>
+
+  <div class="wrap log">
+    <h2 class="label">Service record</h2>
+    <section id="ofbiz">
+      <div class="year"><time>2001</time><span class="gadget" aria-hidden="true"></span></div>
+      <div>
+        <h3>The Open for Business Project</h3>
+        <p>In May 2001, <a href="https://cwiki.apache.org/confluence/plugins/viewsource/viewpagesrc.action?pageId=110694263">David E. Jones and Andy Zeneski</a> started The Open for Business Project at <b>ofbiz.org</b>. They called it OFBiz for short.</p>
+        <p>The <a href="https://svn.apache.org/repos/asf/ofbiz/old-site/old/releasenotes.html">first release on May 24</a> included a tool that generated Java code and SQL tables from a description of the data. Write down what an order looks like once and let the computer handle the repetition.</p>
+        <blockquote>
+          <p>“First of all, a number of bugs have been fixed in the UtilCache class making the caches actually work now.”</p>
+          <cite><a href="https://svn.apache.org/repos/asf/ofbiz/old-site/old/releasenotes.html">OFBiz release notes</a> · May 28, 2001 · Four days later</cite>
+        </blockquote>
+        <p>On <a href="https://incubator.apache.org/projects/ofbiz.html">December 20, 2006</a>, the Apache Software Foundation made <a href="https://ofbiz.apache.org/">Apache OFBiz</a> a top-level project. It continues today with its own community.</p>
+      </div>
+    </section>
+    <section id="java">
+      <div class="year"><time>2010</time><span class="gadget" aria-hidden="true"></span></div>
+      <div>
+        <h3>Moqui Java</h3>
+        <p>David started Moqui Framework on <a href="https://github.com/moqui/moqui/releases">February 3, 2010</a>. The idea was to make more of the work reusable. An entity describes an order, a service places it, and a screen lets someone look it up.</p>
+        <p>Moqui 1.0.0 arrived on <a href="https://sourceforge.net/p/moqui/news/">November 21, 2011</a>. By the project’s sixth anniversary in 2016, one download included the framework, Mantle, SimpleScreens, HiveMind and POP Commerce.</p>
+        <p>The <a href="https://github.com/moqui/MarbleERP/blob/275c884223560eceed5213dc7b5902bce52ce9fb/README.md">December 2020 design for Marble ERP</a> brought goods and services together. A repair shop, for instance, needs to bill for the mechanic’s time and the replacement part. Mantle supplies the shared records and business rules for both.</p>
+        <a class="archive-link" href="/java/">Visit the Moqui Java site →</a>
+      </div>
+    </section>
+    <section id="rust">
+      <div class="year"><time>2026</time><span class="gadget" aria-hidden="true"></span></div>
+      <div>
+        <h3>MR Moqui</h3>
+        <p>On October 9, David checked in the <a href="https://github.com/moqui/mr-moqui/blob/433d0109b790be73dac916d4d40e3c18cf49b234/plans/Architecture-Proposal.md">first proposal for Modern Rust Moqui</a>. Keep the XML that describes the business. Build the engine in Rust. Use JavaScript on the server and in the browser.</p>
+        <p>We used <a href="https://github.com/moqui/mr-moqui/blob/d6b4554397eccf62607e0d4149f85b8db633d759/README.md#aillm-policy">AI assistance</a> for design, code and tests. The <a href="https://github.com/moqui/mr-moqui/blob/master/plans/archive/MarbleERPMigration.md">Marble migration report</a> shows how we checked the work. We loaded 8,359 records into 571 tables, tested the converted screens and even read back the order text from a PDF.</p>
+        <p>Today, Bob can order an air filter in PASS. A warehouse clerk can pick it in BOSS. They’re working on the same order. The accountant would still like to know who authorized the upgrade.</p>
+        <a class="archive-link" href="/#order">Follow Bob’s order →</a>
+      </div>
+    </section>
+  </div>
+
+  <section class="dark">
+    <div class="wrap project-desk">
+      <div>
+        <p class="label">Development preview</p>
+        <h2>Still on the clock.</h2>
+        <p>We’re working toward 0.1.0. Try MR Moqui locally with demo data, or bring a question to the community.</p>
+        <a class="button orange" href="https://forum.moqui.org/">Join the forum <span>↗</span></a>
+      </div>
+      <div>
+        <h3>Follow the work</h3>
+        <a href="https://github.com/moqui/mr-moqui">Source code ↗</a>
+        <a href="https://github.com/moqui/mr-moqui/blob/master/ReleaseNotes.md">Release notes ↗</a>
+        <a href="https://github.com/moqui/mr-moqui/tree/master/plans">Plans and design archive ↗</a>
+        <a href="https://github.com/moqui/mr-moqui/blob/master/plans/Remaining-Work.md">Remaining work ↗</a>
+      </div>
+      <div>
+        <h3>Get involved</h3>
+        <a href="/get/">Try the preview →</a>
+        <a href="https://github.com/moqui/mr-moqui/blob/master/AUTHORS.md">Authors ↗</a>
+        <a href="https://github.com/moqui/mr-moqui/blob/master/docs/dev/Contributions.md">Contribution guide ↗</a>
+        <a href="https://github.com/moqui/mr-moqui/blob/master/SECURITY.md">Report a security issue ↗</a>
+      </div>
+    </div>
+  </section>
 </main>
-<footer><a href="/">MR Moqui</a></footer>
+<footer><a href="/java/">Moqui Java</a></footer>
 </body>
 </html>
