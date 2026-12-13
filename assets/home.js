@@ -112,6 +112,17 @@ const perspectives = reader.querySelectorAll('details p');
 const [prev, next] = reader.querySelectorAll('button');
 let current = 0;
 
+function popEffect(element) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  element.animate([
+    { opacity: 0, scale: 0.6 },
+    { opacity: 1, scale: 1.12, offset: 0.12 },
+    { opacity: 1, scale: 1, offset: 0.22 },
+    { opacity: 1, scale: 1, offset: 0.75 },
+    { opacity: 0, scale: 1 },
+  ], 1150);
+}
+
 function showStep(index, playEffect = true) {
   panels[current].removeAttribute('aria-current');
   current = index;
@@ -123,15 +134,7 @@ function showStep(index, playEffect = true) {
   reader.querySelector('output').value = 'Step ' + (current + 1) + ' / ' + panels.length;
   prev.disabled = current === 0;
   next.disabled = current === panels.length - 1;
-  if (playEffect && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-    panels[current].querySelector('.sfx').animate([
-      { opacity: 0, scale: 0.6 },
-      { opacity: 1, scale: 1.12, offset: 0.12 },
-      { opacity: 1, scale: 1, offset: 0.22 },
-      { opacity: 1, scale: 1, offset: 0.75 },
-      { opacity: 0, scale: 1 },
-    ], 1150);
-  }
+  if (playEffect) popEffect(panels[current].querySelector('.sfx'));
 }
 panels.forEach((panel, i) => {
   panel.disabled = false;
@@ -142,3 +145,44 @@ prev.onclick = () => showStep(current - 1);
 next.onclick = () => showStep(current + 1);
 reader.hidden = false;
 showStep(0, false);
+
+// Each switch controls one lamp, in order across the cabinet.
+const circuits = [...document.querySelectorAll('.circuits button')];
+const lamps = document.querySelectorAll('.lamps circle');
+const master = document.querySelector('.master button');
+const bringAll = master.textContent;
+const count = document.querySelector('.master output');
+const clunk = document.querySelector('.clunk');
+const inHouse = new Set();
+
+function updateBoard(playEffect = false) {
+  circuits.forEach((button, index) => {
+    const on = inHouse.has(button);
+    button.setAttribute('aria-checked', String(on));
+    button.setAttribute('aria-description', button.querySelector(on ? 'span:last-child' : 'span').textContent);
+    lamps[index].classList.toggle('lit', on);
+  });
+  count.value = inHouse.size + ' of ' + circuits.length + ' in-house';
+  master.textContent = inHouse.size === circuits.length ? 'Reset switches' : bringAll;
+  if (playEffect) popEffect(clunk);
+}
+
+for (const button of circuits) {
+  button.disabled = false;
+  button.setAttribute('role', 'switch');
+  button.setAttribute('aria-label', button.querySelector('strong').textContent);
+  button.onclick = () => {
+    if (inHouse.has(button)) inHouse.delete(button);
+    else inHouse.add(button);
+    updateBoard(inHouse.has(button));
+  };
+}
+master.onclick = () => {
+  const on = inHouse.size < circuits.length;
+  if (on) circuits.forEach((button) => inHouse.add(button));
+  else inHouse.clear();
+  updateBoard(on);
+};
+document.querySelector('.patches p').hidden = false;
+master.parentElement.hidden = false;
+updateBoard();

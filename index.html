@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="/assets/site.css">
   <link rel="preload" href="/assets/fonts/archivo-black.woff2" as="font" type="font/woff2" crossorigin>
   <script src="/assets/site.js" defer></script>
-  <script src="/assets/home.js" defer></script>
+  <script src="/assets/home.js?v=switchboard" defer></script>
 </head>
 <body>
 <header><a href="/get/">Get MR Moqui</a> · <a href="/java/">Moqui Java</a></header>
@@ -17,7 +17,7 @@
   <section class="wrap intro">
     <div>
       <p class="label"><i></i> Open source business software</p>
-      <h1>Run the shop.<br>Run the office.<br><em>Run it yourself.</em></h1>
+      <h1>Run the shop.<br>Run the office.<br><em>Own the server.</em></h1>
       <p class="lead">From orders and accounting to email, video calls and code hosting. MR Moqui brings it all together in one system built with Rust and JavaScript.</p>
       <div class="actions">
         <a class="button orange" href="#office">Explore the office <span>↓</span></a>
@@ -308,11 +308,68 @@
       </div>
     </div>
   </section>
-  <section class="wrap spread split" id="inside">
+  <section class="wrap spread switchboard" id="inside" aria-labelledby="cords-title">
+    <div class="cords-intro">
+      <p class="label"><i></i> Ziziwork Industries / Switchboard</p>
+      <h2 id="cords-title">Cut the cords. <span>Well, hide them all in one cabinet.</span></h2>
+    </div>
+    <figure class="cabinet">
+      <div class="wiring">
+        <img src="/assets/switchboard.webp" width="1536" height="1024" loading="lazy" alt="MR Moqui tries to shut a switchboard cabinet overflowing with tangled cords.">
+        <svg viewBox="0 0 1536 1200" aria-hidden="true">
+          <g class="lamps">
+            <circle cx="801" cy="138" r="36"/>
+            <circle cx="935" cy="127" r="36"/>
+            <circle cx="1067" cy="116" r="36"/>
+            <circle cx="1201" cy="104" r="36"/>
+          </g>
+          <g fill="none" stroke="currentColor" stroke-width="32">
+            <path id="internet-cord" d="M774 971 C774 1140 384 972 384 1170"/>
+            <path id="phone-cord" d="M1070 971 C1070 1075 1152 1040 1152 1170"/>
+            <use href="#internet-cord" stroke="#ff691f" stroke-width="15"/>
+            <use href="#phone-cord" stroke="#16b7a6" stroke-width="15"/>
+          </g>
+        </svg>
+        <span class="clunk" aria-hidden="true">SPROING!</span>
+      </div>
+      <div class="outside"><span>Internet</span><span>Phone network</span></div>
+      <figcaption>Bob still needs the internet to visit your shop. You still need a carrier to call his phone.</figcaption>
+    </figure>
+    <div class="patches">
+      <p hidden>Flip a switch to see what you can run on your own server.</p>
+      <div class="circuits" role="group" aria-label="What can run on your server">
+        <button type="button" disabled>
+          <strong>Office</strong>
+          <span>Email, files, calendars and video calls</span>
+          <span>Host mail, share files and meet on your own server.</span>
+        </button>
+        <button type="button" disabled>
+          <strong>Business</strong>
+          <span>Storefront, sales, inventory and accounting</span>
+          <span>Take orders in PASS and fill them in BOSS using the same records.</span>
+        </button>
+        <button type="button" disabled>
+          <strong>Development</strong>
+          <span>Code editor, Git hosting and build pipelines</span>
+          <span>Edit code together, host Git repositories and run builds in-house.</span>
+        </button>
+        <button type="button" disabled>
+          <strong>AI assistance</strong>
+          <span>Connect to an outside model provider</span>
+          <span>Run a local model and review proposed changes in Assist.</span>
+        </button>
+      </div>
+      <div class="master" hidden>
+        <button class="button orange" type="button">Bring it all in-house</button>
+        <output></output>
+      </div>
+    </div>
+  </section>
+  <section class="wrap spread split" id="machinery">
     <div>
-      <p class="label"><i></i> Under the hood</p>
-      <h2>Cut the cords.<br>Well, almost.</h2>
-      <p>Keep mail, files, calls and business records on your own server. Run local models or connect a model provider. The Assist drawer asks before it makes changes. For calls to the telephone network, you’ll still need a carrier.</p>
+      <p class="label"><i></i> Machine room</p>
+      <h2>Under the hood.</h2>
+      <p>Look up Bob’s order in a browser or a terminal. MR Moqui can render the same XML screen in both. JavaScript services run on Rust and work with the same order in PostgreSQL.</p>
       <a class="more" href="/technology/">See how it works →</a>
     </div>
     <div class="plate">
@@ -327,18 +384,71 @@
       <a href="/get/#size">Linux x86_64 server binary only · Build details →</a>
     </div>
   </section>
-  <section class="history">
-    <div class="wrap spread split">
-      <div><p class="label">Service record / 2001–2026</p>
-        <h2>Approximately<br>25,000 mistakes<br>later.</h2></div>
-      <div><p>At an estimated thousand mistakes a year, we’ve had plenty of practice. It started in 2001 with The Open for Business Project at ofbiz.org, now Apache OFBiz.</p>
-      <p>Lessons from building ERP and eCommerce systems shaped Moqui Java. Now the framework runs on Rust.</p>
-      <a class="more" href="/project/">Read the project history →</a></div>
+  <section class="history" id="history" aria-labelledby="record-title">
+    <div class="wrap spread">
+      <p class="label">Service record / 2001–2026</p>
+      <h2 id="record-title">Approximately <span>25,000</span> mistakes later.</h2>
+      <p>25 years at roughly 1,000 mistakes a year. We’ve had plenty of practice.</p>
+      <ol class="lineup">
+        <li>
+          <span class="gadget" role="img" aria-label="Hand-cranked cash register with a long receipt"></span>
+          <div>
+            <h3>OFBiz</h3>
+            <p>The Open for Business Project began at ofbiz.org in 2001. We learned to connect sales, stock and accounting in what’s now Apache OFBiz.</p>
+          </div>
+        </li>
+        <li>
+          <span class="gadget" role="img" aria-label="Reel-to-reel computer with plug-in cartridges and a steaming cup of Java"></span>
+          <div>
+            <h3><a href="/java/">Moqui Java</a></h3>
+            <p>We made the parts reusable. Mantle supplied the business records and services. Marble ERP put them to work.</p>
+          </div>
+        </li>
+        <li>
+          <span class="gadget" role="img" aria-label="A tiny chip with cooling fins and its own exhaust pipe"></span>
+          <div>
+            <h3>MR Moqui</h3>
+            <p>In 2026 we put a Rust engine under those XML screens and services. JavaScript now runs on the server and in the browser.</p>
+          </div>
+        </li>
+      </ol>
+      <a class="more" href="/project/">Read the project history →</a>
     </div>
   </section>
-  <section class="wrap spread end">
-    <h2>Take one home.</h2>
-    <p>Try MR Moqui locally with demo data. This is a development preview.</p>
+  <section class="wrap spread end" id="builds" aria-labelledby="builds-title">
+    <p class="label"><i></i> MR Moqui / Development preview</p>
+    <h2 id="builds-title">Take one home.</h2>
+    <p>Three builds. Same big red button.</p>
+    <ul class="lineup">
+      <li>
+        <a href="/get/">
+          <span class="gadget" aria-hidden="true" data-sound="HMMMM"></span>
+          <div>
+            <h3>Server →</h3>
+            <p>Run the applications and their database together on Linux, macOS or Windows.</p>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a href="https://github.com/moqui/mr-moqui/blob/master/docs/Build-Test.md#desktop-app">
+          <span class="gadget" aria-hidden="true" data-sound="CLICK!"></span>
+          <div>
+            <h3>Desktop app ↗</h3>
+            <p>Run MR Moqui on your computer or connect to a shared server from the same app.</p>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a href="https://github.com/moqui/mr-moqui/blob/master/docs/Build-Test.md#android-app">
+          <span class="gadget" aria-hidden="true" data-sound="BRRING!"></span>
+          <div>
+            <h3>Phone app ↗</h3>
+            <p>Connect to your server from Android. Draft a reply offline and send it when you’re back online.</p>
+          </div>
+        </a>
+      </li>
+    </ul>
+    <p class="preview">Try it locally with demo data. Keep this preview off the public internet.</p>
     <a class="button orange" href="/get/">Get MR Moqui <span>→</span></a>
     <p class="fine">Modern Rust Multi-Organizational Query-User Interface<br>Everything between the query and the user. As originally intended, apparently.</p>
   </section>
