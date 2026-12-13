@@ -7,7 +7,7 @@
   <meta name="description" content="Tour MR Moqui at Ziziwork Industries. Follow an order through Comms, CalcGrid, IronStone BOSS, Marble ERP and the public side of the business in IronStone PASS.">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/assets/site.css?v=directory">
-  <link rel="stylesheet" href="/applications/tour.css">
+  <link rel="stylesheet" href="/applications/tour.css?v=plans">
   <script src="/assets/site.js?v=directory" defer></script>
   <script src="/applications/tour.js" defer></script>
 </head>
@@ -52,6 +52,7 @@
       <a href="#pass">PASS</a>
       <a href="#workshop" aria-label="Software workshop"><span>Workshop</span><span>Dev</span></a>
       <a href="#languages" aria-label="Language packs / MR L10N"><span>Languages</span><span>L10N</span></a>
+      <a href="#plans">Plans</a>
       <a href="#top" aria-label="Back to top">↑<span> Top</span></a>
     </div>
   </nav>
@@ -237,18 +238,54 @@
   </section>
 
   <section id="languages" class="wrap spread extras" aria-labelledby="languages-title">
-    <p class="label"><i></i> 06 / Language packs · MR L10N</p>
-    <h2 id="languages-title">Same invoice. Different languages.</h2>
-    <p>Change the language on your account and the labels change with it. Accounting will be relieved to hear the numbers stay put.</p>
-    <div class="translations"><span>Invoice 55401</span><span lang="es">Factura 55401</span><span lang="zh-Hans">发票 55401</span></div>
-    <p><a href="https://github.com/moqui/mr-l10n">MR L10N</a> translates labels, messages, emails and printed forms into selected global languages. We started with Spanish and Simplified Chinese to test regional variations and different writing systems. Coverage varies by app.</p>
-    <p>Before 0.1.0 we plan to add more locales for people using Moqui in Europe, the Middle East, India and beyond. French, Arabic and Hindi are a few possibilities. The list is still open.</p>
-    <div class="plans">
-      <p><strong>Coming soon</strong> <a href="https://github.com/moqui/mr-home/blob/master/plan/initial-design.md">IronStone HOME</a> · Household apps for everyday life. Plans only.</p>
-      <p><strong>Coming soon</strong> <a href="https://github.com/moqui/mr-three/blob/master/plan/concept.md">IronStone THREE</a> · Business applications in 3D. Plans only.</p>
+    <div>
+      <p class="label"><i></i>06 / Language packs · MR L10N</p>
+      <h2 id="languages-title">“It’s the same bill, Bob.”</h2>
+      <p>Change the language on your account and Mr Lion will repaint the signs. Accounting insists he leave the numbers alone.</p>
     </div>
-    <a class="button orange" href="/get/">Try the development preview <span>→</span></a>
+    <img class="lion" src="/assets/lion.webp" width="800" height="800" alt="Mr Lion, in round spectacles, painting the number 55401 on a sign" loading="lazy">
+    <div>
+      <div class="translations">
+        <span>Invoice 55401</span>
+        <span lang="es">Factura 55401</span>
+        <span lang="zh-Hans">发票 55401</span>
+      </div>
+      <p><a href="https://github.com/moqui/mr-l10n">MR L10N</a> translates labels, messages, emails and printed forms into selected global languages. Spanish and Simplified Chinese were our first tests of regional variations and different writing systems. Coverage varies by app.</p>
+      <p>We plan to add more locales before 0.1.0 for people in Europe, the Middle East, India and beyond. French, Arabic and Hindi are a few possibilities.</p>
+    </div>
   </section>
+
+  <section id="plans" class="design-office" aria-labelledby="plans-title">
+    <div class="wrap spread">
+      <p class="label"><i></i>07 / Design office</p>
+      <h2 id="plans-title">On the drawing board.</h2>
+      <p>Only the plans ship with 0.1.0. Please hold off on ordering the lumber.</p>
+      <div class="drafting-board">
+        <a class="drawing" href="https://github.com/moqui/mr-home/blob/master/plan/initial-design.md">
+          <img src="/applications/home-plan.svg" width="500" height="240" loading="lazy" alt="Front elevation of a house with a rooftop antenna">
+          <div class="title-block">
+            <h3>IronStone HOME</h3>
+            <strong class="stamp">Coming soon</strong>
+            <p>Household apps for meals, chores and everything that needs fixing.</p>
+            <span>Read the plan ↗</span>
+          </div>
+        </a>
+        <a class="drawing" href="https://github.com/moqui/mr-three/blob/master/plan/concept.md">
+          <img src="/applications/three-plan.svg" width="500" height="240" loading="lazy" alt="Isometric drawing of a warehouse rack showing where a carton fits">
+          <div class="title-block">
+            <h3>IronStone THREE</h3>
+            <strong class="stamp">Coming soon</strong>
+            <p>Business applications in 3D, from warehouse racks to packing a box.</p>
+            <span>Read the plan ↗</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+  <div class="wrap tour-end">
+    <p>That’s the tour. <b>Keep the visitor’s badge.</b></p>
+    <a class="button orange" href="/get/">Try the development preview <span>→</span></a>
+  </div>
 </main>
 <dialog id="reader" aria-labelledby="reader-title">
   <div class="reader-controls">

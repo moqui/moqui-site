@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="240" viewBox="0 0 500 240" fill="none" stroke="#fff9db" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <!-- Project a 240 × 60 rack onto the floor of the drawing. -->
+    <g id="level">
+      <path d="M0 0 226 81 278 54 52-27Z" fill="#22587e"/>
+      <path d="M0 0v5l226 81 52-27v-5m-52 27v5"/>
+    </g>
+    <g id="carton" stroke-width="1.5">
+      <path d="M0 0v-23l27-14 32 11v23L32 11Z" fill="#164872"/>
+      <path d="m0-23 32 11L59-26M32-12v23M13-18l27-14m6 2L19-16v8l-6-2v-8M38 2l10-5"/>
+    </g>
+    <path id="upright" d="M0 0v103l5 2V1Z" fill="#164872"/>
+  </defs>
+  <g stroke="#a0d7ef" stroke-width="1">
+    <path d="m54 151 236 84M84 134l-27 18m255 63-25 20M82 43 46 61m35 76-35 18M53 53v104M322 215l18 7m34-34 18 7m-57 25 52-27"/>
+    <path d="m50 62 7-8m-7 102 7-8m6-1 3 11m219 68 3 11m49-22 3 10m49-37 3 10"/>
+    <path stroke-dasharray="5 5" d="m49 122 308 110M68 143l137-71M42 115l155-81m-72 5 309 111m-161 82 175-90"/>
+  </g>
+  <g transform="translate(87 40)">
+    <path d="M52-27v97m74-70v98m76-71v98m76-71v97M0 0l52 70M0 97 52-27" stroke="#a0d7ef"/>
+    <use href="#level" y="96"/>
+    <use href="#carton" x="9" y="94"/><use href="#carton" x="83" y="121"/>
+    <use href="#carton" x="159" y="148"/>
+    <use href="#level" y="49"/>
+    <use href="#carton" x="11" y="47"/><use href="#carton" x="86" y="74" stroke="#ffd065"/>
+    <use href="#level" y="2"/>
+    <use href="#upright"/><use href="#upright" x="74" y="27"/>
+    <use href="#upright" x="150" y="54"/><use href="#upright" x="226" y="81"/>
+    <use href="#upright" x="278" y="54"/>
+    <path d="M231 83l47 68m-47 30 47-125m-47 78 47-25" stroke-width="1.5"/>
+  </g>
+  <g stroke="#ffd065">
+    <path d="m282 128 57-69h46" stroke-dasharray="5 5"/>
+    <path d="m282 117v11l11-3"/>
+    <use href="#carton" transform="translate(393 84) scale(1.15)"/>
+    <path d="M421 188v-36m0 36 29-15m-29 15-29-11m24-18 5-7 5 7m15 13 9 1-4 8m-49 4-5-8 9-2"/>
+  </g>
+</svg>

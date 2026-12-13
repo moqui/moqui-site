@@ -85,11 +85,11 @@ Applications link for the longer tour.
 Introduce MR BOSS and MR PASS at the staff and customer entrances. MR Moqui connects calls,
 spreadsheets and software development. MR Marble offers the keyboard route to the same records.
 Choosing a guide filters the tour options. **All** restores the full list and keeps the current
-screen in view. Open a hatch to see Mantle. Mr Lion demonstrates localization with a
-sample label. Use the characters as guides throughout the page.
+screen in view. Open a hatch to see Mantle. Link to Mr Lion in the Applications tour, where
+he paints signs for invoice 55401 in English, Spanish and Simplified Chinese.
 
-On a small drafting board beside the tour, give **each** proposal a large, legible **Coming soon**
-stamp and a plans link. These are the full first-release descriptions.
+Keep the homepage announcements short. End the Applications tour with the drafting board
+at `/applications/#plans`. Give each drawing a **Coming soon** stamp and a direct link to its plan.
 
 - **IronStone HOME — Coming soon.** Household applications built around everyday life at home.
 - **IronStone THREE — Coming soon.** A 3D way to explore business applications.

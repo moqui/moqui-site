@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="240" viewBox="0 0 500 240" fill="none" stroke="#fff9db" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <pattern id="siding" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path stroke="#aadcf3" stroke-width=".7" d="M0 4h6"/>
+    </pattern>
+    <g id="window">
+      <rect width="52" height="38" fill="#164872"/>
+      <path d="M0 15h52M13 0v38M39 0v38M-3 42h58"/>
+      <path stroke-width="1" d="m17 11 6-6m-2 7 7-7m1 18-8 8m5 0 6-6"/>
+    </g>
+    <path id="tick" d="m-4 4 8-8"/>
+  </defs>
+  <g stroke="#a0d7ef" stroke-width="1">
+    <path d="M66 174h377M83 181v34m125-34v34m208-34v34M76 205h347M57 54v129m-9-9h21M48 60h72"/>
+    <use href="#tick" x="83" y="205"/><use href="#tick" x="208" y="205"/><use href="#tick" x="416" y="205"/>
+    <use href="#tick" x="57" y="60"/><use href="#tick" x="57" y="174"/>
+    <path stroke-dasharray="5 5" d="M28 108h444M208 24v167M416 65v100"/>
+  </g>
+  <!-- Front elevation with a low garage and a TV aerial. -->
+  <path d="M83 174v-68l125-62 124 62v68Z" fill="url(#siding)"/>
+  <path d="M118 84V49h20v24m-24-24v-6h28v6zM273 77V28m-16 4 32 5m-26 4 20 3"/>
+  <path d="M70 110 208 39l138 71-4 6-134-69-134 69Z" fill="#164872"/>
+  <path d="M335 111h93l-19-28h-86m9 34h91v-6m-7 7v56m-74 0v-48h65v48"/>
+  <path stroke-width="1.3" d="M342 137h65m-65 12h65m-65 12h65m-36 8h7M350 131h9m11 0h9m11 0h9"/>
+  <use href="#window" x="111" y="118"/><use href="#window" x="252" y="118"/>
+  <path d="M188 171v-65h40v65m-35-1v-58h30v58m-39 0h48v4h-48zm-5 9h58"/>
+  <path fill="#ffd065" d="M199 118h18v17h-18Z"/>
+  <path stroke="#164872" d="M208 118v17m-9-9h18"/>
+  <circle cx="216" cy="146" r="1.8" fill="#fff9db"/>
+  <circle cx="208" cy="78" r="12" fill="#164872"/>
+  <path d="M196 78h24m-12-12v24"/>
+  <path d="M91 174v-13m-9-5v-9h17l5 4v10H82zm6-9q6 1 6 8v6m4-11v-11h5"/>
+  <g stroke="#ffd065">
+    <path d="M107 174q0-11 11-8 6-12 16-1 13-10 17 2 9-2 10 7M267 174q3-12 12-6 5-15 17-3 9-8 15 3 8-8 11 6"/>
+    <path d="M444 174v-60m-10 8 10 12 10-16m-10 24c-15 0-20-13-12-24-3-13 4-29 12-35 10 7 15 22 12 34 10 14-1 25-12 25Z"/>
+  </g>
+  <path d="M32 175h436" stroke-width="3"/>
+</svg>

@@ -92,8 +92,9 @@ at ofbiz.org, now Apache OFBiz. Carry the record through Moqui Java and MR Moqui
 “25,000 mistakes” estimate a suitably official rubber stamp.
 
 **HOME and THREE each get a prominent “Coming soon” emblem.** Each gets a name, one line of
-intent and a link to its plan. The proposed drafting board can show the two plans pinned side by
-side. Keep both out of working department tours, package feature totals and demo invitations.
+intent and a link to its plan. Pin the house elevation and isometric warehouse drawing side by
+side in the design office. Keep both out of working department tours, package feature totals
+and demo invitations.
 
 ## The other half of the exhibition is a shop
 
