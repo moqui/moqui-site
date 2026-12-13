@@ -6,8 +6,8 @@
   <title>Get MR Moqui · Development preview</title>
   <meta name="description" content="Build MR Moqui from source, sign in to a local demo, try the Shop and explore the desktop and Android apps. Includes build requirements and server measurements.">
   <link rel="icon" href="/favicon.ico">
-  <link rel="stylesheet" href="/assets/site.css?v=directory">
-  <link rel="stylesheet" href="/get/setup.css">
+  <link rel="stylesheet" href="/assets/site.css?v=public">
+  <link rel="stylesheet" href="/get/setup.css?v=local">
   <script src="/assets/site.js?v=directory" defer></script>
   <script src="/get/setup.js" defer></script>
 </head>
@@ -154,7 +154,7 @@ cd mr-moqui
       <div class="signin">
         <h3>Sign in to the demo.</h3>
         <dl>
-          <div><dt>Address</dt><dd><a href="https://localhost:8443/">https://localhost:8443/ ↗</a></dd></div>
+          <div><dt>Address</dt><dd><code>https://localhost:8443/</code></dd></div>
           <div><dt>User</dt><dd><code>john.doe</code></dd></div>
           <div><dt>Password</dt><dd><code>moqui</code></dd></div>
         </dl>
@@ -166,14 +166,16 @@ cd mr-moqui
     <div>
       <p class="label"><i></i>02 / Shop demo</p>
       <h2 id="shop-title">Open for business.</h2>
-      <p>Bob’s first customer is here. Where’s the store?</p>
+      <p>Bob’s here for two air filters. Where’s the store?</p>
       <p>The regular server starts without a public storefront. After the <a href="#server">local build</a>, stop the server and run this in the same directory. It starts Shop, Forum and Smithy with sample data in a temporary database.</p>
       <div class="console"><pre><code>./moq test mr-pass --acceptance --spec ClientFixtures,ShopFixtures,SmithyWalkFixtures --db snapshot --serve 8091</code></pre></div>
-      <div class="actions">
-        <a class="button" href="http://shop.zizi.localhost:8091/">Open local Shop ↗</a>
-        <a href="http://127.0.0.1:8091/forum">Forum ↗</a>
-        <a href="http://127.0.0.1:8091/code">Smithy ↗</a>
-      </div>
+      <p>Once the test server is running, enter one of these addresses in your browser.</p>
+      <dl class="local-sites">
+        <div><dt>Shop</dt><dd><code>http://shop.zizi.localhost:8091/</code></dd></div>
+        <div><dt>Forum</dt><dd><code>http://127.0.0.1:8091/forum</code></dd></div>
+        <div><dt>Smithy</dt><dd><code>http://127.0.0.1:8091/code</code></dd></div>
+      </dl>
+      <a href="/#order">Follow Bob’s order without installing anything →</a>
       <p class="undo"><kbd>Ctrl+C</kbd> stops the demo and removes its temporary database. <a href="https://github.com/moqui/mr-pass#get-it-and-try-it">PASS instructions ↗</a></p>
     </div>
     <figure>

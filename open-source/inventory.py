@@ -141,8 +141,11 @@ class Credits(HTMLParser):
             self.group, self.heading = "", True
         if tag == "a" and "data-note" in a:
             self.item = dict(name="", group=self.group, url=a["href"], note=a["data-note"])
-            if "data-license" in a:
-                self.item["terms"] = a["data-license"]
+            self.item["terms"] = a["data-license"]
+            for attr, field in (("data-terms-url", "termsUrl"), ("data-fork", "fork"),
+                                ("data-driver", "driver"), ("data-crate", "crate")):
+                if attr in a:
+                    self.item[field] = a[attr]
         if tag == "img" and self.item:
             self.item["logo"] = a["src"]
             if "on-paper" in a.get("class", ""):
@@ -182,7 +185,7 @@ assert len(credits.items) == 100
 packages = sorted(records.values(), key=lambda row: (row["name"].lower(), row["kind"], row["version"]))
 for project in credits.items:
     name = project["name"]
-    default = project["url"].split("/")[-1] if "crates.io/" in project["url"] else name.lower()
+    default = project.get("crate", name.lower())
     patterns = [default, *aliases.get(name, "").split()]
     for record in packages:
         package = record["name"].lower()

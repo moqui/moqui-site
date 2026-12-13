@@ -5,15 +5,17 @@ Static HTML site for [moqui.org](https://www.moqui.org). Replaces the older `moq
 No build step. The MR Moqui homepage lives at the root. Each section has its own index.html.
 The Moqui Java site lives under /java/ and uses its own theme, navigation and cdnjs libraries.
 
-## Working on the MR draft
+## Working on the MR site
 
 - `assets/site.js` provides shared navigation and footer, `assets/site.css` the typography and layout.
   The filing cabinet on `404.html` links to both editions. The Java viewer lives in a template
   on that page so only wiki requests load its scripts and styles. When updating the viewer’s
   CDN pins, keep the template and `java/docs/index.html` in sync.
 - The 100 project links in `index.html` work without scripts. `assets/home.js` adds filtering,
-  project details, screenshot selection and an order walkthrough. The inventory is a curated
-  snapshot. Recheck the Cargo manifests, locked package metadata and webroot notices before release.
+  project details, screenshot selection and an order walkthrough. Set `data-license` on every
+  project. Use the upstream URL as the link, `data-fork` for the Moqui fork and `data-crate`
+  for Rust names that differ from the label. Run `python3 open-source/inventory.py ../mr-moqui`
+  to update the Open Source index after editing the credits or changing the dependency snapshot.
 - `assets/screens/` contains real MR Moqui screens. The office tour uses a disposable demo
   with the Mantle order-to-cash fixtures. Capture MR Moqui in Lab dark, BOSS in Warm light
   and Marble in Green Screen (Phosphor dark). The CalcGrid example uses a sample dispatch
@@ -29,6 +31,14 @@ The Moqui Java site lives under /java/ and uses its own theme, navigation and cd
   notice change on the `shipping-notice` branch and Bob’s inline review on `src/notice.js`.
   The office, warehouse and character illustrations are generated originals, encoded as WebP.
   The bundled fonts have notices in `assets/fonts/`.
+- The comic uses a separate staged Shop order in `assets/screens/order/`. Use disposable
+  test data, the test payment gateway and captured mail. The example combines the Shop checkout
+  fixtures with BOSS’s `CustomerServiceOrderChangesWalk`. Bob Acme orders two AF11 filters.
+  Capture Shop, Sales, the short pick and the proposal before substituting a Deluxe for one
+  filter. Record consent, approve and apply, pack both items, ship and capture the change,
+  shipment, Marble order and both sides of the invoice. Check IDs and amounts against the
+  captions, alt text and Mantle diagram. The site never contacts the demo server.
+  `assets/reader.js` and `assets/reader.css` support both the comic and the Applications tour.
 - Refresh `xsd/mr-*.xsd` from the framework's `runtime/components/base/framework/xsd/`.
   Leave Java schemas in place. Update the binary figures on the homepage and /get/ together
   when the corresponding build measurements change.
@@ -102,7 +112,9 @@ and for the old /docs/{moqui,framework,mantle,apps}/*, /m/docs/* and /m/alldocs 
 responses, rewrite those page requests to /java/docs/index.html at the edge, excluding static assets.
 The viewer preserves query strings and fragments. Leave the new /docs/ landing page out of that rule.
 
-Do not flip the live domain until this site is reviewed.
+Before switching the live domain, recheck preview status, measured sizes and dates against the
+release test, refresh the schemas and both indexes, and test old bookmarks through the edge.
+The editable Ziziwork demo menu points back to `https://moqui.org/#order` after cutover.
 
 ## Moqui Java scope
 

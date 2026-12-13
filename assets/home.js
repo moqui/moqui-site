@@ -29,11 +29,18 @@ for (const group of groups) {
       dialog.querySelector('small').textContent = name;
       dialog.querySelector('h2').textContent = project.textContent;
       dialog.querySelector('p').textContent = project.dataset.note;
-      const notice = dialog.querySelector('.notice');
-      notice.textContent = project.dataset.license
-        ? 'Package terms · ' + project.dataset.license
-        : 'See the project for license terms.';
-      dialog.querySelector('a').href = project.href;
+      const { license, driver, fork, termsUrl } = project.dataset;
+      dialog.querySelector('.notice').textContent = 'Project terms · ' + license;
+      const links = dialog.querySelector('.project-links');
+      links.replaceChildren();
+      for (const [url, label] of [[project.href, 'Visit project'], [driver, 'Rust driver'],
+        [fork, driver ? 'Moqui driver fork' : 'Moqui fork'], [termsUrl, 'License details']]) {
+        if (!url) continue;
+        const link = document.createElement('a');
+        link.href = url;
+        link.textContent = label + ' ↗';
+        links.append(link);
+      }
       const example = dialog.querySelector('.example');
       const image = Object.keys(examples).find((key) => examples[key].includes(project.textContent));
       const wiki = ['Yjs', 'Yrs', 'Tiptap', 'ProseMirror'].includes(project.textContent);
@@ -116,6 +123,10 @@ const panels = [...document.querySelectorAll('.steps .panel')];
 const reader = document.querySelector('.story-reader');
 const perspectives = reader.querySelectorAll('details p');
 const [prev, next] = reader.querySelectorAll('button');
+const files = document.querySelectorAll('.order-file .evidence');
+setupReader(document.querySelector('#reader'), [...document.querySelectorAll('.order-file a')].map(link => ({
+  item: link, link, image: link.querySelector('img'), title: link.textContent.trim(),
+})));
 let current = 0;
 
 function popEffect(element) {
@@ -132,6 +143,7 @@ function popEffect(element) {
 function showStep(index, playEffect = true) {
   panels[current].removeAttribute('aria-current');
   current = index;
+  files.forEach((file, i) => { file.hidden = i !== current; });
   panels[current].setAttribute('aria-current', 'step');
   const caption = panels[current].nextElementSibling;
   for (const paragraph of perspectives) {

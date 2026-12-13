@@ -129,8 +129,6 @@
   --accent: var(--teal);
   --trim: var(--teal);
   --panel: #fffdf5;
-  border-image: linear-gradient(90deg, var(--teal) 41%, var(--yellow) 41% 64%, var(--orange) 64% 84%, var(--ink) 84%) 1;
-  border-top-width: 8px;
 }
 .chapter .label {
   color: var(--accent);
@@ -304,55 +302,6 @@
 .terminal .monitor { border-radius: 0; }
 .warm .monitor { box-shadow: 5px 5px #d8b897; }
 
-/* A full-window reader with a native-size option for the small print. */
-#reader {
-  width: min(96vw, 1550px);
-  max-width: none;
-  max-height: 96dvh;
-  padding: 0;
-  background: var(--ink);
-  color: var(--paper);
-  border-color: var(--paper);
-  box-shadow: none;
-}
-#reader::backdrop { background: #080c12e8; }
-.reader-controls {
-  display: flex;
-  gap: 0.65rem;
-  align-items: center;
-  padding: 0.75rem;
-  font: var(--mono);
-}
-.reader-controls output { margin-right: auto; }
-.reader-controls button {
-  position: static;
-  font: inherit;
-  min-height: 2.6rem;
-  min-width: 2.6rem;
-  border: 1px solid;
-  padding-inline: 0.65rem;
-  border-radius: 0.22rem;
-}
-.reader-controls button:disabled { opacity: 0.4; cursor: default; }
-.reader-controls button:enabled:hover { background: var(--paper); color: var(--ink); }
-.viewport {
-  overflow: auto;
-  overscroll-behavior: contain;
-  max-height: 75dvh;
-}
-.viewport img {
-  display: block;
-  width: 100%;
-  max-height: 75dvh;
-  object-fit: contain;
-  cursor: zoom-in;
-  margin: auto;
-}
-.viewport.zoomed img {
-  width: auto;
-  max-height: none;
-  cursor: zoom-out;
-}
 /* Sign shop. The same invoice number on three signs. */
 .extras {
   display: grid;
@@ -544,11 +493,7 @@
   .chapter .label { align-items: baseline; }
   .directory-list dl { display: block; }
   .directory-list dd { margin: 0.15rem 0 0.6rem; }
-  .reader-controls { gap: 0.45rem; flex-wrap: wrap; }
-  .reader-controls output { flex-basis: 100%; }
-  .reader-controls button:last-child { margin-left: auto; }
 }
 @media (max-width: 430px) {
   .directory .nameplate { word-spacing: 5em; line-height: 1.1; }
-  .reader-controls button { padding-inline: 0.4rem; }
 }

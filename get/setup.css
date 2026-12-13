@@ -215,16 +215,17 @@ code, kbd {
   margin: 0.2rem 0 0;
   font-weight: 700;
 }
-#server .signin a {
-  color: var(--teal);
-}
 
 #shop .console, .clients .console {
   margin-top: 1.3rem;
 }
-#shop .actions {
-  margin-top: 1.3rem;
-  gap: 0.8rem 1.25rem;
+.local-sites { margin-block: 1rem; }
+.local-sites div { display: flex; flex-wrap: wrap; gap: 0 1rem; }
+.local-sites dt { width: 4rem; font-weight: 700; }
+.local-sites dd { margin: 0; min-width: 0; font-size: 1rem; overflow-wrap: anywhere; }
+.signin code, .local-sites code { user-select: all; }
+@media (max-width: 360px) {
+  .local-sites code { font-size: 0.84rem; }
 }
 #shop img {
   width: 100%;

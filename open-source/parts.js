@@ -127,10 +127,10 @@ function catalog({ projects, packages, sources, revisions }) {
     summary.append(mark(p), element('b', p.name), element('span', p.group, 'department'), element('span', p.note, 'note'));
     const body = element('div', null, 'info');
     const links = element('div', null, 'destinations');
-    const fork = p.url.startsWith('https://github.com/moqui/');
-    links.append(link(fork ? 'Moqui fork ↗' : 'Visit project ↗', p.url));
-    const upstream = p.records.find(r => r.upstream)?.upstream;
-    if (fork && upstream) links.append(link('Upstream ↗', upstream));
+    links.append(link('Visit project ↗', p.url));
+    if (p.driver) links.append(link('Rust driver ↗', p.driver));
+    if (p.fork) links.append(link(p.driver ? 'Moqui driver fork ↗' : 'Moqui fork ↗', p.fork));
+    if (p.termsUrl) links.append(link('License details ↗', p.termsUrl));
     if (p.name === 'Burn') links.append(link('Model design notes ↗', 'https://github.com/moqui/mr-moqui/blob/master/docs/ai/Built-In-Models.md'));
     if (p.records.length) {
       const button = element('button', 'See ' + p.records.length + (p.records.length === 1 ? ' record' : ' records') + ' →');
@@ -143,9 +143,7 @@ function catalog({ projects, packages, sources, revisions }) {
       links.append(button);
     }
     body.append(links);
-    const terms = p.terms || p.records.find(r => r.name === p.name.toLowerCase() && r.license)?.license;
-    if (terms) body.append(element('p', 'Package terms · ' + terms));
-    else if (!p.records.length) body.append(element('p', 'See the project for terms.'));
+    body.append(element('p', 'Project terms · ' + p.terms));
     entry.append(summary, body);
     return entry;
   }
