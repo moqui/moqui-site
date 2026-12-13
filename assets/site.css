@@ -719,42 +719,193 @@ figcaption {
   background: #f9e4ae;
   border-block: var(--rule);
 }
-.routing {
-  margin: 1.4rem 0;
-  font-weight: 700;
-}
-.routing select {
-  margin-left: 0.6rem;
-  border: 1px solid;
-  background: var(--paper);
+#order-title span {
+  display: inline-block;
 }
 .steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.65rem, 1.2vw, 1.2rem);
+  margin: 2rem 0 0;
   padding: 0;
-  list-style-position: inside;
-}
-.steps li {
-  margin-bottom: 0.8rem;
-}
-.routing:not([hidden]) + .steps {
   list-style: none;
-  min-height: 5em;
 }
-#order button {
+.steps li:nth-child(1) { --stock: #afdeda; }
+.steps li:nth-child(2) { --stock: #ffda83; }
+.steps li:nth-child(3) { --stock: #ffc09a; }
+.steps li:nth-child(4) { --stock: #b8deed; }
+.panel {
+  position: relative;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  color: var(--ink);
+  border: 3px solid;
+  background: radial-gradient(#142b3421 0.85px, transparent 1px) 0 0 / 5px 5px, var(--stock);
+  box-shadow: 3px 3px var(--ink);
+}
+.panel:disabled {
+  cursor: default;
+}
+.panel:enabled {
+  height: 100%;
+}
+.speech {
+  position: relative;
+  margin: 0.8em 0.6em 1.15em;
+  padding: 0.55em 0.85em;
+  border: var(--rule);
+  border-radius: 1.3em;
+  background: white;
+  font-size: clamp(0.95rem, 1.28vw, 1.2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.speech::after {
+  content: '';
+  position: absolute;
+  bottom: -0.5em;
+  left: 26%;
+  width: 0.8em;
+  height: 0.8em;
+  transform: skewX(-18deg) rotate(45deg);
+  background: white;
+  border-right: var(--rule);
+  border-bottom: var(--rule);
+}
+.panel img {
+  display: block;
+  margin-top: auto;
+  width: 100%;
+  height: auto;
+}
+.sfx {
+  position: absolute;
+  right: 4%;
+  bottom: 23%;
+  opacity: 0;
+  pointer-events: none;
+  font: var(--display);
+  font-size: 12cqi;
+  letter-spacing: -0.06em;
+  color: var(--yellow);
+  -webkit-text-stroke: 0.14em var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 0.08em 0.12em var(--ink);
+  transform: rotate(-9deg);
+}
+.panel:not([aria-current]) .sfx {
+  display: none;
+}
+.scene {
+  width: 100%;
+  border-top: var(--rule);
+  padding: 0.65em 0.2em;
+  background: var(--paper);
+  font: var(--display);
+  font-size: clamp(0.96rem, 1.32vw, 1.25rem);
+  letter-spacing: -0.03em;
+}
+.panel:enabled:not([aria-current]):hover .scene,
+.story-controls button:enabled:hover {
+  background: var(--yellow);
+}
+.panel[aria-current] .scene {
+  background: var(--teal);
+  color: white;
+}
+.steps p {
+  margin-top: 1em;
+}
+.story-reader {
+  max-width: 54rem;
+  margin: 1.6rem auto 0;
+}
+.story-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+.story-controls button {
   border: var(--rule);
   background: var(--paper);
-  border-radius: 4px;
-  padding: 0.1em 0.8em;
+  padding: 0.2em 0.65em;
   font: 700 1.5rem Mono;
 }
-#order button:disabled {
+.story-controls button:disabled {
   opacity: 0.45;
   cursor: default;
 }
-#order button:enabled:hover {
-  background: var(--yellow);
-}
-#order output {
+.story-position {
+  color: var(--teal);
   font: var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.perspectives {
+  border-block: var(--rule);
+}
+.perspectives details + details {
+  border-top: 1px solid;
+}
+.perspectives summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  list-style: none;
+  padding: 0.75em 0.3em;
+  font: var(--display);
+  font-size: 1.2rem;
+  letter-spacing: -0.035em;
+}
+.perspectives summary::-webkit-details-marker {
+  display: none;
+}
+.perspectives summary::after {
+  content: '+';
+  font: 700 1.5rem/1 Mono, monospace;
+}
+.perspectives details[open] summary::after {
+  content: '−';
+}
+.perspectives details[open] summary,
+.perspectives summary:hover {
+  color: var(--teal);
+}
+.perspectives p {
+  padding: 0 2rem 1rem 0.35rem;
+  max-width: 72ch;
+}
+@media (max-width: 760px) {
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  #order-title {
+    font-size: min(10.5vw, 2.35rem);
+  }
+  .steps {
+    margin-top: 1.25rem;
+  }
+  .speech {
+    font-size: clamp(0.84rem, 3.3vw, 1rem);
+    padding: 0.45em;
+    margin: 0.55em 0.35em 1em;
+  }
+  .scene {
+    font-size: clamp(0.79rem, 3.4vw, 1rem);
+  }
+  .story-reader {
+    margin-top: 1.25rem;
+    font-size: 1.05rem;
+  }
 }
 .split p:not(.label),
 .end p {

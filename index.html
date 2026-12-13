@@ -243,24 +243,68 @@
       <p><strong>Coming soon</strong> IronStone THREE · Business applications in 3D.</p>
     </div>
   </section>
-  <section class="sun" id="order">
-    <div class="wrap spread split">
-      <img class="art" src="/assets/warehouse.webp" width="1536" height="1024" loading="lazy" alt="An astonished warehouse clerk watches a spring-loaded boxing glove launch a parcel down a conveyor.">
-      <div>
-        <p class="label">Ziziwork Industries / Order desk</p>
-        <h2>One order.<br>One little hitch.</h2>
-        <div class="routing" hidden>
-          <label>View <select aria-label="Order walkthrough perspective">
-            <option>Business</option><option>Software</option><option>Machinery</option>
-          </select></label>
+  <section class="sun" id="order" aria-labelledby="order-title">
+    <div class="wrap spread">
+      <p class="label"><i></i> Ziziwork Industries / Order desk</p>
+      <h2 id="order-title">One order. <span>One little hitch.</span></h2>
+      <ol class="steps">
+        <li>
+          <button type="button" class="panel" disabled>
+            <span class="speech">“One air filter, please. My computer’s wheezing.”</span>
+            <img src="/assets/order-bob.webp" loading="lazy" width="900" height="600" alt="Bob taps a key as his computer coughs up a cloud of dust.">
+            <span class="sfx" aria-hidden="true">KOFF!</span>
+            <span class="scene">1. The order</span>
+          </button>
+          <p data-app="Bob places his order in PASS Shop. BOSS Sales opens the same order through Mantle, with no rekeying." data-tech="Bob shops in plain HTML. Sales uses Vue and Quasar. Both interfaces call the same order services on the Rust server.">Bob orders a replacement air filter from Ziziwork. Sales sends the order to the warehouse for picking.</p>
+        </li>
+        <li>
+          <button type="button" class="panel" disabled>
+            <span class="speech">“We’re down to our last… moth.”</span>
+            <img src="/assets/order-empty.webp" loading="lazy" width="900" height="600" alt="A moth flutters out as the warehouse clerk peers into an empty bin.">
+            <span class="sfx" aria-hidden="true">FLIT!</span>
+            <span class="scene">2. The shortage</span>
+          </button>
+          <p data-app="The picker records the shortage in BOSS Warehouse. Customer Service opens the order and proposes a substitute." data-tech="The warehouse service records a short pick against the shipment. The proposed order change links back to that shortage.">The bin is empty. Customer Service calls Bob to ask if he’ll take the upgraded filter instead.</p>
+        </li>
+        <li>
+          <button type="button" class="panel" disabled>
+            <span class="speech">“Bob said yes? Stand back.”</span>
+            <img src="/assets/order-stamp.webp" loading="lazy" width="900" height="600" alt="MR BOSS brings an enormous rubber stamp down on the order.">
+            <span class="sfx" aria-hidden="true">THUMP!</span>
+            <span class="scene">3. The upgrade</span>
+          </button>
+          <p data-app="Customer Service records Bob’s consent. A manager approves the change in BOSS and the order desk applies it, moving the reservation to the new filter." data-tech="Mantle checks the order revision and available stock again before applying the change. Another picker may have beaten Bob to that filter.">Bob agrees to the upgrade. MR BOSS approves the swap, and the warehouse picks the new filter.</p>
+        </li>
+        <li>
+          <button type="button" class="panel" disabled>
+            <span class="speech">“You did say express, Bob.”</span>
+            <img src="/assets/warehouse.webp" loading="lazy" width="1536" height="1024" alt="A spring-loaded boxing glove launches Bob’s parcel down the conveyor.">
+            <span class="sfx" aria-hidden="true">KA-CHUNK!</span>
+            <span class="scene">4. Express delivery</span>
+          </button>
+          <p data-app="BOSS Warehouse records the shipment. Accounting issues the invoice, and Bob opens it in PASS Billing." data-tech="The invoice lives in the database. When Bob requests a PDF, MR Moqui renders the invoice as HTML and Chromium turns it into a printable file.">Shipping dispatches Bob’s filter with a little extra punch. Accounting issues the invoice, and Bob checks it online.</p>
+        </li>
+      </ol>
+      <div class="story-reader" hidden>
+        <div class="story-controls">
+          <button type="button" aria-label="Previous step">←</button>
+          <output class="story-position"></output>
+          <button type="button" aria-label="Next step">→</button>
         </div>
-        <ol class="steps" aria-live="polite">
-          <li data-app="PASS Shop records the order. BOSS Sales opens the same order through Mantle." data-tech="The customer uses plain HTML. Staff use the Vue and Quasar client. Both reach the same order services.">A customer orders an air filter. Sales sends the order to the warehouse.</li>
-          <li data-app="BOSS Warehouse records the shortage. Customer Service proposes a replacement with the customer’s consent." data-tech="The warehouse service records the short pick against the shipment. The proposed change refers back to that exception.">The bin is empty. Customer Service asks if the upgraded filter will do.</li>
-          <li data-app="A manager approves the substitution. The order desk applies it, updating the stock reservation." data-tech="Mantle checks the order revision and stock again before applying the change. Another picker may have been faster.">The customer agrees. A manager approves the change and the warehouse picks the replacement.</li>
-          <li data-app="Warehouse packs and ships. Accounting sees the invoice and the customer can find it in PASS Billing." data-tech="The invoice is a business record. The print view renders as HTML and Chromium turns it into a PDF.">Shipping sends the parcel. Accounting issues the invoice. The customer checks it online.</li>
-        </ol>
-        <div class="actions" hidden><button type="button" aria-label="Previous step">←</button><output aria-live="polite"></output><button type="button" aria-label="Next step">→</button></div>
+        <div class="perspectives">
+          <details open>
+            <summary>Business</summary>
+            <p aria-live="polite"></p>
+          </details>
+          <details>
+            <summary>Software</summary>
+            <p aria-live="polite" data-view="app"></p>
+          </details>
+          <details>
+            <summary>Machinery</summary>
+            <p aria-live="polite" data-view="tech"></p>
+          </details>
+        </div>
       </div>
     </div>
   </section>

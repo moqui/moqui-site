@@ -106,29 +106,39 @@ const initialView = document.querySelector('.switches a:target') || views[0];
 filterTour(initialView.dataset.guide);
 selectScreen(initialView);
 
-const steps = [...document.querySelectorAll('.steps li')];
-const perspective = document.querySelector('.routing select');
-const controls = document.querySelector('#order .actions');
-const [prev, next] = controls.querySelectorAll('button');
-controls.hidden = document.querySelector('.routing').hidden = false;
-const copy = steps.map((step) => [step.textContent, step.dataset.app, step.dataset.tech]);
+const panels = [...document.querySelectorAll('.steps .panel')];
+const reader = document.querySelector('.story-reader');
+const perspectives = reader.querySelectorAll('details p');
+const [prev, next] = reader.querySelectorAll('button');
 let current = 0;
-function showStep() {
-  steps.forEach((step, index) => {
-    step.hidden = current !== index;
-    step.textContent = copy[index][perspective.selectedIndex];
-  });
-  controls.querySelector('output').value = 'Step ' + (current + 1) + ' / ' + steps.length;
+
+function showStep(index, playEffect = true) {
+  panels[current].removeAttribute('aria-current');
+  current = index;
+  panels[current].setAttribute('aria-current', 'step');
+  const caption = panels[current].nextElementSibling;
+  for (const paragraph of perspectives) {
+    paragraph.textContent = caption.dataset[paragraph.dataset.view] || caption.textContent;
+  }
+  reader.querySelector('output').value = 'Step ' + (current + 1) + ' / ' + panels.length;
   prev.disabled = current === 0;
-  next.disabled = current === steps.length - 1;
+  next.disabled = current === panels.length - 1;
+  if (playEffect && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    panels[current].querySelector('.sfx').animate([
+      { opacity: 0, scale: 0.6 },
+      { opacity: 1, scale: 1.12, offset: 0.12 },
+      { opacity: 1, scale: 1, offset: 0.22 },
+      { opacity: 1, scale: 1, offset: 0.75 },
+      { opacity: 0, scale: 1 },
+    ], 1150);
+  }
 }
-prev.onclick = () => {
-  current--;
-  showStep();
-};
-next.onclick = () => {
-  current++;
-  showStep();
-};
-perspective.onchange = showStep;
-showStep();
+panels.forEach((panel, i) => {
+  panel.disabled = false;
+  panel.nextElementSibling.hidden = true;
+  panel.onclick = () => showStep(i);
+});
+prev.onclick = () => showStep(current - 1);
+next.onclick = () => showStep(current + 1);
+reader.hidden = false;
+showStep(0, false);

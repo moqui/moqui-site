@@ -116,10 +116,11 @@ The middle act comes from the BOSS `CustomerServiceOrderChangesWalk` scenario. V
 path with a staged demo order before capturing it. Keep the example independent of live visitor
 orders. The Shop catalog can include the air filter as a replacement part for an absurd machine.
 
-Three switches redraw the labels on the diagram while keeping the selected step. **Business**
-shows people and tasks. **Software** shows application screens, shared Mantle records and services.
-**Machinery** shows the runtime, database and rendering path, with links to open source credits.
-Start on Business and offer plain previous and next controls.
+Below the comic strip, let readers expand any combination of three perspectives on the selected
+step. **Business** starts open and shows people and tasks. **Software** shows application screens,
+shared Mantle records and services. **Machinery** shows the runtime, database and rendering path,
+with links to open source credits. Keep the same sections open as readers select a panel or use
+the previous and next controls.
 
 ### 5. De-Everything. Cut all the cords.
 
