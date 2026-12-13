@@ -1,7 +1,5 @@
 /* MR Marble's mechanical counter */
-.record-head,
-.log,
-.project-desk {
+main .wrap {
   max-width: 1090px;
 }
 .record-head {
@@ -20,7 +18,7 @@
   margin: 1.2rem 0;
   text-wrap: pretty;
 }
-.record-head nav {
+.history-intro nav {
   gap: 0.55rem 1.4rem;
   flex-wrap: wrap;
   color: var(--teal);
@@ -173,45 +171,12 @@
   font-style: normal;
 }
 
-/* Community and release links */
-.project-desk {
-  display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr;
-  gap: 2rem;
-  padding-block: 3.5rem;
-  border-bottom: 1px solid #ffffff52;
-}
-.project-desk .label,
-.project-desk h3 {
-  color: #ffda82;
-}
-.project-desk h2 {
-  font-size: clamp(2rem, 3vw, 2.7rem);
-}
-.project-desk p:not(.label) {
-  margin: 1rem 0 1.35rem;
-}
-.project-desk a:not(.button) {
-  display: block;
-  width: fit-content;
-  margin-top: 0.95rem;
-  font-size: 1.07rem;
-}
-.project-desk .button:focus-visible {
-  outline-color: var(--paper);
-}
-@media (max-width: 800px) {
-  .project-desk {
-    grid-template-columns: 1fr 1fr;
-  }
-  .project-desk div:first-child { grid-column: 1 / -1; }
-}
 @media (max-width: 700px) {
   .record-head {
     grid-template-columns: 1fr;
     gap: 1.8rem;
   }
-  .record-head nav {
+  .history-intro nav {
     column-gap: 1rem;
     font-size: 1rem;
   }
@@ -239,6 +204,186 @@
   .log h3 { text-wrap: wrap; }
   .log p { font-size: 1.08rem; }
 }
-@media (max-width: 440px) {
-  .project-desk { grid-template-columns: 1fr; }
+/* Project directory */
+main p { text-wrap: pretty; }
+main a:not(.button, nav a) { color: var(--teal); font-weight: 710; }
+.join, .return, .progress-links, .report {
+  display: flex;
+  align-items: center;
+  gap: 1rem 1.65rem;
+  flex-wrap: wrap;
+}
+.join { margin-top: 1.8rem; }
+.directory { background: var(--yellow); border-block: var(--rule); }
+.directory .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: 1.1rem;
+  padding-block: 0.3rem;
+}
+.directory a {
+  font: 800 0.91rem/1.3 Mono, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.045em;
+  padding-block: 0.85rem;
+}
+#history { padding-block: clamp(2.6rem,5vw,4.8rem); }
+.history-intro .question { max-width: 61ch; margin-top: 2rem; }
+.return { padding-block: 2rem 3rem; border-top: var(--rule); justify-content: space-between; }
+
+/* Release desk and field tests */
+.workbench, .columns {
+  display: grid;
+  grid-template-columns: 46% 48%;
+  justify-content: space-between;
+}
+.workbench, .people, .patches { padding-block: clamp(3.1rem, 5.5vw, 5.1rem); }
+.workbench { align-items: start; }
+.workbench h2, .people h2, .patches h2 { font-size: clamp(2.3rem, 4vw, 3.6rem); }
+.workbench h2 { max-width: 14ch; }
+.workbench p:not(.label, .form-number), .columns p { margin-top: 1rem; }
+.workbench .label, .outlook h3, #status a:not(.button, #testing a) { color: #ffda82; }
+.workbench .button { margin: 1.6rem 0; }
+.workbench .button:focus-visible { outline-color: var(--paper); }
+.progress-links { font-size: 1.05rem; }
+.outlook, #security {
+  border-top: 1px solid #fff6df70;
+  display: grid;
+  grid-template-columns: 24% 1fr;
+  gap: 1.5rem;
+  padding-block: 2rem 2.4rem;
+}
+.outlook h3, #security h3 { line-height: 1.2; }
+#testing {
+  position: relative;
+  margin: 1.75rem 0.65rem 0.55rem 0;
+  padding: 1.55rem 1.25rem 1.4rem;
+  background: #cd8346;
+  border-radius: 1rem;
+  border: 3px solid #0c191e;
+  box-shadow: inset 0 6px #fdc889, inset 0 -6px #97552f, 7px 8px #091b21;
+  color: var(--ink);
+  scroll-margin-top: 3rem;
+}
+#testing::before, #testing::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 3px solid var(--ink);
+}
+#testing::before {
+  top: -2.2rem;
+  height: 3.1rem;
+  width: 4.6rem;
+  border-radius: 3rem 3rem 0 0;
+  background: radial-gradient(circle at 50% 37%, var(--ink) 6px, #f6eee0 6.5px 8px, transparent 8.5px), #91aaa9;
+}
+#testing::after {
+  top: -0.6rem;
+  width: 50%;
+  height: 2.65rem;
+  border-radius: 0.55rem;
+  background:
+    radial-gradient(circle at 10% 50%, #cbdad0 2px, var(--ink) 3px 5px, transparent 5.5px),
+    radial-gradient(circle at 90% 50%, #cbdad0 2px, var(--ink) 3px 5px, transparent 5.5px),
+    linear-gradient(#fff7e4 13%, #a8c5bf 14% 52%, #7e9b9e 53% 77%, #dce9d8 78%);
+  box-shadow: 0 4px var(--ink);
+}
+.sheet {
+  border: var(--rule);
+  background: #fffaeb;
+  box-shadow: 0 4px #efce98, 0 6px var(--ink);
+  padding: 2.3rem clamp(1rem, 2.5vw, 2rem) 1.5rem;
+  font-size: 1.04rem;
+}
+.form-number {
+  font: var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.075em;
+  color: #a33312;
+}
+.sheet h3 { font-size: clamp(1.5rem,2.3vw,2.15rem); margin: 0.5rem 0 1.2rem; }
+.sheet details { border-top: 1px dashed #776f57; }
+.sheet details:last-of-type { border-bottom: 1px dashed #776f57; }
+.sheet summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding-block: 0.78rem;
+  line-height: 1.2;
+  font-weight: 790;
+  font-size: 1.12rem;
+  list-style: none;
+}
+.sheet summary::-webkit-details-marker { display: none; }
+.sheet summary::after { content: '+'; margin-left: auto; font: 800 1.45rem/1 Mono, monospace; color: var(--teal); }
+.sheet [open] summary::after { content: '−'; }
+.sheet summary span { font: var(--mono); color: #a33312; }
+.sheet summary:hover, .sheet [open] summary { color: var(--teal); }
+#testing details p { margin: 0 0 0.55rem; }
+.sheet details a { display: inline-block; margin-bottom: 1rem; font-size: 1rem; }
+.report { font-size: 1rem; margin-top: 1.25rem; gap: 0.5rem 1rem; justify-content: space-between; }
+
+/* People and contributions */
+.columns { margin-top: 2.1rem; }
+.columns h3 { line-height: 1.13; }
+.columns p:first-child, .columns h3 + p { margin-top: 0; }
+.columns h3 { margin-bottom: 0.65rem; }
+.columns p + h3 { margin-top: 1.8rem; }
+.credits-link { display: inline-block; margin-top: 0.65rem; }
+.patches { background: #d9ecdf; border-block: var(--rule); padding-bottom: 0; }
+.patches code { font: 700 0.95em Mono, monospace; }
+.patches table { border-collapse: collapse; width: 100%; font-size: 1.06rem; scroll-margin-top: 1.5rem; }
+.patches caption {
+  text-align: left;
+  background: var(--ink);
+  font: var(--mono);
+  color: var(--paper);
+  padding: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.055em;
+}
+.patches :is(th,td) { text-align: left; padding: 0.5rem 0.65rem; border-bottom: 1px solid #86aba3; }
+.patches thead th { font: var(--mono); text-transform: uppercase; border-bottom: var(--rule); }
+.patches td a { font-weight: 600; }
+.patches tbody tr:hover { background: #faffef80; }
+.columns > div:last-child:has(table) p { font-size: 1.04rem; }
+#security { margin-top: 2.5rem; border-top: var(--rule); overflow-wrap: anywhere; }
+#security a[href^="mailto:"] { display: inline-block; max-width: 100%; }
+
+@media (max-width: 940px) {
+  .workbench, .columns { grid-template-columns: 45% 51%; }
+  .patches :is(th,td) { padding-inline: 0.4rem; }
+  .progress-links { gap: 0.6rem 1rem; }
+  .directory a { letter-spacing: 0; font-size: 0.84rem; }
+  #testing { padding-inline: 0.8rem; }
+  .sheet { padding-inline: 1rem; }
+}
+@media (max-width: 800px) {
+  .directory .wrap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; text-align: center; }
+  .workbench, .columns, .outlook, #security { grid-template-columns: minmax(0,1fr); }
+  .workbench, .columns { gap: 2rem; }
+  .workbench h2 { max-width: none; }
+  #testing { width: min(calc(100% - 8px), 31rem); justify-self: center; }
+  .outlook, #security { gap: 0.65rem; }
+}
+@media (max-width: 510px) {
+  .form-number { letter-spacing: 0.03em; font-size: 0.78rem; }
+  .join { flex-direction: column; align-items: start; }
+  .directory a { font-size: 0.78rem; }
+  .directory .wrap { width: 96%; }
+  .patches :is(th,td) { padding-inline: 0.25rem; }
+  .patches thead th { font-size: 0.76rem; }
+  .patches caption { padding-inline: 0.5rem; }
+  .patches table { font-size: 1rem; }
+  .workbench, .columns, .outlook, #security { font-size: 1.08rem; }
+}
+@media (max-width: 370px) {
+  .directory .wrap { grid-template-columns: 1fr 1fr; }
+  .record-head h1 { font-size: 3rem; }
+  .patches :is(th,td) { padding-inline: 0.14rem; }
+  .patches table { font-size: 0.95rem; }
 }

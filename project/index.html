@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Project history · MR Moqui</title>
-  <meta name="description" content="Follow 25 years of open source business software from The Open for Business Project through Moqui Java to MR Moqui, with original releases and design notes.">
+  <title>The Moqui project · MR Moqui</title>
+  <meta name="description" content="Join the Moqui community, try the MR Moqui preview, help test the first release and trace the project’s history from OFBiz to Rust.">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/assets/site.css">
   <link rel="stylesheet" href="/project/history.css">
@@ -15,14 +15,13 @@
 <main id="main">
   <div class="wrap record-head">
     <div>
-      <p class="label"><i></i> Project history / 2001–2026</p>
+      <p class="label"><i></i> The Moqui project / 2001–2026</p>
       <h1>25 years<br><em>on the job.</em></h1>
-      <p class="question">How do you get a shop, a warehouse and an accountant to agree on what happened to one order? We’ve been working on that since 2001.</p>
-      <nav aria-label="Project history">
-        <a href="#ofbiz">OFBiz ↓</a>
-        <a href="#java">Moqui Java ↓</a>
-        <a href="#rust">MR Moqui ↓</a>
-      </nav>
+      <p class="question">We build open source business software. Then we go to work on Monday and have to use it.</p>
+      <div class="join">
+        <a class="button orange" href="https://forum.moqui.org/">Join the forum <span>↗</span></a>
+        <a href="https://github.com/moqui/mr-moqui">MR Moqui on GitHub ↗</a>
+      </div>
     </div>
     <aside class="audit" aria-label="MR Marble’s audit">
       <img src="/assets/marble.webp" width="560" height="560" alt="MR Marble checks the figures at his keyboard.">
@@ -37,8 +36,179 @@
     </aside>
   </div>
 
-  <div class="wrap log">
-    <h2 class="label">Service record</h2>
+  <nav class="directory" aria-label="Project sections">
+    <div class="wrap">
+      <a href="#status">Release status</a>
+      <a href="#testing">Field tests</a>
+      <a href="#community">Community</a>
+      <a href="#contribute">Contribute</a>
+      <a href="#security">Security</a>
+      <a href="#history">History</a>
+    </div>
+  </nav>
+
+  <section class="dark" id="status" aria-labelledby="release">
+    <div class="wrap workbench">
+      <div>
+        <p class="label"><i></i>Development preview</p>
+        <h2 id="release">On the way to 0.1.0</h2>
+        <p>The framework and apps run today. Our first release is still in the works. We’re checking the screens, testing on more devices and filling gaps in the port from Moqui Java.</p>
+        <p><b>Use a development machine and demo data only.</b> Keep it off the public internet. Leave out real credentials and business records. Storage can change between builds.</p>
+        <a class="button orange" href="/get/">Try it locally <span>→</span></a>
+        <div class="progress-links">
+          <a href="https://github.com/moqui/mr-moqui/blob/master/ReleaseNotes.md">Draft release notes ↗</a>
+          <a href="https://github.com/moqui/mr-moqui/blob/master/plans/Remaining-Work.md">Remaining work ↗</a>
+        </div>
+      </div>
+      <aside id="testing" aria-labelledby="tests">
+        <div class="sheet">
+          <p class="form-number">Quality control / Form B4</p>
+          <h3 id="tests">Try a field test.</h3>
+          <details open>
+            <summary><span>01</span> Zoom to 200%</summary>
+            <p>Open the Inbox and double the browser zoom. Can you still open a message, reply and reach Send? Note any controls that disappear or overlap.</p>
+            <a href="https://github.com/moqui/mr-moqui/blob/master/plans/Testing-Needed.md#browsers-terminals-and-screens">Browser checks ↗</a>
+          </details>
+          <details>
+            <summary><span>02</span> Give a workbook a round trip</summary>
+            <p>Make a sample Excel or LibreOffice workbook with a chart and some merged cells. Open it in CalcGrid, save a copy and reopen it in the original app. What changed?</p>
+            <a href="https://github.com/moqui/mr-moqui/blob/master/plans/Testing-Needed.md#tools-git-and-the-shop">Workbook checks ↗</a>
+          </details>
+          <details>
+            <summary><span>03</span> Put a call in your pocket</summary>
+            <p>On an Android test device, make a voice call between two demo accounts. Switch to the home screen, lock the phone for a few minutes and return. Can both people still hear each other?</p>
+            <a href="https://github.com/moqui/mr-moqui/blob/master/plans/Testing-Needed.md#comms-on-a-phone">Phone checks ↗</a>
+          </details>
+          <div class="report">
+            <a href="https://github.com/moqui/mr-moqui/blob/master/plans/Testing-Needed.md">All tests needed ↗</a>
+            <a href="#contribute">Report a result ↓</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <div class="wrap outlook">
+      <h3>After 0.1.0</h3>
+      <p>Ideas on the drawing board include an <a href="https://github.com/moqui/mr-moqui/blob/master/plans/Future-Plans.md#desktop-and-mobile-apps">iOS client</a> and an experiment with <a href="https://github.com/moqui/mr-moqui/blob/master/plans/Future-Plans.md#ironcalc-and-calcgrid">IronCalc in the browser</a>. Explore the <a href="https://github.com/moqui/mr-moqui/blob/master/plans/Future-Plans.md">roadmap</a> or dig into the <a href="https://github.com/moqui/mr-moqui/blob/master/plans/README.md">design archive</a>.</p>
+    </div>
+  </section>
+
+  <section id="community" class="wrap people" aria-labelledby="people-title">
+    <p class="label"><i></i>Community</p>
+    <h2 id="people-title">Who works here?</h2>
+    <div class="columns">
+      <div>
+        <p>People who run businesses, write software and help others put it to work. When one shop fixes how a partial shipment gets invoiced and shares the fix, every other shop can use it.</p>
+        <p>The <a href="https://github.com/moqui/mr-moqui/blob/master/AUTHORS.md">MR Moqui framework authors</a> are one part of the story. Each component has its own history, some dating back to Moqui Java.</p>
+        <a class="credits-link" href="#contributors">Credits and commits by contributor ↓</a>
+        <p>Project moderators guide technical decisions. The Moqui Board looks after community affairs. See the <a href="/java/docs/moqui/Proposal+for+Moqui+Governance">governance proposal</a> for the history of those roles.</p>
+      </div>
+      <div>
+        <h3>Ask the people who use it.</h3>
+        <p>Bring a question to the <a href="https://forum.moqui.org/">Moqui Forum</a>. Say whether you’re using MR Moqui or Moqui Java and describe the job you’re trying to do. A sample order often explains more than a screenful of logs.</p>
+        <p>See <a href="https://github.com/orgs/moqui/people">Moqui’s people on GitHub</a>. Organization members can filter by role to see the owners.</p>
+        <h3>Looking for hands-on help?</h3>
+        <p>For paid implementation, training or support, ask on the forum who has experience with MR Moqui. If you’re running the Java edition, see the <a href="/java/service.html">Moqui Java provider directory</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="patches" id="contribute" aria-labelledby="contribute-title">
+    <div class="wrap">
+      <p class="label"><i></i>Contribute</p>
+      <h2 id="contribute-title">Put it on the record.</h2>
+      <div class="columns">
+        <div>
+          <h3>Share a test or report a bug.</h3>
+          <p>Search the project’s issues first. Include the build or commit, device, steps, expected result and what happened instead. A successful test on a new device helps too. Share those results on the <a href="https://forum.moqui.org/">forum</a>.</p>
+          <h3>Send a change.</h3>
+          <p>Check the repository’s <code>AUTHORS.md</code> for signing instructions. Sign both lists in each applicable repository using the GitHub account you’ll submit the pull request from. Include a test and tell reviewers how you ran it.</p>
+          <p>You’re responsible for what you submit, including <a href="https://github.com/moqui/mr-moqui#aillm-policy">AI-assisted work</a>. Bob’s rubber stamp won’t do.</p>
+          <p><a href="/java/docs/moqui/Issue+and+Pull+Request+Guide">Issue &amp; pull request guide</a> · <a href="https://github.com/moqui/mr-moqui/blob/master/docs/dev/Contributions.md">How reviews work ↗</a></p>
+        </div>
+        <div>
+          <table id="contributors">
+            <caption>GitHub · Project credits &amp; activity</caption>
+            <thead>
+              <tr><th scope="col">Project</th><th scope="col">File</th><th scope="col">By author</th><th scope="col">Reports</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><a href="https://github.com/moqui/mr-moqui">Framework</a></th>
+                <td><a href="https://github.com/moqui/mr-moqui/blob/master/AUTHORS.md" aria-label="Authors and signing for Framework">Authors</a></td>
+                <td><a href="https://github.com/moqui/mr-moqui/graphs/contributors" aria-label="Commits by contributor for Framework">Commits</a></td>
+                <td><a href="https://github.com/moqui/mr-moqui/issues" aria-label="Issues for Framework">Issues</a></td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://github.com/moqui/mr-boss">BOSS</a></th>
+                <td><a href="https://github.com/moqui/mr-boss/blob/master/AUTHORS.md" aria-label="Authors and signing for BOSS">Authors</a></td>
+                <td><a href="https://github.com/moqui/mr-boss/graphs/contributors" aria-label="Commits by contributor for BOSS">Commits</a></td>
+                <td><a href="https://github.com/moqui/mr-boss/issues" aria-label="Issues for BOSS">Issues</a></td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://github.com/moqui/mr-pass">PASS</a></th>
+                <td><a href="https://github.com/moqui/mr-pass/blob/master/AUTHORS.md" aria-label="Authors and signing for PASS">Authors</a></td>
+                <td><a href="https://github.com/moqui/mr-pass/graphs/contributors" aria-label="Commits by contributor for PASS">Commits</a></td>
+                <td><a href="https://github.com/moqui/mr-pass/issues" aria-label="Issues for PASS">Issues</a></td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://github.com/moqui/mr-mantle">Mantle</a></th>
+                <td><a href="https://github.com/moqui/mr-mantle/blob/master/AUTHORS.md" aria-label="Authors and signing for Mantle">Authors</a></td>
+                <td><a href="https://github.com/moqui/mr-mantle/graphs/contributors" aria-label="Commits by contributor for Mantle">Commits</a></td>
+                <td><a href="https://github.com/moqui/mr-mantle/issues" aria-label="Issues for Mantle">Issues</a></td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://github.com/moqui/mr-marble">Marble</a></th>
+                <td><a href="https://github.com/moqui/mr-marble/blob/master/AUTHORS.md" aria-label="Authors and signing for Marble">Authors</a></td>
+                <td><a href="https://github.com/moqui/mr-marble/graphs/contributors" aria-label="Commits by contributor for Marble">Commits</a></td>
+                <td><a href="https://github.com/moqui/mr-marble/issues" aria-label="Issues for Marble">Issues</a></td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://github.com/moqui/mr-l10n">L10n</a></th>
+                <td><a href="https://github.com/moqui/mr-l10n/blob/master/AUTHORS.md" aria-label="Authors and signing for L10n">Authors</a></td>
+                <td><a href="https://github.com/moqui/mr-l10n/graphs/contributors" aria-label="Commits by contributor for L10n">Commits</a></td>
+                <td><a href="https://github.com/moqui/mr-l10n/issues" aria-label="Issues for L10n">Issues</a></td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://github.com/moqui/mr-home">HOME</a></th>
+                <td><a href="https://github.com/moqui/mr-home/blob/master/AUTHORS.md" aria-label="Authors and signing for HOME">Authors</a></td>
+                <td><a href="https://github.com/moqui/mr-home/graphs/contributors" aria-label="Commits by contributor for HOME">Commits</a></td>
+                <td><a href="https://github.com/moqui/mr-home/issues" aria-label="Issues for HOME">Issues</a></td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://github.com/moqui/mr-three">THREE</a></th>
+                <td><a href="https://github.com/moqui/mr-three/blob/master/AUTHORS.md" aria-label="Authors and signing for THREE">Authors</a></td>
+                <td><a href="https://github.com/moqui/mr-three/graphs/contributors" aria-label="Commits by contributor for THREE">Commits</a></td>
+                <td><a href="https://github.com/moqui/mr-three/issues" aria-label="Issues for THREE">Issues</a></td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://github.com/moqui/mr-gpl-helper">GPL helper</a></th>
+                <td><a href="https://github.com/moqui/mr-gpl-helper/blob/master/LICENSE" aria-label="License for GPL helper">License</a></td>
+                <td><a href="https://github.com/moqui/mr-gpl-helper/graphs/contributors" aria-label="Commits by contributor for GPL helper">Commits</a></td>
+                <td><a href="https://github.com/moqui/mr-gpl-helper/issues" aria-label="Issues for GPL helper">Issues</a></td>
+              </tr>
+            </tbody>
+          </table>
+          <p><a href="/technology/#repos">All repositories, forks &amp; pull requests →</a></p>
+          <p><a href="https://github.com/moqui/mr-moqui/blob/master/LICENSE.md">Framework license ↗</a> · <a href="/open-source/">Open source credits →</a></p>
+        </div>
+      </div>
+      <aside id="security">
+        <h3>Security reports</h3>
+        <p>Send sensitive reports privately to the Moqui Board at <a href="mailto:moqui-board@googlegroups.com">moqui-board@googlegroups.com</a>. The <a href="https://github.com/moqui/mr-moqui/blob/master/SECURITY.md#reporting-a-vulnerability">security policy</a> explains what changes at 0.1.0.</p>
+      </aside>
+    </div>
+  </section>
+
+  <div class="wrap log" id="history">
+    <h2 class="label">Service record / 2001–2026</h2>
+    <div class="history-intro">
+      <p class="question">How do you get a shop, a warehouse and an accountant to agree on what happened to one order? We’ve been working on that since 2001.</p>
+      <nav aria-label="Project history">
+        <a href="#ofbiz">OFBiz ↓</a>
+        <a href="#java">Moqui Java ↓</a>
+        <a href="#rust">MR Moqui ↓</a>
+      </nav>
+    </div>
     <section id="ofbiz">
       <div class="year"><time>2001</time><span class="gadget" aria-hidden="true"></span></div>
       <div>
@@ -74,30 +244,10 @@
     </section>
   </div>
 
-  <section class="dark">
-    <div class="wrap project-desk">
-      <div>
-        <p class="label">Development preview</p>
-        <h2>Still on the clock.</h2>
-        <p>We’re working toward 0.1.0. Try MR Moqui locally with demo data, or bring a question to the community.</p>
-        <a class="button orange" href="https://forum.moqui.org/">Join the forum <span>↗</span></a>
-      </div>
-      <div>
-        <h3>Follow the work</h3>
-        <a href="https://github.com/moqui/mr-moqui">Source code ↗</a>
-        <a href="https://github.com/moqui/mr-moqui/blob/master/ReleaseNotes.md">Release notes ↗</a>
-        <a href="https://github.com/moqui/mr-moqui/tree/master/plans">Plans and design archive ↗</a>
-        <a href="https://github.com/moqui/mr-moqui/blob/master/plans/Remaining-Work.md">Remaining work ↗</a>
-      </div>
-      <div>
-        <h3>Get involved</h3>
-        <a href="/get/">Try the preview →</a>
-        <a href="https://github.com/moqui/mr-moqui/blob/master/AUTHORS.md">Authors ↗</a>
-        <a href="https://github.com/moqui/mr-moqui/blob/master/docs/dev/Contributions.md">Contribution guide ↗</a>
-        <a href="https://github.com/moqui/mr-moqui/blob/master/SECURITY.md">Report a security issue ↗</a>
-      </div>
-    </div>
-  </section>
+  <div class="wrap return">
+    <a class="button" href="#main">Back to the project <span>↑</span></a>
+    <a href="https://forum.moqui.org/">Join the conversation ↗</a>
+  </div>
 </main>
 <footer><a href="/java/">Moqui Java</a></footer>
 </body>
