@@ -1,0 +1,374 @@
+main .wrap {
+  max-width: 1160px;
+}
+.delivery, #shop, .clients, .packing {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5%;
+}
+.delivery, #shop {
+  align-items: center;
+}
+.delivery {
+  padding-block: clamp(2rem, 4vw, 4rem);
+  gap: 2%;
+}
+.delivery h1 {
+  font-size: clamp(2.5rem, 5.5vw, 4.45rem);
+}
+.delivery em {
+  white-space: nowrap;
+}
+.assembly {
+  font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+  font-weight: 750;
+  margin-block: 0.65rem;
+}
+.delivery p:not(.label) {
+  max-width: 46ch;
+}
+
+/* Pack the three devices between the back and front of the crate. */
+.parcel {
+  aspect-ratio: 600/432;
+  position: relative;
+}
+.parcel svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: var(--ink);
+}
+.gadget {
+  --row: 100%;
+}
+.unit-desktop {
+  --position: 50%;
+}
+.unit-phone {
+  --position: 100%;
+}
+.parcel .gadget {
+  position: absolute;
+  margin: 0;
+}
+.parcel .unit-server {
+  left: 9%;
+  bottom: 43%;
+  width: 38%;
+  transform: rotate(-8deg);
+}
+.parcel .unit-desktop {
+  left: 36%;
+  bottom: 42%;
+  width: 39%;
+}
+.parcel .unit-phone {
+  left: 65%;
+  bottom: 44%;
+  width: 30%;
+  transform: rotate(9deg);
+}
+.waybill {
+  font: 800 17px Mono, monospace;
+  letter-spacing: 1px;
+}
+.host {
+  font: 900 36px Archivo, sans-serif;
+  letter-spacing: -0.05em;
+}
+.stamp {
+  font: 900 21px Archivo, sans-serif;
+  fill: #a33113;
+}
+.jump {
+  background: var(--yellow);
+  border-block: var(--rule);
+}
+.jump .wrap, .platform, .signin, .signin dl {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  flex-wrap: wrap;
+}
+.jump .wrap {
+  padding-block: 1rem;
+  justify-content: center;
+  column-gap: clamp(1.1rem, 5vw, 5rem);
+}
+h2 + p, h3 + p, p + p, .console + p {
+  margin-top: 0.85rem;
+}
+h2 + p, .requirements, .undo {
+  max-width: 75ch;
+}
+code, kbd {
+  font: 650 0.9em Mono, monospace;
+  overflow-wrap: anywhere;
+}
+#server .label, #server a {
+  color: var(--yellow);
+}
+.platform {
+  margin: 2rem 0 1rem;
+  font-weight: 700;
+}
+.platform [role=group] {
+  padding: 4px;
+  display: inline-flex;
+  border: 1px solid #9aaeb0;
+  border-radius: 8px;
+}
+.platform button {
+  border-radius: 4px;
+  padding: 0.5rem 1rem;
+}
+.platform button[aria-pressed=true], .console button:hover {
+  background: var(--yellow);
+  color: var(--ink);
+}
+.platform button[aria-pressed=false]:hover {
+  text-decoration: underline;
+}
+.build-steps {
+  counter-reset: step;
+  list-style: none;
+  padding: 0;
+  margin: 2.2rem 0 0;
+}
+.build-steps li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: auto minmax(0, 4fr) minmax(0, 6fr);
+  gap: 1.3rem;
+  padding-block: 2rem;
+  border-top: 1px solid #587178;
+}
+.build-steps li::before {
+  content: counter(step);
+  font: var(--display);
+  font-size: 1.5rem;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--yellow);
+  color: var(--ink);
+}
+.build-steps h3 {
+  margin-top: 0.45rem;
+}
+.console {
+  align-self: start;
+  display: flex;
+  gap: 0.7rem;
+  background: #091e26;
+  border: 1px solid #517477;
+  border-radius: 6px;
+  padding: 0.9rem;
+}
+.console pre {
+  margin: 0;
+  padding: 0.35rem 0;
+  white-space: pre-wrap;
+  background: none;
+  color: #bcf1df;
+}
+.console code {
+  font: inherit;
+}
+.console button {
+  font: var(--mono);
+  border: 1px solid;
+  border-radius: 4px;
+  padding: 0.42rem;
+  min-width: 5rem;
+  color: var(--yellow);
+  align-self: flex-start;
+  margin-left: auto;
+}
+.undo {
+  font-size: 1rem;
+  margin-top: 0.9rem;
+}
+.signin {
+  background: var(--paper);
+  color: var(--ink);
+  padding: 1.6rem 2rem;
+  border-left: 0.7rem solid var(--yellow);
+  border-radius: 5px;
+}
+.signin dl {
+  flex-grow: 1;
+  margin: 0;
+  justify-content: space-around;
+}
+.signin dt, caption {
+  font: var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.signin dd {
+  margin: 0.2rem 0 0;
+  font-weight: 700;
+}
+#server .signin a {
+  color: var(--teal);
+}
+
+#shop .console, .clients .console {
+  margin-top: 1.3rem;
+}
+#shop .actions {
+  margin-top: 1.3rem;
+  gap: 0.8rem 1.25rem;
+}
+#shop img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: var(--rule);
+  border-radius: 7px;
+  box-shadow: 5px 5px var(--ink);
+  margin-bottom: 1.1rem;
+}
+#shop figure {
+  text-align: center;
+  font-weight: 700;
+  color: var(--teal);
+}
+.devices {
+  border-block: var(--rule);
+  background: #d2eae1;
+}
+.clients {
+  margin-top: 2rem;
+}
+.clients section {
+  border-top: var(--rule);
+  padding-top: 1.7rem;
+  scroll-margin-top: 12rem;
+}
+.clients .gadget {
+  width: min(29%, 9rem);
+  float: right;
+  margin: -0.5rem 0 0.8rem 1rem;
+}
+.clients h3 {
+  font-size: 2rem;
+}
+.clients .console {
+  clear: both;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-top: 2rem;
+  font-variant-numeric: tabular-nums;
+}
+caption {
+  text-align: left;
+  padding-bottom: 0.75rem;
+  color: var(--teal);
+}
+th, td {
+  padding: 0.8rem 1rem;
+  border-bottom: var(--rule);
+  text-align: right;
+  white-space: nowrap;
+}
+th:first-child {
+  text-align: left;
+  white-space: normal;
+}
+th small {
+  margin-left: 1rem;
+  font: var(--mono);
+}
+thead {
+  background: var(--ink);
+  color: var(--paper);
+}
+tbody tr:first-child td:last-child {
+  background: var(--yellow);
+  font-weight: 800;
+}
+.packing {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 3rem;
+}
+.packing p {
+  margin-bottom: 0.85rem;
+}
+.packing a, .devices a, #shop p a, #size p a {
+  color: var(--teal);
+  font-weight: 700;
+}
+@media (max-width: 1000px) {
+  .build-steps li {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .build-steps li > :last-child {
+    grid-column: 2;
+  }
+  .signin dl {
+    justify-content: flex-start;
+  }
+  #shop {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  }
+  .packing {
+    gap: 1.5rem;
+  }
+}
+@media (max-width: 760px) {
+  .delivery, #shop, .clients, .packing {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+  .delivery h1 {
+    font-size: min(10.6vw, 4rem);
+  }
+  #android {
+    scroll-margin-top: 1rem;
+  }
+  .parcel, #shop figure {
+    width: min(100%, 460px);
+    margin: auto;
+  }
+  .jump .wrap {
+    gap: 0.65rem 1.3rem;
+  }
+  .jump, .platform, .signin {
+    font-size: 1rem;
+  }
+  .build-steps li {
+    gap: 1rem;
+    padding-block: 1.5rem;
+  }
+  .build-steps li > :last-child {
+    grid-column: 1/-1;
+  }
+  .signin {
+    padding: 1.2rem;
+  }
+  .console {
+    flex-wrap: wrap;
+    padding: 0.7rem;
+    gap: 0.3rem;
+  }
+  .console pre {
+    font-size: 0.9rem;
+  }
+  th, td {
+    padding: 0.65rem 0.35rem;
+    font-size: 0.95rem;
+  }
+  th small {
+    display: block;
+    margin: 0.3rem 0 0;
+  }
+}

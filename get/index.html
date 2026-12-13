@@ -3,31 +3,246 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Get MR Moqui · MR Moqui</title>
+  <title>Get MR Moqui · Development preview</title>
+  <meta name="description" content="Build MR Moqui from source, sign in to a local demo, try the Shop and explore the desktop and Android apps. Includes build requirements and server measurements.">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/get/setup.css">
   <script src="/assets/site.js" defer></script>
+  <script src="/get/setup.js" defer></script>
 </head>
 <body>
 <header><a href="/">MR Moqui</a> · <a href="/java/">Moqui Java</a></header>
-<main id="main" class="page wrap spread">
-  <p class="label"><i></i>Development preview</p>
-  <h1>Get MR Moqui</h1>
-  <p><strong>Before 0.1.0, use a development machine and demo data only.</strong> Keep it off the public internet. Don’t enter real credentials or business records. Storage can change between builds without migrations.</p>
-  <a class="button" href="https://github.com/moqui/mr-moqui">Get the source ↗</a>
-  <h2>Try it locally</h2>
-  <p>Follow the <a href="https://github.com/moqui/mr-moqui#quick-start">quick start</a> for the Rust toolchain, Node, Git and platform requirements. These commands build the framework and applications on macOS or Linux. Windows users can use <code>moq.cmd</code>.</p>
-  <pre><code>git clone https://github.com/moqui/mr-moqui.git
+<main id="main">
+  <div class="wrap delivery">
+    <div>
+      <p class="label"><i></i>Development preview / Before 0.1.0</p>
+      <h1>Get <em>MR Moqui.</em></h1>
+      <p class="assembly">Some compilation required.</p>
+      <p>Build the server from source and sign in from your browser. The sample business comes with customers, orders and an entire shipping department.</p>
+      <div class="actions">
+        <a href="#server" class="button orange">Build locally <span>↓</span></a>
+        <a href="https://github.com/moqui/mr-moqui">Source on GitHub ↗</a>
+      </div>
+    </div>
+
+    <div class="parcel" aria-hidden="true">
+      <svg viewBox="0 0 600 432" focusable="false">
+        <defs>
+          <pattern id="grain" width="159" height="48" patternUnits="userSpaceOnUse">
+            <path d="M0 10h53m8 0h11m-44 7h51m19 0h48M0 36h30q22 0 28-6t29 0q7 6 25 6h47" fill="none" stroke="#a75825" stroke-width="2" opacity=".4"/>
+            <ellipse cx="72" cy="34" rx="9" ry="3" fill="#ab652d"/>
+          </pattern>
+          <pattern id="bars" width="23" height="23" patternUnits="userSpaceOnUse">
+            <path d="M2 0v23m6 0V0m14 0v23" stroke="#142b34" stroke-width="2"/>
+            <path d="M15 0v23" stroke="#142b34" stroke-width="6"/>
+          </pattern>
+          <g id="nails" fill="#142b34">
+            <circle r="3.5"/><circle r="3.5" cy="18"/>
+          </g>
+          <g id="plank" stroke="#142b34" stroke-width="4" stroke-linejoin="round">
+            <rect width="47" height="189" rx="3" fill="#ffcf82"/>
+            <path d="M38 2v185" stroke="#bc713b" stroke-width="5"/>
+            <path d="M7 39v73m7-53v21m16 24v32" stroke="#d7934d" stroke-width="2"/>
+            <use href="#nails" x="21" y="13" stroke="none"/><use href="#nails" x="21" y="157" stroke="none"/>
+          </g>
+        </defs>
+        <ellipse cx="298" cy="398" rx="281" ry="22" fill="#e8c78f"/>
+        <g stroke="#142b34" stroke-width="5" stroke-linejoin="round">
+          <path d="M32 218l71-62h461l-66 66z" fill="#9c542b"/>
+          <path d="M32 218l71-62h461l-66 66z" fill="url(#grain)"/>
+          <path d="M103 157v64H32z" fill="#733f2a"/>
+          <path d="M31 219l-17-6 82-70h472l15 12-83 75H29zM48 216h439l64-56H110z" fill="#f7c574" fill-rule="evenodd"/>
+        </g>
+        <path d="M17 88l40 9M30 50l36 27M68 26l16 35M455 71l7-33M474 79l25-30M492 90l27-12" fill="none" stroke="#d54615" stroke-width="7" stroke-linecap="round"/>
+      </svg>
+      <span class="gadget unit-server"></span>
+      <span class="gadget unit-desktop"></span>
+      <span class="gadget unit-phone"></span>
+      <svg viewBox="0 0 600 432" focusable="false">
+        <g stroke="#142b34" stroke-width="5" stroke-linejoin="round">
+          <path d="M481 222l95-66v180l-91 65z" fill="#b26835"/>
+          <path d="M497 268l79-58m-78 119 78-58m-80 118 80-58" stroke-width="3"/>
+          <path d="M551 170l22-16v186l-22 15zM508 201l21-17v186l-21 16z" fill="#d38a4b" stroke-width="3"/>
+          <path d="M483 215l88-69 12 11-91 74z" fill="#ffc977"/>
+          <rect x="27" y="216" width="467" height="183" rx="4" fill="#e8a358"/>
+          <rect x="27" y="216" width="467" height="183" rx="4" fill="url(#grain)"/>
+          <path d="M28 275h466M28 338h466" stroke-width="3"/>
+          <rect x="21" y="208" width="480" height="26" rx="3" fill="#ffcf82"/>
+          <rect x="21" y="379" width="480" height="23" rx="3" fill="#ffcf82"/>
+          <path d="M26 226h470M26 394h470" stroke="#bb6a36" stroke-width="4"/>
+        </g>
+        <use href="#plank" x="38" y="211"/><use href="#plank" x="437" y="211"/>
+        <g transform="translate(108 253) rotate(-4 102 53)">
+          <rect x="4" y="5" width="206" height="111" rx="4" fill="#142b34"/>
+          <rect width="206" height="111" rx="4" fill="#fff9e6" stroke="#142b34" stroke-width="3"/>
+          <path d="M61 -7l76 2 3 15-76 1z" fill="#ffce63" opacity=".88"/>
+          <text x="13" y="29" class="waybill">DELIVER TO</text>
+          <text x="12" y="65" class="host">localhost</text>
+          <rect x="14" y="76" width="111" height="21" fill="url(#bars)"/>
+          <text x="133" y="94" class="waybill">55401</text>
+        </g>
+        <g transform="translate(331 251)" fill="#142b34">
+          <path d="M8 24L24 3l16 21H30v29H18V24zm36 0L60 3l16 21H66v29H54V24zM6 58h72v6H6z"/>
+        </g>
+        <g transform="translate(321 337) rotate(-9) scale(.85)">
+          <rect width="124" height="37" rx="3" stroke="#a33113" stroke-width="4" fill="#f7ba74"/>
+          <text x="9" y="26" class="stamp">PREVIEW</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <nav class="jump" aria-label="Get MR Moqui">
+    <div class="wrap">
+      <a href="#server">Server</a>
+      <a href="#shop">Shop demo</a>
+      <a href="#desktop">Desktop</a>
+      <a href="#android">Android</a>
+      <a href="#size">Sizes &amp; packages</a>
+    </div>
+  </nav>
+
+  <section class="dark" id="server" aria-labelledby="server-title">
+    <div class="wrap spread">
+      <p class="label"><i></i>01 / Local server</p>
+      <h2 id="server-title">Boot up the office.</h2>
+      <p class="preview-caution"><strong>Use a development machine and demo data only.</strong> Keep this preview off the public internet. Leave out real credentials and business records. Storage can change between builds without migrations.</p>
+      <div class="platform">
+        <div role="group" aria-label="Command format for this page" hidden>
+          <button type="button" aria-pressed="true">Linux / macOS</button>
+          <button type="button" aria-pressed="false">Windows</button>
+        </div>
+        <a href="https://github.com/moqui/mr-moqui#quick-start">Repository quick start ↗</a>
+      </div>
+      <p class="requirements">You’ll need Git, Bash, the <a href="https://github.com/moqui/mr-moqui/blob/master/rust-toolchain.toml">pinned Rust toolchain</a>, Node.js 22 (22.13 or later) or 24 LTS, and npm.
+        <span id="unix">Check the <a href="https://github.com/moqui/mr-moqui/blob/master/docs/Build-Test.md#build">build requirements</a> for your system.</span>
+        <span id="windows" hidden>Use Git for Windows and the MSVC toolchain with the Desktop development with C++ workload in Visual Studio Build Tools. Run these commands in PowerShell. <a href="https://github.com/moqui/mr-moqui/blob/master/docs/Build-Test.md#windows">Windows setup ↗</a></span>
+      </p>
+      <noscript>On Windows use <code>.\moq.cmd</code> in place of <code>./moq</code>. See <a href="https://github.com/moqui/mr-moqui/blob/master/docs/Build-Test.md#windows">Windows setup</a>.</noscript>
+      <ol class="build-steps">
+        <li>
+          <div>
+            <h3>Build and load.</h3>
+            <p>Run as a regular user. This fetches Marble ERP, BOSS, PASS and Mantle, builds the Maximal server with embedded PostgreSQL, then loads the demo records.</p>
+          </div>
+          <div class="console">
+            <pre><code>git clone https://github.com/moqui/mr-moqui.git
 cd mr-moqui
 ./moq component-get apps
 ./moq build
-./moq load
-./moq run</code></pre>
-  <p>See the quick start for local HTTPS certificate setup and the demo login. The public Shop has its <a href="https://github.com/moqui/mr-pass#get-it-and-try-it">own local demo instructions</a>.</p>
-  <h2 id="size">About that little phone</h2>
-  <p>The phone in the illustration is a sight gag. The server targets Linux, macOS and Windows. Android has a client.</p>
-  <p>The project’s December 9, 2026 Linux x86_64 measurement for the Maximal server with development tools was <strong>195.9 MiB stripped</strong> or <strong>86.5 MiB gzipped</strong>. These numbers cover the server executable alone. A full application archive, helper programs, models and the source tree have different sizes.</p>
-  <p><a href="https://github.com/moqui/mr-moqui/blob/master/docs/Build-Test.md#the-ml-helpers">Build measurements ↗</a> · <a href="https://github.com/moqui/mr-moqui/blob/master/docs/Build-Test.md#packages">Compare packages ↗</a></p>
+./moq load</code></pre>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Set up local HTTPS.</h3>
+            <p>This adds MR Moqui’s shared development certificate authority to your user or browser trust store. Read the <a href="https://github.com/moqui/mr-moqui/blob/master/docs/Run-Deploy.md#certificates">certificate guide</a> before trusting it.</p>
+          </div>
+          <div>
+            <div class="console"><pre><code>./moq trust-dev-cert</code></pre></div>
+            <p class="undo">To remove that trust later, run <code>./moq trust-dev-cert --untrust</code>.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Start the server.</h3>
+            <p>Keep the <a href="https://github.com/moqui/mr-moqui/blob/master/docs/Run-Deploy.md#ports">HTTPS and SSH ports</a> off public networks. Leave this terminal open while you explore. Press <kbd>Ctrl+C</kbd> to stop the server.</p>
+          </div>
+          <div class="console"><pre><code>./moq run</code></pre></div>
+        </li>
+      </ol>
+      <div class="signin">
+        <h3>Sign in to the demo.</h3>
+        <dl>
+          <div><dt>Address</dt><dd><a href="https://localhost:8443/">https://localhost:8443/ ↗</a></dd></div>
+          <div><dt>User</dt><dd><code>john.doe</code></dd></div>
+          <div><dt>Password</dt><dd><code>moqui</code></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="shop" class="wrap spread" aria-labelledby="shop-title">
+    <div>
+      <p class="label"><i></i>02 / Shop demo</p>
+      <h2 id="shop-title">Open for business.</h2>
+      <p>Bob’s first customer is here. Where’s the store?</p>
+      <p>The regular server starts without a public storefront. After the <a href="#server">local build</a>, stop the server and run this in the same directory. It starts Shop, Forum and Smithy with sample data in a temporary database.</p>
+      <div class="console"><pre><code>./moq test mr-pass --acceptance --spec ClientFixtures,ShopFixtures,SmithyWalkFixtures --db snapshot --serve 8091</code></pre></div>
+      <div class="actions">
+        <a class="button" href="http://shop.zizi.localhost:8091/">Open local Shop ↗</a>
+        <a href="http://127.0.0.1:8091/forum">Forum ↗</a>
+        <a href="http://127.0.0.1:8091/code">Smithy ↗</a>
+      </div>
+      <p class="undo"><kbd>Ctrl+C</kbd> stops the demo and removes its temporary database. <a href="https://github.com/moqui/mr-pass#get-it-and-try-it">PASS instructions ↗</a></p>
+    </div>
+    <figure>
+      <a href="/applications/#pass">
+        <img src="/assets/screens/shop-product.png" alt="A product page in the Ziziwork demo shop" width="1280" height="800" loading="lazy">
+        <span>Just browsing? Take the PASS tour →</span>
+      </a>
+    </figure>
+  </section>
+
+  <div class="devices">
+    <div class="wrap spread">
+      <p class="label"><i></i>03 / From the same source</p>
+      <h2>At your desk or out the door.</h2>
+      <p>Start with the <a href="#server">checkout above</a>. Both apps need the version of the Tauri CLI specified in the <a href="https://github.com/moqui/mr-moqui/blob/master/docs/Build-Test.md#desktop-app">build guide</a>.</p>
+      <div class="clients">
+        <section id="desktop" aria-labelledby="desktop-title">
+          <span class="gadget unit-desktop" aria-hidden="true"></span>
+          <h3 id="desktop-title">Desktop app</h3>
+          <p>Run a local server inside the app on Linux, macOS or Windows, or connect to a shared server.</p>
+          <p>Install the <a href="https://github.com/moqui/mr-moqui/blob/master/docs/Build-Test.md#desktop-app">native build tools</a> and stop the standalone server before running locally. The first build downloads about 1 GB of Chromium (CEF).</p>
+          <div class="console"><pre><code>./moq desktop</code></pre></div>
+          <p>To make a bundle, run <code>./moq desktop build</code>.</p>
+        </section>
+        <section id="android" aria-labelledby="android-title">
+          <span class="gadget unit-phone" aria-hidden="true"></span>
+          <h3 id="android-title">Android app</h3>
+          <p>Use your phone as a client. The server can stay at the office, right where Bob left it.</p>
+          <p>Install JDK 17 or later, the Android SDK and NDK, and the Rust Android targets. Start an emulator or attach a test phone over <code>adb</code>.</p>
+          <div class="console"><pre><code>./moq android dev</code></pre></div>
+          <p>See the <a href="https://github.com/moqui/mr-moqui/blob/master/docs/Build-Test.md#android-app">Android guide</a> for the Tauri CLI and debug sign-in.</p>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <section id="size" class="wrap spread" aria-labelledby="size-title">
+    <p class="label"><i></i>04 / Shipping weights</p>
+    <h2 id="size-title">About that little phone.</h2>
+    <p>The phone running the whole office is a sight gag. The <strong>86.5 MiB</strong> figure is real. It’s the compressed Maximal server executable, including embedded PostgreSQL and development tools.</p>
+    <table>
+      <caption>Linux x86_64 · Release builds · December 2026</caption>
+      <thead>
+        <tr><th scope="col">Program</th><th scope="col">Stripped</th><th scope="col">Gzip −9</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Maximal server <small>Dec 9</small></th><td>195.9 MiB</td><td>86.5 MiB</td></tr>
+        <tr><th scope="row">Separate ML helper (CPU) <small>Dec 12</small></th><td>27.5 MiB</td><td>10.2 MiB</td></tr>
+      </tbody>
+    </table>
+    <p class="undo">These <a href="https://github.com/moqui/mr-moqui/blob/master/docs/Build-Test.md#the-ml-helpers">measurements</a> cover individual executables. A full download also depends on the applications, runtime files, helpers and models you choose.</p>
+    <div class="packing">
+      <div>
+        <h3>Server packages</h3>
+        <p>Maximal is the default. Lite trims the feature set for a smaller build. Enterprise connects to external PostgreSQL or MySQL databases.</p>
+        <a href="https://github.com/moqui/mr-moqui/blob/master/docs/Build-Test.md#packages">Compare build options ↗</a>
+      </div>
+      <div>
+        <h3>Offline source</h3>
+        <p>Run <code>./moq source-archive</code> in a clean checkout to pack the framework, checked-out components, locked dependencies and PostgreSQL payloads.</p>
+        <a href="https://github.com/moqui/mr-moqui/blob/master/docs/Build-Test.md#offline-source-release">Build from an archive ↗</a>
+      </div>
+      <div>
+        <h3>Release desk</h3>
+        <p>0.1.0 is still in development. We’ll list the release downloads, verified sizes and checksums here when they’re ready.</p>
+        <a href="/project/#status">Project status →</a> · <a href="https://github.com/moqui/mr-moqui/blob/master/ReleaseNotes.md">Release notes ↗</a>
+      </div>
+    </div>
+  </section>
 </main>
 <footer><a href="/">MR Moqui</a></footer>
 </body>
