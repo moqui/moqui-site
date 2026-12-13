@@ -3,30 +3,168 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Open source · MR Moqui</title>
+  <title>Open Source · MR Moqui</title>
+  <meta name="description" content="Meet the people and projects behind MR Moqui. Explore open source credits, Rust and browser packages, license notices, and Moqui’s forks.">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/open-source/parts.css">
   <script src="/assets/site.js" defer></script>
+  <script src="/open-source/parts.js" defer></script>
 </head>
 <body>
 <header><a href="/">MR Moqui</a> · <a href="/java/">Moqui Java</a></header>
-<main id="main" class="page wrap spread">
-  <p class="label"><i></i>Credits & components</p>
-  <h1>Open source</h1>
-  <p>Behind every printed invoice, live spreadsheet and video call are people who shared their work. Thank you.</p>
-  <a class="button" href="/#credits">Browse 100 featured projects →</a>
-  <h2>What goes into a build?</h2>
-  <p>The homepage is a selection. The actual dependencies vary across server builds, desktop and mobile clients, and optional services.</p>
-  <ul>
-    <li><a href="https://github.com/moqui/mr-moqui/blob/master/Cargo.toml">Rust workspace dependencies ↗</a> and <a href="https://github.com/moqui/mr-moqui/blob/master/Cargo.lock">locked versions ↗</a></li>
-    <li><a href="https://github.com/moqui/mr-moqui/blob/master/runtime/components/base/webroot/screen/webroot/libs/NOTICES.md">Browser library notices and licenses ↗</a></li>
-    <li><a href="https://github.com/moqui/mr-moqui/blob/master/docs/Build-Test.md#packages">Build packages and features ↗</a></li>
-  </ul>
-  <h2>Ports of forks, forks of ports</h2>
-  <p>CalcGrid uses Moqui’s <a href="https://github.com/moqui/IronCalc">IronCalc fork</a> for spreadsheet calculations. The server runs JavaScript with <a href="https://github.com/moqui/quickjs-oxide">QuickJS-Oxide</a>. Follow the <a href="https://github.com/moqui/mr-moqui/blob/master/docs/Build-Test.md#forks">fork notes</a> for changes and upstream work.</p>
-  <h2>Licenses</h2>
-  <p>MR Moqui uses <a href="https://github.com/moqui/mr-moqui/blob/master/LICENSE.md">CC0 with a patent grant</a>. Each dependency retains its own terms. The separate <a href="https://github.com/moqui/mr-gpl-helper">GPL helper</a> handles optional media and radio functions.</p>
-  <p>This site uses <a href="/assets/fonts/Archivo-LICENSE.txt">Archivo Black</a> and <a href="/assets/fonts/Atkinson-NOTICES.md">Atkinson Hyperlegible Next and Mono</a>.</p>
+<main id="main">
+  <section class="wrap spread counter" aria-labelledby="headline">
+    <div class="thanks">
+      <p class="label"><i></i> Open source / Parts department</p>
+      <h1 id="headline">We had a <em>lot</em> of help.</h1>
+      <p>To everyone who wrote the code, found the bug, fixed the bug, or wrote the manual that explained it was a feature after all… <b>thank you.</b></p>
+      <p>Pick a job ticket to meet a few of the projects that make MR Moqui possible.</p>
+      <a class="button orange" href="#inventory">Browse the parts <span>↓</span></a>
+    </div>
+    <div class="tickets">
+      <div class="tabs" role="group" aria-label="Choose a job ticket" hidden>
+        <button type="button" aria-pressed="true" aria-controls="sheet">Sheet</button>
+        <button type="button" aria-pressed="false" aria-controls="invoice">Invoice</button>
+        <button type="button" aria-pressed="false" aria-controls="drawing">Drawing</button>
+        <button type="button" aria-pressed="false" aria-controls="code">Code</button>
+      </div>
+      <div class="machine">
+        <div class="roller" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="slip" aria-live="polite">
+          <article id="sheet">
+            <p class="serial">Job 01 / Dispatch</p>
+            <h2>Who’s in cell B4?</h2>
+            <p>Bob, naturally. CalcGrid keeps the workbook on the server. Pack a box and IronCalc updates the totals. Each browser gets a nudge to refresh its slice of the sheet. Tabulator draws the grid, Quasar the toolbar.</p>
+            <div class="crew">
+              <a href="https://github.com/ironcalc/ironcalc"><img src="/assets/logos/ironcalc.svg" alt="">IronCalc</a>
+              <a href="https://tabulator.info/"><img src="/assets/logos/tabulator.png" alt="">Tabulator</a>
+              <a href="https://quasar.dev/"><img src="/assets/logos/quasar.svg" alt="">Quasar</a>
+            </div>
+            <a href="/assets/screens/calcgrid-together.png">See the dispatch sheet ↗</a>
+          </article>
+          <article id="invoice" hidden>
+            <p class="serial">Job 02 / Accounting</p>
+            <h2>One copy for Bob.</h2>
+            <p>PostgreSQL keeps the invoice. MR Moqui fills in the print template and Chromium turns the HTML into a PDF. PDF.js lets someone read it without finding the office printer.</p>
+            <div class="crew">
+              <a href="https://www.postgresql.org/"><img src="/assets/logos/postgresql.svg" alt="">PostgreSQL</a>
+              <a href="https://www.chromium.org/"><img src="/assets/logos/chromium.png" alt="">Chromium</a>
+              <a href="https://mozilla.github.io/pdf.js/"><img src="/assets/logos/pdfjs.png" alt="">PDF.js</a>
+            </div>
+            <a href="/technology/#print">Trace invoice 55401 →</a>
+          </article>
+          <article id="drawing" hidden>
+            <p class="serial">Job 03 / Design</p>
+            <h2>Draw the new floor plan.</h2>
+            <p>Excalidraw supplies the whiteboard and React runs its controls. Mermaid can turn a written description into a diagram. Somebody still has to measure the door.</p>
+            <div class="crew">
+              <a href="https://excalidraw.com/"><img src="/assets/logos/excalidraw.svg" alt="">Excalidraw</a>
+              <a href="https://react.dev/"><img src="/assets/logos/react.svg" alt="">React</a>
+              <a href="https://mermaid.js.org/"><img src="/assets/logos/mermaid.svg" alt="">Mermaid</a>
+            </div>
+            <a href="https://github.com/moqui/mr-moqui/tree/master/runtime/components/base/webroot/build/whiteboard">Inside the whiteboard build ↗</a>
+          </article>
+          <article id="code" hidden>
+            <p class="serial">Job 04 / Software</p>
+            <h2>Just one little change.</h2>
+            <p>CodeMirror puts an editor in Dev AIDE. TypeScript supplies type information for JavaScript, and xterm.js puts a terminal in the browser. Now, about those tests…</p>
+            <div class="crew">
+              <a href="https://codemirror.net/"><img src="/assets/logos/codemirror.svg" alt="">CodeMirror</a>
+              <a href="https://www.typescriptlang.org/"><img src="/assets/logos/typescript-icon.svg" alt="">TypeScript</a>
+              <a href="https://xtermjs.org/"><img src="/assets/logos/xterm.png" alt="">xterm.js</a>
+            </div>
+            <a href="/applications/#workshop">Visit the software workshop →</a>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+  <nav class="jump" aria-label="Open source sections">
+    <div class="wrap">
+      <a href="#inventory">01 · Parts index</a>
+      <a href="#forks">02 · Forks &amp; ports</a>
+      <a href="#notices">03 · Notices</a>
+    </div>
+  </nav>
+
+  <section id="inventory" aria-labelledby="index-title">
+    <div class="wrap spread">
+      <p class="label"><i></i> 01 / Development snapshot</p>
+      <h2 id="index-title">The parts index.</h2>
+      <p>Explore the <a href="/#credits">100 homepage credits</a> or look through the package records. Open a row for sources, versions and license information.</p>
+      <div id="catalog" hidden>
+        <div class="modes" role="group" aria-label="Index view">
+          <button type="button" aria-pressed="true">Featured projects <span></span></button>
+          <button type="button" aria-pressed="false">Package records <span></span></button>
+        </div>
+        <div id="filters">
+          <label><span>Search the index</span><input type="search" placeholder="Project, package, license…" autocomplete="off"></label>
+          <label><span>Department</span><select id="department"><option value="">All departments</option></select></label>
+          <label hidden><span>Source</span><select id="source"><option value="">All sources</option></select></label>
+          <label hidden><span>Role</span><select id="role"><option value="">All roles</option></select></label>
+          <button id="clear" type="button">Reset</button>
+        </div>
+        <button type="button" id="related" hidden></button>
+        <div class="range">
+          <output aria-live="polite" tabindex="-1"></output>
+          <a href="inventory.json" download>Download JSON ↓</a>
+        </div>
+        <div id="records"></div>
+        <div class="pages" hidden>
+          <button type="button">← Previous</button>
+          <span></span>
+          <button type="button">Next →</button>
+        </div>
+      </div>
+      <p id="fallback">The <a href="inventory.json" download>downloadable inventory</a> includes the project credits and package records. <span>Enable JavaScript to search it here.</span></p>
+      <details class="scope">
+        <summary>What does this inventory count?</summary>
+        <p>These are development sources across platforms, optional features and build tools. Your installation uses a subset. This snapshot describes the source trees before 0.1.0. A release can have different contents.</p>
+        <p>Rust and npm entries combine identical packages and versions across the listed lockfiles. Direct means a local crate or build manifest requests the package. Indirect means another dependency needs it. Desktop lists version requirements from its manifest because its build generates the application.</p>
+        <p>Browser files are separate records. A single bundle can include several packages and licenses. The program list covers PostgreSQL, MySQL, OpenSearch, Chromium and FFmpeg. The external MySQL server and its Rust driver have separate entries.</p>
+        <div id="inputs"></div>
+        <p><a href="https://github.com/moqui/mr-moqui/blob/master/docs/Build-Test.md#packages">Compare packages and features ↗</a> · <a href="README.md">How to rebuild the index</a></p>
+      </details>
+    </div>
+  </section>
+  <section id="forks" class="wrap spread" aria-labelledby="fork-title">
+    <p class="label"><i></i> 02 / Workshop notes</p>
+    <h2 id="fork-title">Ports of forks, forks of ports.</h2>
+    <p>Sometimes a part needs work. Moqui keeps the changes in a fork, pins the build to a particular revision and offers improvements back upstream.</p>
+    <div class="repairs">
+      <article>
+        <h3>IronCalc</h3>
+        <p>CalcGrid needs to read a block of cells at once. Moqui follows a version of IronCalc with that capability and has offered its speed and memory improvements back to the project.</p>
+        <a href="https://github.com/ironcalc/ironcalc">Upstream</a> · <a href="https://github.com/moqui/IronCalc">Moqui fork</a> · <a href="https://github.com/moqui/mr-moqui/blob/master/plans/archive/IronCalc-DB.md">Design notes ↗</a>
+      </article>
+      <article>
+        <h3>QuickJS-Oxide</h3>
+        <p>This Rust implementation of a QuickJS-compatible engine runs server scripts. The Moqui fork lets threads share compiled code, so the same script can serve many requests.</p>
+        <a href="https://github.com/pocket-nexus/quickjs-oxide">Upstream</a> · <a href="https://github.com/moqui/quickjs-oxide">Moqui fork</a> · <a href="https://github.com/moqui/mr-moqui/blob/master/plans/archive/Script-Engine-Oxide.md">Design notes ↗</a>
+      </article>
+      <article>
+        <h3>Back upstream</h3>
+        <p>Once a release includes the change, the build can use the published crate again. That’s what happened with rsipstack, the SIP library behind telephone calls, in version 0.8.5.</p>
+        <a href="https://crates.io/crates/rsipstack">Published crate</a> · <a href="https://github.com/moqui/mr-moqui/blob/master/docs/Build-Test.md#forks">All fork notes ↗</a>
+      </article>
+    </div>
+    <a href="/technology/#repos" class="more">Find a repository or send a patch →</a>
+  </section>
+  <section id="notices" aria-labelledby="terms-title">
+    <div class="wrap spread">
+      <p class="label"><i></i> 03 / Licenses &amp; notices</p>
+      <h2 id="terms-title">Keep the labels on.</h2>
+      <p>MR Moqui uses <a href="https://github.com/moqui/mr-moqui/blob/master/LICENSE.md">CC0 with a patent grant</a>. Each dependency retains its own terms. The index shows license information from the package metadata where available.</p>
+      <dl>
+        <dt>Rust</dt><dd><a href="https://github.com/moqui/mr-moqui/blob/master/Cargo.toml">Workspace manifest</a> · <a href="https://github.com/moqui/mr-moqui/blob/master/Cargo.lock">Version lock</a> · <a href="https://github.com/moqui/mr-moqui/blob/master/deny.toml">Dependency checks</a></dd>
+        <dt>Browser</dt><dd><a href="https://github.com/moqui/mr-moqui/blob/master/runtime/components/base/webroot/screen/webroot/libs/NOTICES.md">Third-party notices</a> · <a href="https://github.com/moqui/mr-moqui/tree/master/runtime/components/base/webroot/screen/webroot/libs/licenses">License files</a> · <a href="https://github.com/moqui/mr-moqui/blob/master/runtime/components/base/webroot/build/whiteboard/Font-NOTICES.txt">Whiteboard fonts</a></dd>
+        <dt>Separate programs</dt><dd><a href="https://github.com/moqui/mr-gpl-helper">GPL helper</a> · <a href="https://github.com/moqui/mr-moqui/blob/master/docs/Build-Test.md#embedded-runtime-and-programs">Embedded programs</a></dd>
+        <dt>This website</dt><dd><a href="/assets/fonts/Archivo-LICENSE.txt">Archivo Black</a> · <a href="/assets/fonts/Atkinson-NOTICES.md">Atkinson Hyperlegible Next and Mono</a> · <a href="/assets/logos/README.md">Project artwork credits</a></dd>
+      </dl>
+      <a class="button" href="#main">Back to the counter <span>↑</span></a>
+    </div>
+  </section>
 </main>
 <footer><a href="/">MR Moqui</a></footer>
 </body>
