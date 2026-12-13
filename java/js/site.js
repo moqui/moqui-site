@@ -1,30 +1,30 @@
 (function () {
   var NAV = [
-    { id: "home", label: "Home", href: "/" },
+    { id: "home", label: "Home", href: "/java/" },
     {
       id: "ecosystem",
       label: "Ecosystem",
-      href: "/framework.html",
+      href: "/java/framework.html",
       children: [
-        { id: "framework", label: "Framework", href: "/framework.html" },
-        { id: "mantle", label: "Business Artifacts", href: "/mantle.html" },
-        { id: "applications", label: "Applications", href: "/applications.html" },
-        { id: "addons", label: "Add-ons", href: "/addons.html" }
+        { id: "framework", label: "Framework", href: "/java/framework.html" },
+        { id: "mantle", label: "Business Artifacts", href: "/java/mantle.html" },
+        { id: "applications", label: "Applications", href: "/java/applications.html" },
+        { id: "addons", label: "Add-ons", href: "/java/addons.html" }
       ]
     },
     {
       id: "docs",
       label: "Documentation",
-      href: "/docs/",
+      href: "/java/docs/",
       children: [
-        { id: "docs-moqui", label: "Moqui Community", href: "/docs/moqui" },
-        { id: "docs-framework", label: "Moqui Framework", href: "/docs/framework" },
-        { id: "docs-mantle", label: "Business Artifacts", href: "/docs/mantle" },
-        { id: "docs-apps", label: "Applications", href: "/docs/apps" },
+        { id: "docs-moqui", label: "Moqui Community", href: "/java/docs/moqui" },
+        { id: "docs-framework", label: "Moqui Framework", href: "/java/docs/framework" },
+        { id: "docs-mantle", label: "Business Artifacts", href: "/java/docs/mantle" },
+        { id: "docs-apps", label: "Applications", href: "/java/docs/apps" },
         { id: "docs-javadoc", label: "API Javadoc", href: "/javadoc/" }
       ]
     },
-    { id: "service", label: "Service Providers", href: "/service.html" },
+    { id: "service", label: "Service Providers", href: "/java/service.html" },
     { id: "forum", label: "Forum", href: "https://forum.moqui.org/?utm_source=moqui.org", external: true },
     { id: "github", label: "GitHub", href: "https://github.com/moqui", external: true }
   ];
@@ -38,7 +38,7 @@
 
   function currentPageId() {
     var path = location.pathname || "/";
-    if (path.indexOf("/docs") === 0 || path.indexOf("/m/docs") === 0 || path.indexOf("/m/alldocs") === 0) {
+    if (path.indexOf("/java/docs") === 0 || path.indexOf("/m/docs") === 0 || path.indexOf("/m/alldocs") === 0) {
       return "docs";
     }
     return document.body.getAttribute("data-page") || "home";
@@ -88,7 +88,7 @@
     return (
       '<a class="skip-link" href="#main">Skip to content</a>' +
       '<div class="util-bar"><div class="util-bar-inner">' +
-        '<span><a href="https://demo.moqui.org/qapps" target="_blank" rel="noopener noreferrer">Apps demo</a>' +
+        '<span><strong>Moqui Java</strong> · <a href="/">MR Moqui</a> · <a href="https://demo.moqui.org/qapps" target="_blank" rel="noopener noreferrer">Apps demo</a>' +
         " · " +
         '<a href="https://demo.moqui.org/store" target="_blank" rel="noopener noreferrer">eCommerce demo</a></span>' +
         '<span>Questions? <a href="https://forum.moqui.org/?utm_source=moqui.org" target="_blank" rel="noopener noreferrer">Join the Forum</a>' +
@@ -97,8 +97,8 @@
       "</div></div>" +
       '<nav class="site-nav" aria-label="Primary">' +
         '<div class="nav-inner">' +
-          '<a class="logo" href="/" aria-label="Moqui home">' +
-            '<img src="/img/MoquiLogoNew.png" alt="Moqui">' +
+          '<a class="logo" href="/java/" aria-label="Moqui Java home">' +
+            '<img src="/java/img/MoquiLogoNew.png" alt="Moqui">' +
           "</a>" +
           '<button type="button" class="nav-toggle" aria-expanded="false" aria-label="Open menu">' +
             '<i class="fa-solid fa-bars" aria-hidden="true"></i>' +
@@ -120,16 +120,16 @@
             '<a href="https://github.com/moqui/moqui-framework/blob/master/LICENSE.md">License</a></p>' +
           "</div>" +
           "<div><h2>Explore</h2><ul>" +
-            '<li><a href="/framework.html">Framework</a></li>' +
-            '<li><a href="/mantle.html">Business Artifacts</a></li>' +
-            '<li><a href="/applications.html">Applications</a></li>' +
-            '<li><a href="/docs/">Documentation</a></li>' +
+            '<li><a href="/java/framework.html">Framework</a></li>' +
+            '<li><a href="/java/mantle.html">Business Artifacts</a></li>' +
+            '<li><a href="/java/applications.html">Applications</a></li>' +
+            '<li><a href="/java/docs/">Documentation</a></li>' +
           "</ul></div>" +
           "<div><h2>Community</h2><ul>" +
             '<li><a href="https://forum.moqui.org/?utm_source=moqui.org" target="_blank" rel="noopener noreferrer">Forum</a></li>' +
             '<li><a href="https://github.com/moqui" target="_blank" rel="noopener noreferrer">GitHub</a></li>' +
-            '<li><a href="/service.html">Service Providers</a></li>' +
-            '<li><a href="/addons.html">Add-ons</a></li>' +
+            '<li><a href="/java/service.html">Service Providers</a></li>' +
+            '<li><a href="/java/addons.html">Add-ons</a></li>' +
           "</ul></div>" +
         "</div>" +
         '<div class="footer-copy">This site is static HTML hosted on GitHub Pages. Directory listings are maintained by pull request to <a href="https://github.com/moqui/moqui-site">moqui/moqui-site</a>.</div>' +

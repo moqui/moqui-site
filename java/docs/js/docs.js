@@ -1,29 +1,26 @@
 (function () {
-  var MANIFEST_URL = "/docs/manifest.json";
-  var MD_ROOT = "/docs/md/";
+  var MANIFEST_URL = "/java/docs/manifest.json";
+  var MD_ROOT = "/java/docs/md/";
   var cache = {};
   var manifest = null;
   var rootEl = null;
 
   function pathName() {
-    return location.pathname || "/";
-  }
-
-  function isDocsAssetPath(path) {
-    return (
-      path.indexOf("/docs/js/") === 0 ||
-      path.indexOf("/docs/md/") === 0 ||
-      path.indexOf("/docs/manifest.json") === 0
-    );
+    return location.pathname.replace(/^\/java\//, "/");
   }
 
   function isDocsRoute() {
-    var path = pathName();
-    if (isDocsAssetPath(path)) return false;
-    if (path === "/docs" || path === "/docs/" || path === "/docs/index.html") return true;
-    if (path.indexOf("/docs/") === 0) return true;
-    if (path.indexOf("/m/docs") === 0 || path.indexOf("/m/alldocs") === 0) return true;
-    if ((path === "/docs" || path.indexOf("/docs") === 0) && location.hash.indexOf("#/") === 0) return true;
+    var path = location.pathname;
+    if (/^\/java\/docs(?:\/|$)/.test(path)) return true;
+    // GitHub Pages loads 404.html for bookmarks from the Java wiki.
+    if (/^\/(?:docs\/(?:framework|mantle|apps|moqui)|m\/(?:docs|alldocs))(?:\/|$)/.test(path)) {
+      var route = parseRoute();
+      var url = new URL(routeHref(route.space, route.pagePath, false), location.origin);
+      url.search = location.search;
+      if (route.viewAll) url.searchParams.set("view", "all");
+      history.replaceState(null, "", url.pathname + url.search + location.hash);
+      return true;
+    }
     return false;
   }
 
@@ -69,12 +66,12 @@
   }
 
   function routeHref(space, pagePath, viewAll) {
-    if (!space) return viewAll ? "/docs/?view=all" : "/docs/";
+    if (!space) return viewAll ? "/java/docs/?view=all" : "/java/docs/";
     var slug = encodeSegment(space);
     if (pagePath) {
       slug += "/" + pagePath.split("/").map(encodeSegment).join("/");
     }
-    return "/docs/" + slug + (viewAll ? "?view=all" : "");
+    return "/java/docs/" + slug + (viewAll ? "?view=all" : "");
   }
 
   function navigate(href, replace) {
@@ -260,7 +257,7 @@
       }
       if (href.charAt(0) === "#") return;
       if (isDocsAssetHref(href)) return;
-      var docsMatch = href.match(/^\/(?:m\/)?docs\/?(.*)$/);
+      var docsMatch = href.match(/^\/(?:(?:m|java)\/)?docs\/?([^?#]*)(.*)$/);
       if (docsMatch) {
         var rest = docsMatch[1] || "";
         if (
@@ -272,7 +269,7 @@
           return;
         }
         var parts = rest.split("/").filter(Boolean).map(decodeSegment);
-        a.setAttribute("href", routeHref(parts[0] || route.space, parts.slice(1).join("/"), false));
+        a.setAttribute("href", routeHref(parts[0] || route.space, parts.slice(1).join("/"), false) + docsMatch[2]);
         a.setAttribute("data-docs-link", "");
         return;
       }
@@ -298,7 +295,7 @@
   }
 
   function crumb(route) {
-    var parts = ['<a href="/docs/" data-docs-link>Documentation</a>'];
+    var parts = ['<a href="/java/docs/" data-docs-link>Documentation</a>'];
     if (route.space) {
       parts.push('<a href="' + routeHref(route.space, "", false) + '" data-docs-link">' + spaceTitle(route.space) + "</a>");
       if (route.pagePath) {
@@ -361,6 +358,10 @@
     article.innerHTML = "<p class='muted'>Loading…</p>";
     fetchText(mdUrl(route.space, route.pagePath)).then(function (md) {
       renderMarkdown(md, article, route);
+      if (location.hash) {
+        var target = document.getElementById(decodeSegment(location.hash.slice(1)));
+        if (target) target.scrollIntoView();
+      }
     }).catch(function () {
       article.innerHTML = "<div class='docs-error'><h1>Sorry, we couldn't find that page</h1><p>No markdown file at <code>" + mdUrl(route.space, route.pagePath) + "</code>.</p></div>";
     });
@@ -390,7 +391,7 @@
       manifest = data;
       render();
     }).catch(function () {
-      document.getElementById("docs-article").innerHTML = "<div class='docs-error'><h1>Could not load documentation index</h1><p>Missing <code>/docs/manifest.json</code>.</p></div>";
+      document.getElementById("docs-article").innerHTML = "<div class='docs-error'><h1>Could not load documentation index</h1><p>Missing <code>/java/docs/manifest.json</code>.</p></div>";
     });
   }
 
@@ -399,6 +400,7 @@
     document.body.setAttribute("data-page", "docs");
     if (typeof window.marked === "undefined" || typeof window.DOMPurify === "undefined") {
       var mount = document.getElementById("docs-root");
+      if (mount) mount.hidden = false;
       if (mount) mount.innerHTML = "<div class='docs-error'><p>Markdown libraries failed to load from cdnjs.</p></div>";
       return;
     }

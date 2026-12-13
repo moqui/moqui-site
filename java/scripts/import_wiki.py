@@ -30,7 +30,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS_MD = ROOT / "docs" / "md"
-DOCS_ATT = ROOT / "docs" / "attachment"
+DOCS_ATT = ROOT.parent / "docs" / "attachment"
 MANIFEST_PATH = ROOT / "docs" / "manifest.json"
 CACHE_DIR = Path(os.environ.get("MOQUI_WIKI_CACHE", "/tmp/moqui-wiki-import"))
 

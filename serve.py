@@ -26,7 +26,9 @@ class Handler(SimpleHTTPRequestHandler):
         if os.path.isfile(full):
             return SimpleHTTPRequestHandler.do_GET(self)
         ext = os.path.splitext(rel)[1]
-        if ext in ("", ".html"):
+        wiki = rel.startswith(("java/docs/", "docs/framework/", "docs/apps/", "docs/moqui/",
+                               "docs/mantle/", "m/docs/", "m/alldocs/"))
+        if ext in ("", ".html") or (wiki and ext not in (".md", ".json", ".js")):
             qs = parsed.query
             self.path = "/404.html" + (("?" + qs) if qs else "")
         return SimpleHTTPRequestHandler.do_GET(self)
