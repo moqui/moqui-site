@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 18 72 72">
+  <defs>
+    <linearGradient id="sea" x2="0" y2="1">
+      <stop stop-color="#176663" />
+      <stop offset="1" stop-color="#063336" />
+    </linearGradient>
+  </defs>
+  <path fill="url(#sea)" d="M18 18h72v72H18z" />
+  <path fill="#08222848" d="M25,40 L45,33 64,39 84,32 84,75 64,82 45,76 25,83Z" />
+  <path fill="#FFEDBD" d="M25,36 L45,29 64,35 83,28 83,71 64,78 45,72 25,79Z" />
+  <path fill="#DBBB79" d="M45,29 L64,35 64,78 45,72Z" />
+  <path fill="#DAA861" d="M28,55 L35,39 40,46 45,37 52,51 45,48 40,53 35,49Z" />
+  <path fill="#FFFAE2" d="M33,44 L35,39 38,44 35,43Z M42,43 L45,37 48,43 45,42Z" />
+  <path fill="#00000000" stroke="#37A1AA" stroke-width="3.5" d="M25,66 Q39,69 43,58 T55,42 Q58,38 60,34" />
+  <path fill="#00000000" stroke="#946735" stroke-width="1.2" d="M29,36 L29,75 45,69 64,75 79,69 79,33 M29,39 L45,33 64,39 79,33" />
+  <path fill="#00000000" stroke="#B25032" stroke-width="2.1" stroke-linecap="round" d="M35,59 l3,-1 M42,56 l3,0 M49,57 l2,2 M54,62 l3,1 M61,64 l3,-2 M67,59 l1,-2" />
+  <path fill="#FFF8DA" stroke="#153C40" stroke-width="1.6" d="M55,47 a12,12 0,1 0,24 0 a12,12 0,1 0,-24 0" />
+  <path fill="#103F42" d="M50,47 L64,44 67,30 70,44 84,47 70,50 67,64 64,50Z" />
+  <path fill="#CE452C" d="M67,30 L71,47 67,46 63,47Z" />
+  <path fill="#E8B95F" d="M67,44 a3,3 0,1 0,0.01 0" />
+</svg>

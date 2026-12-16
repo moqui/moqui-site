@@ -57,6 +57,7 @@ document.querySelector('footer').innerHTML = `
     <nav aria-label="Resources">
       <h2>Resources</h2>
       <a href="/docs/">Documentation</a>
+      <a href="/apps/">Phone apps</a>
       <a href="/get/#shop">Local Shop demo</a>
       <a href="/technology/#repos">Repositories</a>
       <a href="/open-source/#notices">Third-party credits</a>

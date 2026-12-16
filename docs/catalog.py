@@ -1,12 +1,16 @@
-"""Refresh the Docs search index with python3 docs/catalog.py [../mr-moqui]."""
+"""Refresh the framework manuals or the Android guides in Docs search."""
+import argparse
 import json
 import re
-import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-ROOT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else HERE.parents[1] / 'mr-moqui'
-ADDONS = ROOT / 'runtime/components/addon'
+APPS = ('mr-code', 'mr-finance', 'mr-phone', 'mr-map', 'mr-keyboard')
+parser = argparse.ArgumentParser(description=__doc__)
+sources = parser.add_mutually_exclusive_group()
+sources.add_argument('framework', nargs='?', type=Path, help='MR Moqui checkout')
+sources.add_argument('--apps', type=Path, help='refresh only Android guides from sibling app checkouts')
+args = parser.parse_args()
 catalog = []
 
 
@@ -53,11 +57,21 @@ def manuals(folder):
     return [folder / 'README.md', *sorted((folder / 'docs').rglob('*.md'))]
 
 
-index('mr-moqui', ROOT, manuals(ROOT))
-index('mr-moqui', ROOT, sorted((ROOT / 'runtime/components/base/basic-comms/docs').rglob('*.md')))
-index('mr-moqui', ROOT, [ROOT / 'runtime/components/dev/dev-aide/book/README.md'])
-for repo in ('mr-boss', 'mr-mantle', 'mr-marble', 'mr-pass', 'mr-l10n'):
-    index(repo, ADDONS / repo, manuals(ADDONS / repo))
+previous = json.loads((HERE / 'catalog.json').read_text(encoding='utf-8'))
+if args.apps:
+    catalog.extend(doc for doc in previous if doc['repo'] not in APPS)
+    for repo in APPS:
+        folder = args.apps / repo
+        index(repo, folder, [folder / 'docs/Android.md'])
+else:
+    ROOT = args.framework or HERE.parents[1] / 'mr-moqui'
+    ADDONS = ROOT / 'runtime/components/addon'
+    index('mr-moqui', ROOT, manuals(ROOT))
+    index('mr-moqui', ROOT, sorted((ROOT / 'runtime/components/base/basic-comms/docs').rglob('*.md')))
+    index('mr-moqui', ROOT, [ROOT / 'runtime/components/dev/dev-aide/book/README.md'])
+    for repo in ('mr-boss', 'mr-mantle', 'mr-marble', 'mr-pass', 'mr-l10n'):
+        index(repo, ADDONS / repo, manuals(ADDONS / repo))
+    catalog.extend(doc for doc in previous if doc['repo'] in APPS)
 
 (HERE / 'catalog.json').write_text('[\n' + ',\n'.join(
     json.dumps(doc, ensure_ascii=False, separators=(',', ':')) for doc in catalog
