@@ -45,6 +45,9 @@ The Moqui Java site lives under /java/ and uses its own theme, navigation and cd
 - Refresh Docs search with `python3 docs/catalog.py ../mr-moqui` after changes to the manuals.
   The script indexes Markdown titles and headings from the framework, Basic Comms, the HEMP
   introduction and the BOSS, Mantle, Marble, PASS and L10n checkouts under `runtime/components/addon/`.
+  Refresh phone guides separately with `python3 docs/catalog.py --apps ..`. Pass the folder containing
+  mr-code, mr-finance, mr-phone, mr-map and mr-keyboard. Only docs/Android.md from each
+  checkout enters search. Each command preserves the other group of entries.
   Review `docs/catalog.json` alongside the curated links in `docs/index.html`. Guides open on
   GitHub’s master branches. The search runs locally in the browser and excludes design plans.
 

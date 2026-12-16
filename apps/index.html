@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Android apps you control · MR Moqui</title>
+  <meta name="description" content="Five Android apps you can run, inspect and change. See what stays on your phone, what needs a server and how to build your own version.">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/site.css?v=public">
+  <link rel="stylesheet" href="/apps/apps.css">
+  <script src="/assets/site.js?v=directory" defer></script>
+</head>
+<body>
+<header><a href="/">MR Moqui</a> · <a href="/java/">Moqui Java</a></header>
+<main class="wrap" id="main">
+  <p class="label"><i></i>Android / Development previews</p>
+  <h1>Android apps <em>you control.</em></h1>
+  <p class="summary">You own your phone. You should be able to own and change the apps on it, too.</p>
+  <p class="mission">We’re building full-featured alternatives to Big Tech apps that give you more privacy and control. Dictate a message offline. Run your own communications server. Choose which services get your data.</p>
+  <p class="mission">You can read the source code for all five apps, change how they work and build your own versions.</p>
+  <div class="phone-apps">
+    <article id="code">
+      <div class="app-heading">
+        <img src="/apps/icons/code.webp" width="80" height="80" alt="">
+        <div>
+          <p class="label">Mobile · Desktop · Server</p>
+          <h2>MR Code</h2>
+        </div>
+      </div>
+      <p>MR Code is a soft fork of T3 Code designed to run like MR Moqui, from your desktop to your own Kubernetes nodes. It keeps the familiar T3 interface and adds support for infrastructure you control.</p>
+      <p>Start a coding session on your desktop and pick it up on your phone. Connect your devices to the same server and your threads stay in sync.</p>
+      <div class="links">
+        <a href="https://github.com/moqui/mr-code/blob/master/docs/Android.md">Setup guide</a>
+        <a href="https://github.com/moqui/mr-code/releases">Releases ↗</a>
+        <a href="https://github.com/moqui/mr-code">Source code ↗</a>
+      </div>
+    </article>
+    <article id="finance">
+      <div class="app-heading">
+        <img src="/apps/icons/finance.webp" width="80" height="80" alt="">
+        <div>
+          <p class="label">Your Plaid project · Personal use</p>
+          <h2>Mr. Finance</h2>
+        </div>
+      </div>
+      <p>Mr. Finance is a personal finance app designed to bring all your accounts together through your own Plaid plan. The goal is to see every transaction, categorize spending, set budgets and track savings goals while you control your data.</p>
+      <p class="risk"><strong>Available today.</strong> Android shows Mercury balances and 30 days of transactions. You can categorize transactions, set budgets and track goals in a separate workspace you host. It doesn’t receive the phone’s data.</p>
+      <p class="risk">A compromised phone or malicious update can expose Plaid secrets and account tokens. Never use shared, employer or customer credentials. <a href="https://github.com/moqui/mr-finance#readme">Read the risks</a>.</p>
+      <div class="links">
+        <a href="https://github.com/moqui/mr-finance/blob/master/docs/Android.md">Setup guide</a>
+        <a href="https://github.com/moqui/mr-finance/releases/latest">Releases ↗</a>
+        <a href="https://github.com/moqui/mr-finance">Source code ↗</a>
+      </div>
+    </article>
+    <article id="phone">
+      <div class="app-heading">
+        <img src="/apps/icons/phone.svg" width="80" height="80" alt="">
+        <div>
+          <p class="label">Your MR Moqui server · ARM64</p>
+          <h2>MR Phone</h2>
+        </div>
+      </div>
+      <p>MR Phone brings calls, messages and contacts together in one polished Android app. Use your SIM for calls and texts, make internet calls through SIP, or message people through any chat provider your MR Moqui server supports. You decide whether to sync SIM texts to your server.</p>
+      <div class="links">
+        <a href="https://github.com/moqui/mr-phone/blob/master/docs/Android.md">Setup guide</a>
+        <a href="https://github.com/moqui/mr-phone/releases/latest">Releases ↗</a>
+        <a href="https://github.com/moqui/mr-phone">Source code ↗</a>
+      </div>
+    </article>
+    <article id="map">
+      <div class="app-heading">
+        <img src="/apps/icons/map.svg" width="80" height="80" alt="">
+        <div>
+          <p class="label">Offline maps · ARM64</p>
+          <h2>MR Map</h2>
+        </div>
+      </div>
+      <p>MR Map is a private alternative to Google Maps. Search by street address, business name or trailhead. Download the area before you leave. Get driving directions to the trailhead and follow the trail offline in the backcountry.</p>
+      <p>By default, your phone searches the map locally. When it needs more detail, it requests map tiles from Overture without sending your search terms.</p>
+      <div class="links">
+        <a href="https://github.com/moqui/mr-map/blob/master/docs/Android.md">Setup guide</a>
+        <a href="https://github.com/moqui/mr-map/releases/latest">Releases ↗</a>
+        <a href="https://github.com/moqui/mr-map">Source code ↗</a>
+      </div>
+    </article>
+    <article id="keyboard">
+      <div class="app-heading">
+        <img src="/apps/icons/keyboard.webp" width="80" height="80" alt="">
+        <div>
+          <p class="label">Offline typing and dictation · ARM64</p>
+          <h2>Mr. Keyboard and Mr. Voice</h2>
+        </div>
+      </div>
+      <p>Mr. Keyboard is a privacy-first alternative to Gboard. Swipe to type, undo an unwanted correction or dictate a message in English. Words appear as you speak. Pause mid-sentence and pick up where you left off.</p>
+      <p>Typing and speech recognition run on your phone. You can customize the FUTO keyboard code for personal use under the <a href="https://github.com/moqui/mr-keyboard/blob/master/FUTO-LICENSE.md">FUTO license</a>.</p>
+      <div class="links">
+        <a href="https://github.com/moqui/mr-keyboard/blob/master/docs/Android.md">Setup guide</a>
+        <a href="https://github.com/moqui/mr-keyboard/releases/latest">Releases ↗</a>
+        <a href="https://github.com/moqui/mr-keyboard">Source code ↗</a>
+      </div>
+    </article>
+  </div>
+</main>
+<footer><a href="/java/">Moqui Java</a></footer>
+</body>
+</html>
