@@ -216,18 +216,32 @@ cd mr-moqui
   <section id="size" class="wrap spread" aria-labelledby="size-title">
     <p class="label"><i></i>04 / Shipping weights</p>
     <h2 id="size-title">About that little phone.</h2>
-    <p>The phone running the whole office is a sight gag. The <strong>86.5 MiB</strong> figure is real. It’s the compressed Maximal server executable, including embedded PostgreSQL and development tools.</p>
+    <p>The phone running the whole office is a sight gag. The <strong>91.7 MiB</strong> figure is real. It’s the compressed Maximal server executable, including embedded PostgreSQL and development tools.</p>
     <table>
-      <caption>Linux x86_64 · Release builds · December 2026</caption>
+      <caption>Programs · Linux x86_64 · Release build, December 18, 2026</caption>
       <thead>
         <tr><th scope="col">Program</th><th scope="col">Stripped</th><th scope="col">Gzip −9</th></tr>
       </thead>
       <tbody>
-        <tr><th scope="row">Maximal server <small>Dec 9</small></th><td>195.9 MiB</td><td>86.5 MiB</td></tr>
-        <tr><th scope="row">Separate ML helper (CPU) <small>Dec 12</small></th><td>27.5 MiB</td><td>10.2 MiB</td></tr>
+        <tr><th scope="row">Maximal server</th><td>208.4 MiB</td><td>91.7 MiB</td></tr>
+        <tr><th scope="row">ML helper (CPU and Vulkan)</th><td>37.0 MiB</td><td>13.3 MiB</td></tr>
+        <tr><th scope="row">GPL helper (radios and media)</th><td>25.2 MiB</td><td>10.1 MiB</td></tr>
       </tbody>
     </table>
-    <p class="undo">These <a href="https://github.com/moqui/mr-moqui/blob/master/docs/Build-Test.md#the-ml-helpers">measurements</a> cover individual executables. A full download also depends on the applications, runtime files, helpers and models you choose.</p>
+    <table>
+      <caption>Downloads · 0.1.0 test build, December 18, 2026</caption>
+      <thead>
+        <tr><th scope="col">Package</th><th scope="col">Unpacked</th><th scope="col">Download</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Server for Linux x86_64</th><td>483.7 MiB</td><td>160.9 MiB</td></tr>
+        <tr><th scope="row">Desktop app for Linux x86_64 (.deb)</th><td>1,145.5 MiB</td><td>426.5 MiB</td></tr>
+        <tr><th scope="row">Android app (universal APK)</th><td>273.4 MiB</td><td>272.0 MiB</td></tr>
+        <tr><th scope="row">ML helper on its own</th><td>37.6 MiB</td><td>13.3 MiB</td></tr>
+        <tr><th scope="row">Offline source</th><td>2,048.1 MiB</td><td>985.2 MiB</td></tr>
+      </tbody>
+    </table>
+    <p class="undo">These <a href="https://github.com/moqui/mr-moqui/blob/master/docs/Build-Test.md#the-ml-helpers">measurements</a> come from a test build, so expect them to move before 0.1.0. The server download includes both helpers, Mantle, Marble ERP, BOSS and PASS. The desktop app adds its own copy of Chromium. Local models are separate downloads. We haven’t weighed the macOS packages yet.</p>
     <div class="packing">
       <div>
         <h3>Server packages</h3>
@@ -241,7 +255,7 @@ cd mr-moqui
       </div>
       <div>
         <h3>Release desk</h3>
-        <p>0.1.0 is still in development. We’ll list the release downloads, verified sizes and checksums here when they’re ready.</p>
+        <p>0.1.0 is still in development. We’ll post the release downloads, final sizes and checksums here when they’re ready.</p>
         <a href="/project/#status">Project status →</a> · <a href="https://github.com/moqui/mr-moqui/blob/master/ReleaseNotes.md">Release notes ↗</a>
       </div>
     </div>

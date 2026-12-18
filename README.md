@@ -41,7 +41,8 @@ The Moqui Java site lives under /java/ and uses its own theme, navigation and cd
   `assets/reader.js` and `assets/reader.css` support both the comic and the Applications tour.
 - Refresh `xsd/mr-*.xsd` from the framework's `runtime/components/base/framework/xsd/`.
   Leave Java schemas in place. Update the binary figures on the homepage and /get/ together
-  when the corresponding build measurements change.
+  when the corresponding build measurements change. The download sizes on /get/ come from
+  `./moq release-archives` in mr-moqui (add `--untagged` for a test build).
 - Refresh Docs search with `python3 docs/catalog.py ../mr-moqui` after changes to the manuals.
   The script indexes Markdown titles and headings from the framework, Basic Comms, the HEMP
   introduction and the BOSS, Mantle, Marble, PASS and L10n checkouts under `runtime/components/addon/`.
