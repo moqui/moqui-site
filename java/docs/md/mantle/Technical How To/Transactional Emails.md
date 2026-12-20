@@ -2,11 +2,11 @@
 
 ## Email Configuration
 
-There are a few emails generated in other ways (like the Password Reset and general Notification emails), but transactional emails in general are all configured per ProductStore using records for the ProductStoreEmail entity. There is a [tab on the Store screens in Marble ERP for Emails](https://demo.moqui.org/qapps/marble/ProductStore/FindProductStoreEmails?productStoreId=POPC_DEFAULT). The demo store ID is `POPC_DEFAULT` (from Mantle and PopCommerce demo data). POP Commerce mounts the same SimpleScreens tab.
+There are a few emails generated in other ways (like the Password Reset and general Notification emails), but transactional emails in general are all configured per ProductStore using records for the ProductStoreEmail entity. There is a tab on the Store screens in Marble ERP for Emails ([on the MR Moqui demo](https://demo.moqui.org/qapps/marble/ProductStore/FindProductStoreEmails?productStoreId=POPC_DEFAULT)). The demo store ID is `POPC_DEFAULT` (from Mantle and PopCommerce demo data). POP Commerce mounts the same SimpleScreens tab.
 
-Those records refer to an EmailTemplate record. There is no specific UI for that, so it is easiest to look at in the [Auto Screens in the Tools app for the EmailTemplate entity](https://demo.moqui.org/qapps/tools/AutoScreen/AutoFind?aen=moqui.basic.email.EmailTemplate&emailTemplateId=%25&emailTemplateId_op=begins).
+Those records refer to an EmailTemplate record. There is no specific UI for that, so it is easiest to look at in the Auto Screens in the Tools app for the EmailTemplate entity, at `/qapps/tools/AutoScreen/AutoFind?aen=moqui.basic.email.EmailTemplate` on your own instance. The MR Moqui demo has these under Tools › Data › Browse: [EmailTemplate records](https://demo.moqui.org/qapps/tools/Data/Browse/AutoFind?aen=moqui.basic.email.EmailTemplate).
 
-For an example see the [POPC Order Placed EmailTemplate](https://demo.moqui.org/qapps/tools/AutoScreen/AutoEdit/AutoEditMaster?emailTemplateId=PopcOrderPlaced&aen=moqui.basic.email.EmailTemplate) (`PopcOrderPlaced`). Marble ERP does not define separate template IDs; the OOTB samples are in PopCommerce demo data.
+For an example see the POPC Order Placed EmailTemplate (`PopcOrderPlaced`). Marble ERP does not define separate template IDs; the OOTB samples are in PopCommerce demo data.
 
 On the EmailTemplate record there is a Subject field with the template for the subject, i.e. it can have `${}` to expand variables that are part of the data available to the template. The data available to an EmailTemplate is determined by code, and that code lives in the body screen for the template, specified in the Body Screen Location field of the EmailTemplate entity. OOTB body screens are in SimpleScreens (`component://SimpleScreens/screen/email/`).
 

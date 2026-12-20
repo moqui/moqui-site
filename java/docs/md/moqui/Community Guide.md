@@ -9,9 +9,9 @@ The Moqui community collaborates in a few public places:
 - **Documentation**: this site. Source is markdown in the [moqui-site](https://github.com/moqui/moqui-site) repository (`docs/md/`).
 - **Discussion**: the [Moqui Forum](https://forum.moqui.org) (Discourse) is the primary place to ask questions and talk with other users and contributors.
 - **Code, issues, and pull requests**: [GitHub](https://github.com/moqui). File issues and pull requests on the repository that contains the relevant code.
-- **Demo**: [demo.moqui.org](https://demo.moqui.org) (login required; the John Doe test login is on that login screen).
+- **Demo**: [demo.moqui.org](https://demo.moqui.org) runs [MR Moqui](/), with its version of Marble ERP beside newer applications (login required; the John Doe test login is on that login screen). There is no public demo of Moqui Java.
 
-moqui.org is a static documentation and directory site. It does not host a wiki, issue tracker, login, or HiveMind. HiveMind is an application you can run yourself or try on the demo.
+moqui.org is a static documentation and directory site. It does not host a wiki, issue tracker, login, or HiveMind. HiveMind is an application you can run yourself.
 
 See the [Contributor Guide](/docs/moqui/Contributor+Guide) and the [Issue and Pull Request Guide](/docs/moqui/Issue+and+Pull+Request+Guide) for how to contribute.
 
@@ -88,4 +88,4 @@ Code contributions must be submitted as pull requests on GitHub. See the [Contri
 
 Planning and collaboration happen through GitHub issues and pull requests, and through discussion on the Forum.
 
-HiveMind is a project management application you can run locally or try on the public demo at [demo.moqui.org/qapps/hm](https://demo.moqui.org/qapps/hm) (login required). Marble ERP is on the same demo at `/qapps/marble`. HiveMind is not hosted on moqui.org and is not the community control plane.
+HiveMind is a project management application you can run locally. The [public demo](https://demo.moqui.org) runs MR Moqui, where [BOSS Projects](https://demo.moqui.org/qapps/Projects/Home) is the application for this (login required). HiveMind is not hosted on moqui.org and is not the community control plane.

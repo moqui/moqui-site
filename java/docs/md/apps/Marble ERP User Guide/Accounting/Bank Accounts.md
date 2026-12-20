@@ -23,7 +23,7 @@ Other fields on the Payment will depend on what the payment is for. ACH payments
 
 To create a new outgoing Payment:
 
-1. start on the Accounting Dashboard screen [(demo)](https://demo.moqui.org/qapps/marble/Accounting/dashboard)
+1. start on the Accounting Dashboard screen [(MR Moqui demo)](https://demo.moqui.org/qapps/marble/Accounting/dashboard)
 2. click on the **Payments** link under the Invoices and Payments section
 3. use the **New Outgoing Payment** dialog to create a Payment
     1. select the desired **From** and **To** parties
@@ -40,8 +40,8 @@ There are other ways to create payments, including from orders and invoices. If 
 
 Once there is at least one such Payment you can go to the **Files** tab for the Bank Account and use the dialog there to create a NACHA file. If a transport is configured you can send it to your bank directly from the application, otherwise you can download the NACHA file and upload it to your bank through their web site or by whatever other means are available.
 
-1. start on the Accounting Dashboard screen [(demo)](https://demo.moqui.org/qapps/marble/Accounting/dashboard)
-2. click on the link for the desired Bank Account in the list of Internal Organizations, then go to the **Files** tab [(demo)](https://demo.moqui.org/qapps/marble/Party/PaymentMethod/PaymentMethodFiles?paymentMethodId=ZIRET_BA&partyId=ORG_ZIZI_RETAIL)
+1. start on the Accounting Dashboard screen [(MR Moqui demo)](https://demo.moqui.org/qapps/marble/Accounting/dashboard)
+2. click on the link for the desired Bank Account in the list of Internal Organizations, then go to the **Files** tab [(MR Moqui demo)](https://demo.moqui.org/qapps/marble/Party/PaymentMethod/PaymentMethodFiles?paymentMethodId=ZIRET_BA&partyId=ORG_ZIZI_RETAIL)
 3. use the **Generate NACHA File** dialog to generate a NACHA file, you can use the default options (no From Date or Thru Date) to include all outstanding ACH payments setup with the guidelines above
 4. (optional) click on the **Payments** button for the NACHA file to see the payments included in the file
 5. (optional) if there are issues with the file click on the red **Cancel** button for the file, adjust Payment or other data as needed, and generate a new NACHA file

@@ -4,7 +4,7 @@
 
 ## Find or Create a Customer
 
-- from the [Marble ERP dashboard](https://demo.moqui.org/qapps/marble/dashboard)
+- from the Marble ERP dashboard ([MR Moqui demo](https://demo.moqui.org/qapps/marble/dashboard))
 - the links for sales are in the **Customers** column on the left; the three columns are arranged by Party role (Customers, Internal, Suppliers)
 - click on the **Customers** link; like many others this link goes to a find screen with dialogs to create
 - search for or select a customer, or use the **New Person Customer** dialog to create a new one

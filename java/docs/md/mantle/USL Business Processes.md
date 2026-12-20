@@ -16,6 +16,6 @@ Mantle Business Artifacts has a wide variety of functionality, including the **p
 -   Balance Sheet and Income Statement reports (and basic posted amounts and account balance by time period summaries)
 -   Optional Drools/KIE rules for product pricing and shipping charge calculation (requires the `moqui-kie` component; without it, USL uses product price lookup only and skips rule-based shipping totals). Tax uses a `calculate#SalesTax` service interface; a local Drools tax table is not implemented out of the box.
 
-The Tools application, included with moqui-runtime, has a Service Reference with detailed information on each service including descriptions, parameters, inline actions, etc. from the service definition files active in the system. This is best to review on customized or local instances (`http://localhost:8080/qapps/tools/Service/ServiceReference`) but is also available on the Moqui Demo server:
+The Tools application, included with moqui-runtime, has a Service Reference with detailed information on each service including descriptions, parameters, inline actions, etc. from the service definition files active in the system. This is best to review on customized or local instances (`http://localhost:8080/qapps/tools/Service/ServiceReference`) but the MR Moqui demo has one too, with the services of mr-mantle, which mantle-usl was converted to:
 
 [https://demo.moqui.org/qapps/tools/Service/ServiceReference](https://demo.moqui.org/qapps/tools/Service/ServiceReference)

@@ -42,8 +42,8 @@ The Moqui Java site lives under /java/ and uses its own theme, navigation and cd
 - **Links to the live demo.** `demo.moqui.org` and `demo-shop.moqui.org` run MR Moqui and reset each night, so a
   link may name only a record of the demo data (`BOSS_WH_SO_SHIP`), never one made there. Each **See it live** link on the
   Applications page goes under its picture. After changing one, change `check.py` in mr-moqui's
-  `runtime/conf/demo-server/` too, which checks every screen linked here. The Moqui Java guides still name screens of the
-  Java demo that server once ran.
+  `runtime/conf/demo-server/` too, which checks every screen linked here. The Moqui Java guides link it as the MR Moqui
+  demo, for the Marble ERP and Tools screens the two have in common; there is no Java demo.
 - Refresh `xsd/mr-*.xsd` from the framework's `runtime/components/base/framework/xsd/`.
   Leave Java schemas in place. Update the binary figures on the homepage and /get/ together
   when the corresponding build measurements change. The download sizes on /get/ come from

@@ -34,7 +34,7 @@ If any promotion is applied that has **Free Ground Ship** set to 'Y' and the Shi
 
 ### Finding and Creating Promotions
 
-Promotions are configured for a Product Store in the Promotions tab of the Store screen ([demo](https://demo.moqui.org/qapps/marble/ProductStore/Promotion/FindPromotion?productStoreId=POPC_DEFAULT)).
+Promotions are configured for a Product Store in the Promotions tab of the Store screen ([MR Moqui demo](https://demo.moqui.org/qapps/marble/ProductStore/Promotion/FindPromotion?productStoreId=POPC_DEFAULT)).
 
 Each promotion has an **Item Description** that is used as the Order Item Description when the promotion is applied. Each promotion also has a **Service** which defines the behavior of the promotion. Each promotion Service has parameters you can use to adjust behavior. There are a few standard promotion services to choose from and your system may have additional custom promotion services available.
 
