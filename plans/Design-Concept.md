@@ -100,7 +100,7 @@ and demo invitations.
 
 The default PASS Shop deserves the same design effort as the project homepage. Visitors should
 recognize the office next door and be able to buy something in the demo without knowing what
-framework runs it. Treat **Ziziwork Retail** as a period mail-order equipment catalog brought to
+framework runs it. Treat **Biziwork Retail** as a period mail-order equipment catalog brought to
 life. The website shows the machinery. The shop sells the gadgets.
 
 ### An example spread
@@ -121,7 +121,7 @@ Bob’s order. Keep the demo products compatible with the existing records and s
   clearly labeled demo link outside the transaction. Keep all project promotion removable.
 
 The starter should be useful to a real merchant. Put the typography, palette, layout, product
-presentation and accessible controls in the configurable default theme. Keep Ziziwork's characters,
+presentation and accessible controls in the configurable default theme. Keep Biziwork's characters,
 catalog copy, products and campaign artwork in the demo content and settings. A merchant can change
 identity without rewriting templates. The [Shop delivery notes](Site-Layout.md#the-shop-demo)
 cover where these pieces live.

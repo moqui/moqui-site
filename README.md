@@ -25,9 +25,9 @@ The Moqui Java site lives under /java/ and uses its own theme, navigation and cd
   conversation snapshot in the real client. Pip proposes adding order 55401 to
   the title and a note to check the ship date. Leave the proposal pending.
   Keep order and invoice 55401 and stock record 55400 consistent
-  across the two ERP views. Capture PASS at 1280 × 800 with the Ziziwork Shop in light mode
+  across the two ERP views. Capture PASS at 1280 × 800 with the Biziwork Shop in light mode
   and Smithy in dark mode. Use the Office supplies category and the stocked Pneumatic Memo
-  Express (MX76). The tour’s sample Git repository is `ziziwork/memo-express`, with a shipping
+  Express (MX76). The tour’s sample Git repository is `biziwork/memo-express`, with a shipping
   notice change on the `shipping-notice` branch and Bob’s inline review on `src/notice.js`.
   The office, warehouse and character illustrations are generated originals, encoded as WebP.
   The bundled fonts have notices in `assets/fonts/`.
@@ -39,8 +39,9 @@ The Moqui Java site lives under /java/ and uses its own theme, navigation and cd
   shipment, Marble order and both sides of the invoice. Check IDs and amounts against the
   captions, alt text and Mantle diagram. The site never contacts the demo server.
   `assets/reader.js` and `assets/reader.css` support both the comic and the Applications tour.
-- **Links to the live demo.** `demo.moqui.org` and `demo-shop.moqui.org` run MR Moqui and reset each night, so a
-  link may name only a record of the demo data (`BOSS_WH_SO_SHIP`), never one made there. Each **See it live** link on the
+- **Links to the live demo.** `demo.moqui.org`, `demo-shop.moqui.org` and `demo-community.moqui.org` run MR Moqui
+  and reset each night, so a link may name only a record of the demo data (`BOSS_WH_SO_SHIP`), never one made there.
+  Each **See it live** link on the
   Applications page goes under its picture. After changing one, change `check.py` in mr-moqui's
   `runtime/conf/demo-server/` too, which checks every screen linked here. The Moqui Java guides link it as the MR Moqui
   demo, for the Marble ERP and Tools screens the two have in common; there is no Java demo.
@@ -123,7 +124,7 @@ The viewer preserves query strings and fragments. Leave the new /docs/ landing p
 
 Before switching the live domain, recheck preview status, measured sizes and dates against the
 release test, refresh the schemas and both indexes, and test old bookmarks through the edge.
-The editable Ziziwork demo menu points back to `https://moqui.org/#order` after cutover.
+The editable Biziwork demo menu points back to `https://moqui.org/#order` after cutover.
 
 ## Moqui Java scope
 

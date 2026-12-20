@@ -97,7 +97,7 @@ at `/applications/#plans`. Give each drawing a **Coming soon** stamp and a direc
 Both ship as plans only. Link directly to each design. Repeat this treatment wherever
 either appears, including a release contents list.
 
-### 4. Follow an order through Ziziwork Industries
+### 4. Follow an order through Biziwork Industries
 
 Begin at the Shop counter. Offer two paths here, a visit to the actual demo and a self-contained
 illustrated walkthrough with captured screens. The walkthrough should work even when the demo is down.
@@ -184,7 +184,7 @@ default Shop and demo site. Coordinate these repositories under `mr-moqui/runtim
 | Area | Planned work |
 | --- | --- |
 | `mr-pass/theme/starter/` | Adapt IronStone Starter's layout, styles, assets, settings, sections and templates. Keep required Shop controls, localization and the existing HTML-first rendering model. |
-| `mr-boss` Commerce | Configure Ziziwork Retail's default site, brand, menu, featured products, art and catalog data. The demo setup in `service/ironstone/commerce/Demo.js` creates a theme draft for `POPC_DEFAULT` and a preview host for `ZIZI_SHOP`. |
+| `mr-boss` Commerce | Configure Biziwork Retail's default site, brand, menu, featured products, art and catalog data. The demo setup in `service/ironstone/commerce/Demo.js` creates a theme draft for `POPC_DEFAULT` and a preview host for `ZIZI_SHOP`. |
 | `mr-mantle` theme services | Use the existing validation and publication flow to bind the demo release to the Shop mount. A draft alone leaves visitors on the PASS shell. Preserve merchant edits and published releases on subsequent demo loads. |
 | `moqui-site` | Provide the Shop entry points, illustrated order story, fallback captures and a way back from the demo. Keep the static site usable independently. |
 
