@@ -496,6 +496,13 @@ select option {
   margin-top: 1.45rem;
   color: var(--teal);
 }
+.around {
+  margin-top: 1.45rem;
+  gap: 0.7rem 1.8rem;
+}
+.around a {
+  color: var(--teal);
+}
 .dark > .wrap > .more {
   color: var(--paper);
   margin-top: 2rem;

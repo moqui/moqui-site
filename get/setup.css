@@ -27,6 +27,14 @@ main .wrap {
 .delivery p:not(.label) {
   max-width: 46ch;
 }
+.delivery .live {
+  margin-top: 1.4rem;
+  font-size: 1.02rem;
+}
+.live a {
+  color: var(--teal);
+  font-weight: 700;
+}
 
 /* Pack the three devices between the back and front of the crate. */
 .parcel {

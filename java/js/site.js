@@ -88,9 +88,7 @@
     return (
       '<a class="skip-link" href="#main">Skip to content</a>' +
       '<div class="util-bar"><div class="util-bar-inner">' +
-        '<span><strong>Moqui Java</strong> · <a href="/">MR Moqui</a> · <a href="https://demo.moqui.org/qapps" target="_blank" rel="noopener noreferrer">Apps demo</a>' +
-        " · " +
-        '<a href="https://demo.moqui.org/store" target="_blank" rel="noopener noreferrer">eCommerce demo</a></span>' +
+        '<span><strong>Moqui Java</strong> · <a href="/">MR Moqui</a> · <a href="https://demo.moqui.org/" target="_blank" rel="noopener noreferrer">MR Moqui demo</a></span>' +
         '<span>Questions? <a href="https://forum.moqui.org/?utm_source=moqui.org" target="_blank" rel="noopener noreferrer">Join the Forum</a>' +
         " · " +
         '<a href="https://github.com/moqui/moqui-framework/releases/latest">Download latest</a></span>' +

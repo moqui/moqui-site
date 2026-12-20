@@ -39,6 +39,11 @@ The Moqui Java site lives under /java/ and uses its own theme, navigation and cd
   shipment, Marble order and both sides of the invoice. Check IDs and amounts against the
   captions, alt text and Mantle diagram. The site never contacts the demo server.
   `assets/reader.js` and `assets/reader.css` support both the comic and the Applications tour.
+- **Links to the live demo.** `demo.moqui.org` and `demo-shop.moqui.org` run MR Moqui and reset each night, so a
+  link may name only a record of the demo data (`BOSS_WH_SO_SHIP`), never one made there. Each **See it live** link on the
+  Applications page goes under its picture. After changing one, change `check.py` in mr-moqui's
+  `runtime/conf/demo-server/` too, which checks every screen linked here. The Moqui Java guides still name screens of the
+  Java demo that server once ran.
 - Refresh `xsd/mr-*.xsd` from the framework's `runtime/components/base/framework/xsd/`.
   Leave Java schemas in place. Update the binary figures on the homepage and /get/ together
   when the corresponding build measurements change. The download sizes on /get/ come from

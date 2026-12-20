@@ -6,11 +6,11 @@
   <title>Applications · MR Moqui</title>
   <meta name="description" content="Tour MR Moqui at Ziziwork Industries. Follow an order through Comms, CalcGrid, IronStone BOSS, Marble ERP and the public side of the business in IronStone PASS.">
   <link rel="icon" href="/favicon.ico">
-  <link rel="stylesheet" href="/assets/site.css?v=public">
-  <link rel="stylesheet" href="/applications/tour.css?v=order">
+  <link rel="stylesheet" href="/assets/site.css?v=demo">
+  <link rel="stylesheet" href="/applications/tour.css?v=demo">
   <link rel="stylesheet" href="/assets/reader.css">
   <script src="/assets/reader.js" defer></script>
-  <script src="/assets/site.js?v=directory" defer></script>
+  <script src="/assets/site.js?v=demo" defer></script>
   <script src="/applications/tour.js?v=order" defer></script>
 </head>
 <body id="top">
@@ -21,6 +21,7 @@
       <p class="label"><i></i> Applications / Guided tour</p>
       <h1>A day at <br><em>Ziziwork.</em></h1>
       <p>Grab a visitor’s badge. We’ll follow Bob’s shipping question from the inbox to the loading dock, then stop by the <a href="#workshop">software workshop</a> on the way out.</p>
+      <p>Rather look around yourself? Choose <b>See it live</b> under a picture and sign in with <b>Test Login</b>. The <a href="https://demo.moqui.org/">live demo</a> has sample records of its own and starts fresh every night.</p>
       <p>Looking for Android downloads? <a href="/apps/">Browse phone apps →</a></p>
     </div>
     <nav class="guides" aria-label="Jump to a department">
@@ -71,11 +72,13 @@
             <h3>Pick up the thread</h3>
             <p>Open Bob’s email in Comms. The whole conversation is here, from the original quantities to John’s reply confirming prices. Now for a word with the crew at Dock 2.</p>
             <a href="/assets/screens/comms-inbox.png"><img width="1440" height="810" src="/assets/screens/comms-inbox.png" alt="Comms inbox with Bob’s quarterly order and his question about the 15th"></a>
+            <p class="live"><a href="https://demo.moqui.org/qapps/Comms/Inbox">See it live ↗</a></p>
           </li>
           <li>
             <h3>Find Bob in B4</h3>
             <p>Dispatch shares a CalcGrid sheet for Dock 2. In row 4, Bob is the contact for order <b>55401</b>. One Picker Bot 2000, one packed, zero left to pack. Ready is good. Shipped would be better.</p>
             <a href="/assets/screens/calcgrid-together.png"><img loading="lazy" width="1440" height="810" src="/assets/screens/calcgrid-together.png" alt="CalcGrid dispatch sheet with Bob selected in cell B4 and the Picker Bot row at 100% ready"></a>
+            <p class="live"><a href="https://demo.moqui.org/qapps/Insights/CalcGrid">See it live ↗</a></p>
           </li>
         </ol>
       </div>
@@ -94,6 +97,7 @@
             <h3>Check today’s calls</h3>
             <p>Commons puts calls, meetings and tasks on today’s schedule. We already owe Bob a call about who can see the shared calendar. Might as well cover the shipment in the same call.</p>
             <a href="/assets/screens/commons-home.png"><img loading="lazy" width="1440" height="810" src="/assets/screens/commons-home.png" alt="Commons home with today’s tasks, meetings and a call to Bob Acme"></a>
+            <p class="live"><a href="https://demo.moqui.org/qapps/Commons/Home">See it live ↗</a></p>
           </li>
           <li id="assist">
             <h3>Ask Pip to pencil it in</h3>
@@ -109,26 +113,31 @@
             <h3>Change hats</h3>
             <p>About that ship date. Open the app list and head for Sales. The same menu takes you to Warehouse and Accounting. In a bigger office, each team starts in its own app.</p>
             <a href="/assets/screens/app-list.png"><img loading="lazy" width="1440" height="810" src="/assets/screens/app-list.png" alt="BOSS app list with 16 apps grouped by department and other available applications below"></a>
+            <p class="live"><a href="https://demo.moqui.org/qapps/AppList">See it live ↗</a></p>
           </li>
           <li>
             <h3>Search the order queue</h3>
             <p>The queue separates orders waiting for approval, fulfillment and invoicing. Look for <b>55401</b> under Recent. Joe Q Public is the customer on the order. Bob is our dispatch contact.</p>
             <a href="/assets/screens/boss-orders.png"><img loading="lazy" width="1440" height="810" src="/assets/screens/boss-orders.png" alt="Sales order queue showing Joe Q Public’s completed order 55401"></a>
+            <p class="live"><a href="https://demo.moqui.org/qapps/Sales/Orders">See it live ↗</a></p>
           </li>
           <li>
             <h3>Get a shipment number</h3>
             <p>There’s the Picker Bot. Under Fulfillment, shipment <b>55401</b> says <b>Shipped</b>. The order also links to an invoice. Accounting can pick up the trail right here.</p>
             <a href="/assets/screens/boss-order.png"><img loading="lazy" width="1440" height="810" src="/assets/screens/boss-order.png" alt="Order 55401 with the Picker Bot, paid invoice and shipped fulfillment record"></a>
+            <p class="live"><a href="https://demo.moqui.org/qapps/Sales/Orders/OrderDetail?orderId=BOSS_WH_SO_SHIP">See it live ↗</a></p>
           </li>
           <li>
             <h3>Balance the invoice</h3>
             <p>Invoice 55401 shows $9,000 billed and $9,000 applied. The unpaid balance is zero. Save the follow-up call for someone who still owes us money.</p>
             <a href="/assets/screens/boss-invoice.png"><img loading="lazy" width="1440" height="810" src="/assets/screens/boss-invoice.png" alt="BOSS Accounting showing invoice 55401 with a zero unpaid balance"></a>
+            <p class="live"><a href="https://demo.moqui.org/qapps/Accounting/Receivables/InvoiceDetail?invoiceId=BOSS_ACCT_INVOICE">See it live ↗</a></p>
           </li>
           <li>
             <h3>Check the next item</h3>
             <p>Before we leave, Warehouse has a question of its own. Asset <b>55400</b> is a different product. There are 297 on the shelf, but Sales can only promise 87. Where did the other 210 go?</p>
             <a href="/assets/screens/boss-asset.png"><img loading="lazy" width="1440" height="810" src="/assets/screens/boss-asset.png" alt="Warehouse ledger for Demo Product One-One with 297 on hand and 87 available to promise"></a>
+            <p class="live"><a href="https://demo.moqui.org/qapps/Warehouse/Inventory/Assets">See it live ↗</a></p>
           </li>
         </ol>
       </div>
@@ -158,31 +167,37 @@
             <h3>Trace shipment 55401</h3>
             <p>Read the status history from top to bottom. Picked, packed and shipped on December 13. Call Bob back. The Picker Bot beat the deadline by two days.</p>
             <a href="/assets/screens/marble-shipment.png"><img loading="lazy" width="1440" height="810" src="/assets/screens/marble-shipment.png" alt="Marble shipment history showing the Picker Bot shipped on December 13"></a>
+            <p class="live"><a href="https://demo.moqui.org/qapps/marble/Shipment/ShipmentDetail?shipmentId=BOSS_WH_SHIP_OUT">See it live ↗</a></p>
           </li>
           <li>
             <h3>Compare invoice 55401</h3>
             <p>Here’s that same $9,000 invoice in green. The order, shipment, payment status and line item fit on one screen. The PDF is a keystroke away.</p>
             <a href="/assets/screens/marble-invoice.png"><img loading="lazy" width="1440" height="810" src="/assets/screens/marble-invoice.png" alt="Marble invoice 55401 showing Payment Received and links to its order and shipment"></a>
+            <p class="live"><a href="https://demo.moqui.org/qapps/marble/Accounting/Invoice/EditInvoice?invoiceId=BOSS_ACCT_INVOICE">See it live ↗</a></p>
           </li>
           <li>
             <h3>Account for the missing 210</h3>
             <p>Read asset 55400 from the bottom up. A receipt brought in 400. Shipments reduced stock to 297. Reservations set aside another 210 for orders, leaving 87 to sell. All present and accounted for.</p>
             <a href="/assets/screens/marble-stock.png"><img loading="lazy" width="1440" height="810" src="/assets/screens/marble-stock.png" alt="Asset 55400 history with separate changes in quantity on hand and available to promise"></a>
+            <p class="live"><a href="https://demo.moqui.org/qapps/marble/Asset/Asset/FindAsset">See it live ↗</a></p>
           </li>
           <li>
             <h3>Cross over to Purchasing</h3>
             <p>Who supplied the stock? The dashboard groups work by customers, internal operations and suppliers. Recent records include the asset we just checked and the payment to Ziddleman &amp; Sons.</p>
             <a href="/assets/screens/marble-dashboard.png"><img loading="lazy" width="1440" height="810" src="/assets/screens/marble-dashboard.png" alt="Marble dashboard with recent records above customer, internal and supplier activities"></a>
+            <p class="live"><a href="https://demo.moqui.org/qapps/marble/dashboard">See it live ↗</a></p>
           </li>
           <li>
             <h3>Find a purchase order</h3>
             <p>Sales and purchase orders share one search. Choose <b>PO to bill</b> to find purchases awaiting a bill, or enter the order number when you already know it.</p>
             <a href="/assets/screens/marble-orders.png"><img loading="lazy" width="1440" height="810" src="/assets/screens/marble-orders.png" alt="Marble order search with sales and purchase queues, filters and keyboard actions"></a>
+            <p class="live"><a href="https://demo.moqui.org/qapps/marble/Order/FindOrder">See it live ↗</a></p>
           </li>
           <li>
             <h3>Follow the money out</h3>
             <p>Payment 55400 went to Ziddleman &amp; Sons. All $24,000 went toward the supplier’s bill. The order and invoice links sit beside the amount, ready for the next question.</p>
             <a href="/assets/screens/marble-payment.png"><img loading="lazy" width="1440" height="810" src="/assets/screens/marble-payment.png" alt="Supplier payment 55400 with $24,000 applied and nothing left unapplied"></a>
+            <p class="live"><a href="https://demo.moqui.org/qapps/marble/Accounting/Payment/EditPayment?paymentId=BOSS_ACCT_PAY_VALIDATED">See it live ↗</a></p>
           </li>
         </ol>
       </div>
@@ -201,11 +216,13 @@
             <h3>Browse the catalog</h3>
             <p>Staff manage the catalog in BOSS Commerce. Customers see prices and availability in PASS Shop. The Pneumatic Memo Express sends a memo in seconds. Replies require the Return Tube Kit.</p>
             <a href="/assets/screens/shop-catalog.png"><img loading="lazy" width="1280" height="800" src="/assets/screens/shop-catalog.png" alt="Ziziwork’s office supplies catalog with the Memo Express, return tube, capsules and air filter"></a>
+            <p class="live"><a href="https://demo-shop.moqui.org/categories/ZIZI_OFFICE/office-supplies">See it live ↗</a></p>
           </li>
           <li>
             <h3>Order a Memo Express</h3>
             <p><b>In stock.</b> One brass terminal, one capsule and twelve feet of tubing for $129.95. Choose a quantity, add it to the cart and check out. Come back to track the order or pay the invoice.</p>
             <a href="/assets/screens/shop-product.png"><img loading="lazy" width="1280" height="800" src="/assets/screens/shop-product.png" alt="Pneumatic Memo Express in stock at $129.95 with quantity and Add to cart controls"></a>
+            <p class="live"><a href="https://demo-shop.moqui.org/products/ZIZI_MX76/pneumatic-memo-express">See it live ↗</a></p>
           </li>
         </ol>
         <div class="portals">
@@ -228,6 +245,7 @@
             <h3>Make time for the request</h3>
             <p>BOSS Projects shows the support queue, work in progress and reviews waiting. Give the change an owner, plan the work and log the time it takes.</p>
             <a href="/assets/screens/projects-home.png"><img loading="lazy" width="1280" height="800" src="/assets/screens/projects-home.png" alt="Projects home with a running support timer, upcoming work and reviews"></a>
+            <p class="live"><a href="https://demo.moqui.org/qapps/Projects/Home">See it live ↗</a></p>
           </li>
           <li>
             <h3>Open the code</h3>

@@ -28,6 +28,7 @@ header.innerHTML = `
       <nav class="utilities" aria-label="Community and editions">
         <a href="https://github.com/moqui/mr-moqui">Source ↗</a>
         <a href="https://forum.moqui.org/">Forum ↗</a>
+        <a href="https://demo.moqui.org/">Demo ↗</a>
         <a href="/java/">Moqui Java ↗</a>
       </nav>
       <nav aria-label="Main">${links}</nav>
@@ -58,6 +59,7 @@ document.querySelector('footer').innerHTML = `
       <h2>Resources</h2>
       <a href="/docs/">Documentation</a>
       <a href="/apps/">Phone apps</a>
+      <a href="https://demo.moqui.org/">Live demo ↗</a>
       <a href="/get/#shop">Local Shop demo</a>
       <a href="/technology/#repos">Repositories</a>
       <a href="/open-source/#notices">Third-party credits</a>
