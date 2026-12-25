@@ -748,8 +748,8 @@ figcaption {
   list-style: none;
 }
 .steps li:nth-child(1) { --stock: #afdeda; }
-.steps li:nth-child(2) { --stock: #ffda83; }
-.steps li:nth-child(3) { --stock: #ffc09a; }
+.steps li:nth-child(2) { --stock: #ffda83; --speaker: 64%; }
+.steps li:nth-child(3) { --stock: #ffc09a; --speaker: 50%; }
 .steps li:nth-child(4) { --stock: #b8deed; }
 .panel {
   position: relative;
@@ -785,7 +785,7 @@ figcaption {
   content: '';
   position: absolute;
   bottom: -0.5em;
-  left: 26%;
+  left: var(--speaker, 26%);
   width: 0.8em;
   height: 0.8em;
   transform: skewX(-18deg) rotate(45deg);

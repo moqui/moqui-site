@@ -23,11 +23,15 @@ a stockroom and a shipping dock. The equipment is spectacularly overqualified.
 Borrow the confidence and explanatory drawings of IBM and UNIVAC sales literature, the optimism
 and improbable instrumentation of early Star Trek, and the deadpan delivery, contraptions and
 physical comedy of vintage Batman television and cartoons. Keep the characters, gadgets, symbols
-and surroundings original. The people in this office take their jobs very seriously.
+and surroundings original. The machines in this office take their jobs very seriously.
+
+Keep people offscreen throughout the website. Names like Bob Acme belong in the stories
+and real application records. Let the equipment do the acting. Give a gadget an expression
+when it has a line to deliver, or let the machinery tell the joke on its own.
 
 ### The opening illustration
 
-Keep the wall of 1970s cabinets and the operator in the opening illustration. The new
+Keep the wall of 1970s cabinets and the oversized start button in the opening illustration. The new
 control panel is a tiny modern phone in a bolted cradle. It should look as official as
 a facilities upgrade can look when the entire office runs on one orange cord.
 
@@ -37,7 +41,7 @@ a facilities upgrade can look when the entire office runs on one orange cord.
    paper around the loop so visitors can trace it even at phone width.
 3. Use a short SVG pulse over the still artwork to light up the office. Leave the
    illustration still when the visitor prefers reduced motion.
-4. Label the phone *Central computing facility*. Link the illustration to the platform
+4. Label the phone *Compute module upgrade*. Link the illustration to the platform
    and measurements on Get MR Moqui.
 
 The phone is a visual joke about scale. Describe supported server platforms and the Android client
@@ -58,7 +62,7 @@ actually runs it.
 ### Motion and comic timing
 
 Use a short cause and effect. Press **Print** on an example invoice, watch the printer engage, then
-see a concertina of paper unfold over MR Marble's shoes. He is already reading the terminal.
+see a concertina of paper bury MR Marble’s keyboard. The keys keep clacking.
 For the warehouse, a spring-loaded arm can deliver a surprisingly small box with a single *KA-CHUNK*.
 Save the big visual punch lines for deliberate interactions. Leave enough stillness to read.
 
@@ -75,17 +79,16 @@ Use ordinary business language for navigation, prices, installation, permissions
 
 | Character | Job and running joke |
 | --- | --- |
-| MR BOSS | General manager of the Business OS Suite. Sixteen departments' worth of telephones on one desk. |
-| MR Moqui | Switchboard engineer connecting people, spreadsheets and software. “Bob’s on line two. And in cell B4.” |
-| MR PASS | Public representative of the Public Application Software Suite. The same impeccable service at the shop counter, forum and supplier window. |
-| MR Marble | Veteran ERP operator. “I was finished while you were looking for the mouse.” Show him at a terminal beside a colleague using BOSS on the same record. |
+| MR BOSS | One rotary phone running sixteen departments. Both receivers are always busy. |
+| MR Moqui | A switchboard with a headset, connecting people, spreadsheets and software. “Bob’s on line two. And in cell B4.” |
+| MR PASS | A typewriter presenting a parcel on a silver tray. “Shall I gift-wrap the invoice, too?” |
+| MR Marble | A terminal that types its own keys loose. “I was finished while you were looking for the mouse.” |
 | Mantle | Draw the shared business data and services as the physical foundation beneath the office. An inspection hatch reveals what the applications share. |
 | MR L10N | Mr Lion changes the signs, forms and labels. Show the same sample in selected global languages as packs become available. Spanish and Simplified Chinese are the first technical examples. More locales are planned before 0.1.0, including for users in Europe, the Middle East and India. |
 
 Use *Modern Rust Multi-Organizational Query-User Interface* once, as a knowingly retrospective
 expansion of MR Moqui. The small print can read *Everything between the query and the user.*
-Leave Mantle and Marble alone. Save the disappointed wizard assigned to RPG report generation
-for a technical page.
+Leave Mantle and Marble alone.
 
 Draw the history as a service record starting in 2001 with The Open for Business Project
 at ofbiz.org, now Apache OFBiz. Carry the record through Moqui Java and MR Moqui. Give the
