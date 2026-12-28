@@ -14,14 +14,14 @@ contrasting colors for the dark panel.
   PostgreSQL, OpenSearch, Vue, Chart.js, Mermaid, React, TypeScript, Oxc, esbuild,
   OpenLayers, FFmpeg and OpenTelemetry.
 - [Simple Icons](https://github.com/simple-icons/simple-icons), @iconify-json/simple-icons
-  1.2.107 (CC0). MySQL, SQLite, Apache Parquet, Rust, Tokio, Quasar, Font Awesome,
+  1.2.107 (CC0). MySQL, SQLite, Rust, Tokio, Quasar, Font Awesome,
   Excalidraw, ProseMirror and CodeMirror.
 
 ## Project sources
 
 - [IronCalc](https://github.com/moqui/IronCalc/blob/3a593862f7b9005ad8859aa6d6d47ccda2d80e69/assets/icon/ironcalc_icon.svg),
   [str0m](https://github.com/algesten/str0m/tree/main/logo) (crate 0.25.0) and
-  [Tokio XMPP](https://crates.io/crates/tokio-xmpp) (crate 6.0.0) include these SVGs in their sources.
+  [xmpp-rs](https://crates.io/crates/tokio-xmpp) (crate 6.0.0) include these SVGs in their sources.
 - GitHub organization marks from [hyperium](https://github.com/hyperium),
   [markedjs](https://github.com/markedjs), [GitoxideLabs](https://github.com/GitoxideLabs),
   [image-rs](https://github.com/image-rs), [rayon-rs](https://github.com/rayon-rs),
@@ -33,9 +33,9 @@ contrasting colors for the dark panel.
   use their repository artwork.
 - Project site icons from [Tabulator](https://tabulator.info/), [SortableJS](https://sortablejs.github.io/Sortable/),
   [Floating UI](https://floating-ui.com/), [Chromium](https://www.chromium.org/),
-  [PDF.js](https://mozilla.github.io/pdf.js/), [QZ Tray](https://qz.io/), [Yjs](https://yjs.dev/),
+  [PDF.js](https://mozilla.github.io/pdf.js/), [Yjs](https://yjs.dev/),
   [xterm.js](https://xtermjs.org/), [Highlight.js](https://highlightjs.org/),
   [Protomaps](https://protomaps.com/), [GeoTIFF.js](https://geotiffjs.github.io/),
-  [Lettre](https://lettre.rs/), [Hickory DNS](https://hickory-dns.org/) and [Burn](https://burn.dev/).
+  [Lettre](https://lettre.rs/) and [Hickory DNS](https://hickory-dns.org/).
 
 Project names and marks belong to their respective owners.

@@ -6,9 +6,14 @@
   <title>Get MR Moqui · Development preview</title>
   <meta name="description" content="Build MR Moqui from source, sign in to a local demo, try the Shop and explore the desktop and Android apps. Includes build requirements and server measurements.">
   <link rel="icon" href="/favicon.ico">
-  <link rel="stylesheet" href="/assets/site.css?v=demo">
-  <link rel="stylesheet" href="/get/setup.css?v=demo">
-  <script src="/assets/site.js?v=demo" defer></script>
+  <link rel="alternate" hreflang="en" href="https://moqui.org/get/?lang=en">
+  <link rel="alternate" hreflang="es" href="https://moqui.org/get/?lang=es">
+  <link rel="alternate" hreflang="zh-Hans" href="https://moqui.org/get/?lang=zh">
+  <link rel="alternate" hreflang="x-default" href="https://moqui.org/get/">
+  <script src="/assets/l10n.js" data-l10n="get"></script>
+  <link rel="stylesheet" href="/assets/site.css?v=l10n">
+  <link rel="stylesheet" href="/get/setup.css?v=l10n">
+  <script src="/assets/site.js?v=l10n" defer></script>
   <script src="/get/setup.js" defer></script>
 </head>
 <body>
@@ -125,7 +130,7 @@
         <li>
           <div>
             <h3>Build and load.</h3>
-            <p>Run as a regular user. This fetches Marble ERP, BOSS, PASS and Mantle, builds the Maximal server with embedded PostgreSQL, then loads the demo records.</p>
+            <p>Run as a regular user. This fetches Marble ERP, BOSS, PASS, HOME, THREE and Mantle, builds the Maximal server with embedded PostgreSQL, then loads the demo records.</p>
           </div>
           <div class="console">
             <pre><code>git clone https://github.com/moqui/mr-moqui.git
@@ -258,7 +263,7 @@ cd mr-moqui
       <div>
         <h3>Release desk</h3>
         <p>0.1.0 is still in development. We’ll post the release downloads, final sizes and checksums here when they’re ready.</p>
-        <a href="/project/#status">Project status →</a> · <a href="https://github.com/moqui/mr-moqui/blob/master/ReleaseNotes.md">Release notes ↗</a>
+        <span><a href="/project/#status">Project status →</a> · <a href="https://github.com/moqui/mr-moqui/blob/master/ReleaseNotes.md">Release notes ↗</a></span>
       </div>
     </div>
   </section>

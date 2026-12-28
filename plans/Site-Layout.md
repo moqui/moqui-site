@@ -15,7 +15,7 @@ them easy to find on mobile. Show the current edition clearly on both sites.
 | Section | Landing page and routes into the material |
 | --- | --- |
 | [Home](#homepage) · `/` | The whole office, its remarkably small package, the open source projects behind it and one order through the system. |
-| Applications · `/applications/` | Start by job. Link to BOSS and its 16 apps, PASS and its public services, Marble ERP, language packs and the Shop demo. Include a short “Coming soon” area for HOME and THREE. |
+| Applications · `/applications/` | Start by job. Link to BOSS and its 16 apps, PASS and its public services, Marble ERP, language packs and the Shop demo. Include THREE and HOME, marked as in development, and the drafting board of HOME’s planned apps. |
 | Technology · `/technology/` | System diagram, framework, Mantle, Rust and JavaScript, screens and clients, development tools, AI and approvals, security, deployment and integrations. |
 | Open Source · `/open-source/` | Explore projects by capability, package and role. Show upstream links, license notices, ports, forks, contributions and the complete inventory for a selected release. |
 | Documentation · `/docs/` | Start locally, use the apps, develop, operate, migrate from Java, browse references and search. Link each guide to its source and distinguish user guides from design history. |
@@ -51,7 +51,7 @@ Let the opening of the thank-you spread peek into view on larger screens.
 
 ### 2. WOW! Thank you, open source!
 
-Give all **100 featured projects** space on the homepage in a typeset illustrated parts inventory.
+Give all **featured projects** (105 in December 2026) space on the homepage in a typeset illustrated parts inventory.
 Group them by what they help people do. Show the names directly, with selected logos and a few
 larger drawings. Let the list wrap into compact columns on a phone. Include a jump to the office
 tour so reading the entire list is optional.
@@ -89,13 +89,14 @@ screen in view. Open a hatch to see Mantle. Link to Mr Lion in the Applications 
 he paints signs for invoice 55401 in English, Spanish and Simplified Chinese.
 
 Keep the homepage announcements short. End the Applications tour with the drafting board
-at `/applications/#plans`. Give each drawing a **Coming soon** stamp and a direct link to its plan.
+at `/applications/#plans`. It holds HOME’s planned apps, each with a direct link to its design.
 
-- **IronStone HOME — Coming soon.** Household applications built around everyday life at home.
-- **IronStone THREE — Coming soon.** A 3D way to explore business applications.
+- **IronStone THREE** has its own chapter and place in the lineup: racks, packing plans and product sizes in 3D,
+  and the town of Millrace. Its characters do not talk yet, so do not suggest that they do.
+- **IronStone HOME** has its own chapter and place in the lineup. Household is its one working app. *Home & Auto*
+  means a house and its vehicles, not smart-home control.
 
-Both ship as plans only. Link directly to each design. Repeat this treatment wherever
-either appears, including a release contents list.
+Mark both **In development · coming in 0.1.0**. Link to the live demo once the public demo runs them.
 
 ### 4. Follow an order through Biziwork Industries
 
@@ -125,6 +126,9 @@ Follow the order's conversation, attachments, appointment and invoice back to th
 Let visitors trace where files, calendars, communication, code hosting and AI can run. Show which
 services need an outside connection, such as a telephone carrier, and where people can choose
 local or hosted options. Leave the phone's one cord in the picture.
+
+Give each of the four switches a cord color. Turning one on pulls the cords of its color out of a box outside
+and coils them in the cabinet. With all four in, the door closes and only the internet and phone lines remain.
 
 Link to a first-person account of the tools the author has actually replaced. Include concrete
 examples, tradeoffs and remaining dependencies. Keep the comparison current as the project evolves.

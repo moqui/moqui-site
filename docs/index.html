@@ -13,9 +13,14 @@
   <meta name="description" content="Search MR Moqui manuals and screen help. Try a local build, use the business apps, develop a component, run a server or move from Moqui Java.">
   <title>Documentation · MR Moqui</title>
   <link rel="icon" href="/favicon.ico">
-  <link rel="stylesheet" href="/assets/site.css?v=demo">
+  <link rel="alternate" hreflang="en" href="https://moqui.org/docs/?lang=en">
+  <link rel="alternate" hreflang="es" href="https://moqui.org/docs/?lang=es">
+  <link rel="alternate" hreflang="zh-Hans" href="https://moqui.org/docs/?lang=zh">
+  <link rel="alternate" hreflang="x-default" href="https://moqui.org/docs/">
+  <script src="/assets/l10n.js" data-l10n="docs"></script>
+  <link rel="stylesheet" href="/assets/site.css?v=l10n">
   <link rel="stylesheet" href="/docs/desk.css">
-  <script src="/assets/site.js?v=demo" defer></script>
+  <script src="/assets/site.js?v=l10n" defer></script>
   <script src="/docs/desk.js" defer></script>
 </head>
 <body>
@@ -31,12 +36,13 @@
           <input type="search" name="q" aria-label="Search MR Moqui documentation" placeholder="Title or heading…" autocomplete="off">
           <button type="submit">Search</button>
         </div>
+        <p class="translated">The documents and their titles are in English, so search with English words.</p>
         <div class="suggestions">
           <button type="button" id="all">Browse all</button>
           <span>Try</span>
-          <button type="button">Packing</button>
-          <button type="button">CalcGrid</button>
-          <button type="button">ec.entity</button>
+          <button type="button" data-q="Packing">Packing</button>
+          <button type="button" translate="no">CalcGrid</button>
+          <button type="button" translate="no">ec.entity</button>
         </div>
       </form>
       <p id="fallback"><a href="https://github.com/moqui/mr-moqui/tree/master/docs">Open the framework guide index ↗</a></p>
@@ -157,7 +163,7 @@
         <a href="https://github.com/moqui/mr-pass/blob/master/docs/Deployment.md">PASS with BOSS</a>
       </div>
       <div>
-        <h3>Operations</h3>
+        <h3 data-l10n-ctx="servers">Operations</h3>
         <a href="https://github.com/moqui/mr-moqui/blob/master/docs/tools/Monitoring.md">Monitoring &amp; reports</a>
         <a href="https://github.com/moqui/mr-moqui/blob/master/docs/Run-Deploy.md#backups">Backups</a>
         <a href="https://github.com/moqui/mr-moqui/blob/master/docs/Run-Deploy.md#a-restore-drill">Practice a restore</a>
@@ -208,6 +214,8 @@
         <a href="https://github.com/moqui/mr-pass/blob/master/docs/README.md">IronStone PASS</a>
         <a href="https://github.com/moqui/mr-mantle/blob/master/docs/README.md">MR Mantle</a>
         <a href="https://github.com/moqui/mr-marble/blob/master/docs/README.md">MR Marble</a>
+        <a href="https://github.com/moqui/mr-three#readme">IronStone THREE</a>
+        <a href="https://github.com/moqui/mr-home#readme">IronStone HOME</a>
         <a href="https://github.com/moqui/mr-l10n/blob/master/docs/README.md">MR L10n</a>
       </div>
       <details>

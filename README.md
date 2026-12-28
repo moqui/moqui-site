@@ -11,11 +11,19 @@ The Moqui Java site lives under /java/ and uses its own theme, navigation and cd
   The filing cabinet on `404.html` links to both editions. The Java viewer lives in a template
   on that page so only wiki requests load its scripts and styles. When updating the viewer’s
   CDN pins, keep the template and `java/docs/index.html` in sync.
-- The 100 project links in `index.html` work without scripts. `assets/home.js` adds filtering,
+- The project links in `index.html` work without scripts. `assets/home.js` adds filtering,
   project details, screenshot selection and an order walkthrough. Set `data-license` on every
   project. Use the upstream URL as the link, `data-fork` for the Moqui fork and `data-crate`
   for Rust names that differ from the label. Run `python3 open-source/inventory.py ../mr-moqui`
-  to update the Open Source index after editing the credits or changing the dependency snapshot.
+  to update the Open Source index after editing the credits or changing the dependency snapshot. Change the number
+  of projects in the homepage text when you add or remove one.
+- **Languages.** English stays in the HTML and is the key of each translation. `assets/l10n.js` picks the language from
+  `?lang=`, then the visitor’s last choice, then the browser, and loads `assets/l10n/{es,zh}/*.js`. A message without a
+  translation shows as English. A sentence with links in it is one message with tags, `See <a>the guide</a>.`, and a
+  second link is `<a2>`. Scripts pass their text through `t()` and `tn()`. Mark names with `translate="no"`.
+  Run `python3 assets/l10n/check.py` after changing any text, and `--missing es` for what to translate. Text that is the
+  same in both languages goes in `unchanged.txt`. Follow the voice and terms of mr-l10n’s `docs/Voice.md`.
+  To add a language, add it in `assets/l10n.js` and `check.py`, give it a folder, and add its `hreflang` link to each page.
 - `assets/screens/` contains real MR Moqui screens. The office tour uses a disposable demo
   with the Mantle order-to-cash fixtures. Capture MR Moqui in Lab dark, BOSS in Warm light
   and Marble in Green Screen (Phosphor dark). The CalcGrid example uses a sample dispatch
@@ -24,6 +32,9 @@ The Moqui Java site lives under /java/ and uses its own theme, navigation and cd
   `assist-drawer.png`, use 1024 × 720 with a 468 px drawer. The drawer uses a scripted
   conversation snapshot in the real client. Pip proposes adding order 55401 to
   the title and a note to check the ship date. Leave the proposal pending.
+  For MR THREE, use the demo data in the default light theme at 1440 × 810. Save the town, barn and map as WebP.
+  For MR HOME, make the invented Rivera household through the Household screens and capture Ana’s view in Warm
+  light at 1152 × 648, and Lucia’s invitation at 390 × 844. Never show a link or code that still works.
   Keep order and invoice 55401 and stock record 55400 consistent
   across the two ERP views. Capture PASS at 1280 × 800 with the Biziwork Shop in light mode
   and Smithy in dark mode. Use the Office supplies category and the stocked Pneumatic Memo
@@ -39,6 +50,8 @@ The Moqui Java site lives under /java/ and uses its own theme, navigation and cd
   shipment, Marble order and both sides of the invoice. Check IDs and amounts against the
   captions, alt text and Mantle diagram. The site never contacts the demo server.
   `assets/reader.js` and `assets/reader.css` support both the comic and the Applications tour.
+- The cords in the switchboard are an inline SVG in `index.html`. `assets/home.js` sets a class on each color as its
+  switch turns, and the style sheet moves the cords.
 - **Links to the live demo.** `demo.moqui.org`, `demo-shop.moqui.org` and `demo-community.moqui.org` run MR Moqui
   and reset each night, so a link may name only a record of the demo data (`BOSS_WH_SO_SHIP`), never one made there.
   Each **See it live** link on the
@@ -51,7 +64,7 @@ The Moqui Java site lives under /java/ and uses its own theme, navigation and cd
   `./moq release-archives` in mr-moqui (add `--untagged` for a test build).
 - Refresh Docs search with `python3 docs/catalog.py ../mr-moqui` after changes to the manuals.
   The script indexes Markdown titles and headings from the framework, Basic Comms, the HEMP
-  introduction and the BOSS, Mantle, Marble, PASS and L10n checkouts under `runtime/components/addon/`.
+  introduction and the BOSS, Mantle, Marble, PASS, HOME, THREE and L10n checkouts under `runtime/components/addon/`.
   Refresh phone guides separately with `python3 docs/catalog.py --apps ..`. Pass the folder containing
   mr-code, mr-finance, mr-phone, mr-map and mr-keyboard. Only docs/Android.md from each
   checkout enters search. Each command preserves the other group of entries.

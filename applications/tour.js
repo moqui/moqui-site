@@ -26,7 +26,7 @@ function selectStep(story, step) {
   image.src = step.link.href;
   image.alt = step.image.alt;
   story.monitor.querySelector('.title').textContent = step.title;
-  story.monitor.setAttribute('aria-label', 'Enlarge screenshot: ' + step.title);
+  story.monitor.setAttribute('aria-label', t('Enlarge screenshot: {title}', { title: step.title }));
   story.monitor.setAttribute('aria-description', step.image.alt);
 }
 
@@ -66,7 +66,8 @@ function setLayout() {
     const monitor = document.createElement('button');
     monitor.type = 'button';
     monitor.className = 'monitor';
-    monitor.innerHTML = '<span class="bar"><span class="title"></span><span>Enlarge ↗</span></span><img loading="lazy" alt="">';
+    monitor.innerHTML = '<span class="bar"><span class="title"></span><span></span></span><img loading="lazy" alt="">';
+    monitor.querySelector('.title + span').textContent = t('Enlarge ↗');
     monitor.onclick = () => showScreen(screens.indexOf(story.active));
     story.monitor = monitor;
     walk.append(monitor);

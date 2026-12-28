@@ -11,6 +11,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else HERE.parents[1] / "mr-moqui"
 HELPER = ROOT / "helpers/mr-gpl-helper"
+THREE = ROOT / "runtime/components/addon/mr-three"
 WEB = ROOT / "runtime/components/base/webroot"
 LIBS = WEB / "screen/webroot/libs"
 GITHUB = "https://github.com/moqui/"
@@ -24,14 +25,16 @@ def revision(path):
     return git("rev-parse", "HEAD")
 
 
-revisions = {"mr-moqui": revision(ROOT), "mr-gpl-helper": revision(HELPER)}
+repositories = {"mr-gpl-helper": HELPER, "mr-three": THREE, "mr-moqui": ROOT}
+revisions = {repo: revision(repositories[repo]) for repo in ("mr-moqui", "mr-gpl-helper", "mr-three")}
 sources = {}
 records = {}
 consumers = defaultdict(set)
 
 
 def source(title, path):
-    repo, base = ("mr-gpl-helper", HELPER) if path.is_relative_to(HELPER) else ("mr-moqui", ROOT)
+    # The framework comes last. The other checkouts are inside its folder.
+    repo, base = next(item for item in repositories.items() if path.is_relative_to(item[1]))
     sources[title] = f"{GITHUB}{repo}/blob/{revisions[repo]}/{path.relative_to(base)}"
     return title
 
@@ -97,8 +100,9 @@ for table in [manifest, *manifest.get("target", {}).values()]:
             if "path" not in spec:
                 add("Rust", spec.get("package", name), spec["version"], scope, "Requirement")
 
-for title, folder in (("Web build", "libs"), ("Whiteboard", "whiteboard")):
-    lock = WEB / "build" / folder / "package-lock.json"
+for title, folder in (("Web build", WEB / "build/libs"), ("Whiteboard", WEB / "build/whiteboard"),
+                      ("THREE web build", THREE / "build/three"), ("THREE model build", THREE / "build/kits")):
+    lock = folder / "package-lock.json"
     scope = source(title, lock)
     packages = json.loads(lock.read_text())["packages"]
     direct = {f"node_modules/{name}" for group in ("dependencies", "devDependencies", "optionalDependencies")
@@ -108,22 +112,28 @@ for title, folder in (("Web build", "libs"), ("Whiteboard", "whiteboard")):
             name = item.get("name") or path.split("node_modules/")[-1]
             add("npm", name, item["version"], scope, "Direct" if path in direct else "Indirect", item.get("license"))
 
-manifest = LIBS / "MANIFEST.json"
-scope = source("Browser files", manifest)
-for item in json.loads(manifest.read_text())["libraries"]:
-    if item["id"] != "license-texts":
-        name = item["npm"].removesuffix("@" + item["version"])
-        add("Bundle", name, item["version"], scope, "Browser file", item["license"])
+for title, folder in (("Browser files", LIBS), ("THREE browser files", THREE / "screen/threestatic/libs")):
+    manifest = folder / "MANIFEST.json"
+    scope = source(title, manifest)
+    for item in json.loads(manifest.read_text())["libraries"]:
+        if item["id"] != "license-texts":
+            name = item["npm"].removesuffix("@" + item["version"])
+            add("Bundle", name, item["version"], scope, "Browser file", item["license"])
 
 env = tomllib.loads((ROOT / ".cargo/config.toml").read_text())["env"]
 scope = source("Server programs", ROOT / "docs/Build-Test.md")
 add("Program", "PostgreSQL", env["POSTGRESQL_VERSION"]["value"].lstrip("="), scope, "Embedded")
+add("Program", "pgvector", env["PGVECTOR_VERSION"]["value"], scope, "Embedded")
 add("Program", "OpenSearch", env["MOQUI_OPENSEARCH_VERSION"]["value"], scope, "Optional")
 add("Program", "MySQL", "External", scope, "Optional")
 add("Program", "Chromium", "Build specific", scope, "PDF output")
 ffmpeg = HELPER / "scripts/build-ffmpeg.sh"
 add("Program", "FFmpeg", re.search(r"^FFMPEG_VERSION=([\d.]+)", ffmpeg.read_text(), re.M)[1],
     source("Media build", ffmpeg), "Media")
+kits = THREE / "build/kits/sources.json"
+scope = source("THREE model packs", kits)
+for item in json.loads(kits.read_text())["sources"]:
+    add("Artwork", item["title"], item["version"], scope, "3D model", item["license"]["id"], upstream=item["page"])
 
 
 class Credits(HTMLParser):
@@ -169,19 +179,23 @@ class Credits(HTMLParser):
 # MySQL is an external program, and a browser bundle can include many licenses.
 aliases = {
     "PostgreSQL": "postgresql_embedded postgres-types postgres-protocol", "MySQL": "mysql",
-    "SQLite": "rusqlite libsqlite3-sys", "Apache Parquet": "parquet", "Tabulator": "tabulator-tables",
+    "SQLite": "rusqlite libsqlite3-sys", "Tabulator": "tabulator-tables",
     "SortableJS": "sortablejs", "Atkinson Hyperlegible": "@fontsource-variable/atkinson-hyperlegible-*",
     "Vue": "@vue/*", "Floating UI": "@floating-ui/*", "Font Awesome": "font-awesome", "Tom Select": "tom-select",
-    "PDF.js": "pdfjs-dist", "QZ Tray": "qz-tray", "Excalidraw": "@excalidraw/*",
+    "PDF.js": "pdfjs-dist", "Excalidraw": "@excalidraw/*",
     "Tiptap": "@tiptap/*", "ProseMirror": "prosemirror-*", "Drauu": "@drauu/core",
     "Perfect Freehand": "perfect-freehand", "CodeMirror": "@codemirror/* codemirror",
     "xterm.js": "@xterm/*", "Oxc": "oxc_*", "OpenLayers": "ol", "Protomaps": "@protomaps/*",
     "Proj4js": "proj4", "GeoTIFF.js": "geotiff", "Candle": "candle-*", "IronCalc": "ironcalc_base",
+    "xmpp-rs": "jid", "Three.js": "three", "KayKit": "kaykit*", "Natural Earth": "world-atlas", "Tauri": "tauri-*",
+    "Matrix Rust SDK": "@matrix-org/*", "Material Symbols": "@material-symbols/* material-icons",
+    "Noto Sans": "@fontsource-variable/noto-sans* @fontsource/noto-sans*",
     "Gitoxide": "gix-*", "OpenTelemetry": "opentelemetry-* opentelemetry_sdk",
 }
 credits = Credits()
 credits.feed((HERE.parent / "index.html").read_text())
-assert len(credits.items) == 100
+if len({item["name"] for item in credits.items}) != len(credits.items):
+    raise ValueError("A project is credited twice")
 packages = sorted(records.values(), key=lambda row: (row["name"].lower(), row["kind"], row["version"]))
 for project in credits.items:
     name = project["name"]
@@ -191,7 +205,7 @@ for project in credits.items:
         package = record["name"].lower()
         if any(package.startswith(x[:-1]) if x.endswith("*") else package == x for x in patterns):
             record["project"] = name
-    if name not in ("Rust", "Burn") and not any(r.get("project") == name for r in packages):
+    if name != "Rust" and not any(r.get("project") == name for r in packages):
         raise ValueError(f"Check project mapping: {name}")
 
 data = dict(revisions=revisions, sources=sources, projects=credits.items, packages=packages)

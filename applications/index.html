@@ -4,14 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Applications · MR Moqui</title>
-  <meta name="description" content="Tour MR Moqui at Biziwork Industries. Follow an order through Comms, CalcGrid, IronStone BOSS, Marble ERP and the public side of the business in IronStone PASS.">
+  <meta name="description" content="Tour MR Moqui at Biziwork Industries. Follow an order through Comms, CalcGrid, IronStone BOSS, Marble ERP and the public side of the business in IronStone PASS. See the warehouse in 3D with IronStone THREE, then go home with IronStone HOME.">
   <link rel="icon" href="/favicon.ico">
-  <link rel="stylesheet" href="/assets/site.css?v=demo">
-  <link rel="stylesheet" href="/applications/tour.css?v=demo">
+  <link rel="alternate" hreflang="en" href="https://moqui.org/applications/?lang=en">
+  <link rel="alternate" hreflang="es" href="https://moqui.org/applications/?lang=es">
+  <link rel="alternate" hreflang="zh-Hans" href="https://moqui.org/applications/?lang=zh">
+  <link rel="alternate" hreflang="x-default" href="https://moqui.org/applications/">
+  <script src="/assets/l10n.js" data-l10n="applications"></script>
+  <link rel="stylesheet" href="/assets/site.css?v=l10n">
+  <link rel="stylesheet" href="/applications/tour.css?v=l10n">
   <link rel="stylesheet" href="/assets/reader.css">
   <script src="/assets/reader.js" defer></script>
-  <script src="/assets/site.js?v=demo" defer></script>
-  <script src="/applications/tour.js?v=order" defer></script>
+  <script src="/assets/site.js?v=l10n" defer></script>
+  <script src="/applications/tour.js?v=l10n" defer></script>
 </head>
 <body id="top">
 <header><a href="/">MR Moqui</a> · <a href="/java/">Moqui Java</a></header>
@@ -20,8 +25,9 @@
     <div>
       <p class="label"><i></i> Applications / Guided tour</p>
       <h1>A day at <br><em>Biziwork.</em></h1>
-      <p>Grab a visitor’s badge. We’ll follow Bob’s shipping question from the inbox to the loading dock, then stop by the <a href="#workshop">software workshop</a> on the way out.</p>
-      <p>Rather look around yourself? Choose <b>See it live</b> under a picture and sign in with <b>Test Login</b>. The <a href="https://demo.moqui.org/">live demo</a> has sample records of its own and starts fresh every night.</p>
+      <p>Grab a visitor’s badge. We’ll follow Bob’s shipping question from the inbox to the loading dock, stop by the <a href="#workshop">software workshop</a>, take a walk through <a href="#three">a town made of apps</a> and still be <a href="#home">home</a> for dinner.</p>
+      <p>Rather look around yourself? Choose <b>See it live</b> where a picture has it and sign in with <b>Test Login</b>. The <a href="https://demo.moqui.org/">live demo</a> has sample records of its own and starts fresh every night.</p>
+      <p class="translated">The screens in these pictures are in English. The apps have language packs of their own.</p>
       <p>Looking for Android downloads? <a href="/apps/">Browse phone apps →</a></p>
     </div>
     <nav class="guides" aria-label="Jump to a department">
@@ -45,6 +51,16 @@
         <span class="nameplate">MR PASS</span>
         Shop ↓
       </a>
+      <a href="#three">
+        <img src="/assets/three.svg" width="560" height="560" alt="">
+        <span class="nameplate">MR THREE</span>
+        Town ↓
+      </a>
+      <a href="#home">
+        <img src="/assets/home.svg" width="560" height="560" alt="">
+        <span class="nameplate">MR HOME</span>
+        Household ↓
+      </a>
     </nav>
   </div>
 
@@ -55,8 +71,9 @@
       <a href="#marble">Marble</a>
       <a href="#pass">PASS</a>
       <a href="#workshop" aria-label="Software workshop"><span>Workshop</span><span>Dev</span></a>
+      <a href="#three">THREE</a>
+      <a href="#home">HOME</a>
       <a href="#languages" aria-label="Language packs / MR L10N"><span>Languages</span><span>L10N</span></a>
-      <a href="#plans">Plans</a>
       <a href="#top" aria-label="Back to top">↑<span> Top</span></a>
     </div>
   </nav>
@@ -219,7 +236,7 @@
             <p class="live"><a href="https://demo-shop.moqui.org/categories/ZIZI_OFFICE/office-supplies">See it live ↗</a></p>
           </li>
           <li>
-            <h3>Order a Memo Express</h3>
+            <h3 data-l10n-ctx="step">Order a Memo Express</h3>
             <p><b>In stock.</b> One brass terminal, one capsule and twelve feet of tubing for $129.95. Choose a quantity, add it to the cart and check out. Come back to track the order or pay the invoice.</p>
             <a href="/assets/screens/shop-product.png"><img loading="lazy" width="1280" height="800" src="/assets/screens/shop-product.png" alt="Pneumatic Memo Express in stock at $129.95 with quantity and Add to cart controls"></a>
             <p class="live"><a href="https://demo-shop.moqui.org/products/ZIZI_MX76/pneumatic-memo-express">See it live ↗</a></p>
@@ -227,7 +244,7 @@
         </ol>
         <div class="portals">
           <p>PASS also gives customers a place to accept quotes and open support cases. Suppliers can acknowledge purchase orders, and the community can talk in <a href="https://demo-community.moqui.org/forum">Forum ↗</a>.</p>
-          <a href="/get/#shop">Try Shop locally →</a> · <a href="/#order">Bob’s next order →</a>
+          <span><a href="/get/#shop">Try Shop locally →</a> · <a href="/#order">Bob’s next order →</a></span>
         </div>
       </div>
       <p class="handoff">We ship software, too. <a href="#workshop">Visit the workshop ↓</a></p>
@@ -267,12 +284,112 @@
         </ol>
       </div>
       <p class="handoff"><a href="https://github.com/moqui/mr-moqui/blob/master/docs/tools/Dev-AIDE.md">Dev AIDE guide ↗</a> · <a href="https://github.com/moqui/mr-pass#the-apps">Smithy and the PASS apps ↗</a></p>
+      <p class="handoff">One more way to look at a warehouse. <a href="#three">Visit MR THREE ↓</a></p>
+    </div>
+  </section>
+
+  <section id="three" class="chapter village" aria-labelledby="three-title">
+    <div class="wrap">
+      <p class="label">06 / IronStone THREE · Business in 3D</p>
+      <h2 id="three-title">“Will it fit in the box?”</h2>
+      <p class="intro-copy">Eight pieces, one carton and a customer waiting. MR THREE draws the answer. Then he’ll walk you through the whole business, one front door at a time.</p>
+      <p class="status"><strong class="stamp">In development</strong> Coming in 0.1.0 with its first parts built. Expect a few loose floorboards.</p>
+      <div class="walk">
+        <ol>
+          <li>
+            <h3>Pack it on paper first</h3>
+            <p>Warehouse finds a carton that holds everything left to pack, then shows where each piece goes. We’re on step 3 of 8, the cable kit, standing on end at the back right. The medium carton ends up 60% full.</p>
+            <a href="/assets/screens/three-packing.png"><img loading="lazy" width="1440" height="810" src="/assets/screens/three-packing.png" alt="Packing plan at step 3 of 8, with the cable kit standing beside two other boxes in an open carton"></a>
+          </li>
+          <li>
+            <h3>Find the trouble in the racks</h3>
+            <p>Switch the rack picture to <b>Holds</b> and the stock nobody may touch turns orange. The bays are drawn at a standard size, since nobody has measured ours yet. The picture says so.</p>
+            <a href="/assets/screens/three-racks.png"><img loading="lazy" width="1440" height="810" src="/assets/screens/three-racks.png" alt="Three aisles of warehouse racks in 3D with stock on hold striped in orange and a person for scale"></a>
+          </li>
+          <li>
+            <h3>Measure up a Memo Express</h3>
+            <p>A box 22 inches wide sounds manageable. Put it next to a chair. You can also compare a product with a person, a book, a cup or a coin.</p>
+            <a href="/assets/screens/three-product.png"><img loading="lazy" width="1440" height="810" src="/assets/screens/three-product.png" alt="The Memo Express shipping carton drawn to scale beside a chair"></a>
+          </li>
+          <li>
+            <h3>Come in by the front gate</h3>
+            <p>Welcome to Millrace, a market town where every app has a house. Each signpost, shop and workshop leads to the same BOSS screens, and your tasks for the day come along for the walk.</p>
+            <a href="/assets/screens/three-town.webp"><img loading="lazy" width="1440" height="810" src="/assets/screens/three-town.webp" alt="The main street of Millrace in 3D, with signs over the houses for Projects, Commerce and other apps"></a>
+          </li>
+          <li>
+            <h3>Step inside the receiving barn</h3>
+            <p>This is Warehouse with a roof on. The packing trestle, the returns bay and the inspection table each open their own list. Mind the forklift. There isn’t one, but it’s a good habit.</p>
+            <a href="/assets/screens/three-barn.webp"><img loading="lazy" width="1440" height="810" src="/assets/screens/three-barn.webp" alt="Inside the receiving barn, with labels on the rack wall, returns bay, packing trestle and shipping desk"></a>
+          </li>
+          <li>
+            <h3>Read the town from above</h3>
+            <p>Prefer a map? The numbers show what’s waiting in each house. There’s also a plain list of everything, so nobody has to walk anywhere to get their work done.</p>
+            <a href="/assets/screens/three-map.webp"><img loading="lazy" width="1440" height="810" src="/assets/screens/three-map.webp" alt="Map of Millrace with every house labeled by its app and counts of waiting work"></a>
+          </li>
+        </ol>
+        <div class="portals">
+          <p>Millrace has meeting rooms, too. A chat room can hold its call around a table, with shared screens on the wall.</p>
+          <span><a href="https://github.com/moqui/mr-three/blob/master/docs/Viewers.md">How the 3D views work ↗</a> · <a href="https://github.com/moqui/mr-three/blob/master/docs/Village.md">Guide to the town ↗</a></span>
+        </div>
+      </div>
+      <p class="handoff">Five o’clock. <a href="#home">Time to go home ↓</a></p>
+    </div>
+  </section>
+
+  <section id="home" class="chapter hearth" aria-labelledby="home-title">
+    <div class="wrap">
+      <p class="label">07 / IronStone HOME · Household suite</p>
+      <h2 id="home-title">“Who’s doing the dishes?”</h2>
+      <p class="intro-copy">A household has calendars, supplies and a budget, and the staff meeting is dinner. MR HOME puts the same machinery to work for a family, a few housemates or just you.</p>
+      <p class="status"><strong class="stamp">In development</strong> Coming in 0.1.0 with its first app, Household. The others are still on the drawing board below.</p>
+      <div class="walk">
+        <ol>
+          <li>
+            <h3>Meet the Riveras</h3>
+            <p>Ana organizes the household. Ben and the kids live there, and Nora’s a guest who sees only what she’s invited to. Everyone gets an account of their own.</p>
+            <a href="/assets/screens/home-people.png"><img loading="lazy" width="1152" height="648" src="/assets/screens/home-people.png" alt="Household people list with Ana, Ben, Lucia and Mateo Rivera, and Nora Field as a guest"></a>
+          </li>
+          <li>
+            <h3>Hand Lucia an invitation</h3>
+            <p>No email address? Ana can hand over a link or a QR code. Lucia picks a password that only she knows, and the page tells her what she’ll be able to use.</p>
+            <a href="/assets/screens/home-join.png"><img loading="lazy" width="390" height="844" src="/assets/screens/home-join.png" alt="Phone-sized page inviting Lucia to join the Rivera Household as a child and choose her own password"></a>
+          </li>
+          <li>
+            <h3>Keep a kid’s account a kid’s account</h3>
+            <p>No AI works for a child’s account. When Lucia forgets that password, Ana makes a code to get her back in, and Lucia is told who made it.</p>
+            <a href="/assets/screens/home-child.png"><img loading="lazy" width="1152" height="648" src="/assets/screens/home-child.png" alt="Lucia’s page with sign-in help, and switches for the apps she can use"></a>
+          </li>
+          <li>
+            <h3>Decide who uses what</h3>
+            <p>One switch for each person and app. What somebody keeps private stays private, whatever is switched here. Some of these switches are ahead of us. Commons, Comms and Home Lab don’t open in HOME yet.</p>
+            <a href="/assets/screens/home-access.png"><img loading="lazy" width="1152" height="648" src="/assets/screens/home-access.png" alt="Apps and access grid with a switch for each member of the household and each app"></a>
+          </li>
+        </ol>
+      </div>
+      <div id="plans" class="design-office">
+        <h3>Still on the drawing board.</h3>
+        <p>These have designs and no lumber. Open one to see what we have in mind.</p>
+        <div class="drafting-board">
+          <div class="drawing">
+            <img src="/applications/home-plan.svg" width="500" height="240" loading="lazy" alt="Front elevation of a house with a rooftop antenna">
+          </div>
+          <ul>
+            <li><a href="https://github.com/moqui/mr-home/blob/master/plan/design-kitchen.md">Kitchen ↗</a> Recipes, the week’s meals and a shopping list two people can work through at once.</li>
+            <li><a href="https://github.com/moqui/mr-home/blob/master/plan/design-core-apps.md">Today ↗</a> Appointments, chores, homework and dinner on one list.</li>
+            <li><a href="https://github.com/moqui/mr-home/blob/master/plan/design-home-auto.md">Chores ↗</a> Take turns, or let whoever gets there first say “I’ll do it.”</li>
+            <li><a href="https://github.com/moqui/mr-home/blob/master/plan/design-money.md">Money ↗</a> Budgets, bills, goals and pocket money.</li>
+            <li><a href="https://github.com/moqui/mr-home/blob/master/plan/design-school.md">School ↗</a> Homework and homeschooling.</li>
+            <li><a href="https://github.com/moqui/mr-home/blob/master/plan/design-media.md">Media ↗</a> Photos, music and books that remember your place.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="handoff"><a href="https://github.com/moqui/mr-home#readme">HOME setup and progress ↗</a> · Before you go, <a href="#languages">meet Mr Lion ↓</a></p>
     </div>
   </section>
 
   <section id="languages" class="wrap spread extras" aria-labelledby="languages-title">
     <div>
-      <p class="label"><i></i>06 / Language packs · MR L10N</p>
+      <p class="label"><i></i>08 / Language packs · MR L10N</p>
       <h2 id="languages-title">“It’s the same bill, Bob.”</h2>
       <p>Change the language on your account and Mr Lion will repaint the signs. Accounting insists he leave the numbers alone.</p>
     </div>
@@ -283,36 +400,8 @@
         <span lang="es">Factura 55401</span>
         <span lang="zh-Hans">发票 55401</span>
       </div>
-      <p><a href="https://github.com/moqui/mr-l10n">MR L10N</a> translates labels, messages, emails and printed forms into selected global languages. Spanish and Simplified Chinese were our first tests of regional variations and different writing systems. Coverage varies by app.</p>
+      <p><a href="https://github.com/moqui/mr-l10n">MR L10N</a> translates labels, messages, emails and printed forms into selected global languages. Spanish and Simplified Chinese were our first tests of regional variations and different writing systems. Coverage varies by app. He’s been at this website, too. Pick <b translate="no">Español</b> or <b translate="no">中文</b> at the top of any page.</p>
       <p>We plan to add more locales before 0.1.0 for people in Europe, the Middle East, India and beyond. French, Arabic and Hindi are a few possibilities.</p>
-    </div>
-  </section>
-
-  <section id="plans" class="design-office" aria-labelledby="plans-title">
-    <div class="wrap spread">
-      <p class="label"><i></i>07 / Design office</p>
-      <h2 id="plans-title">On the drawing board.</h2>
-      <p>Only the plans ship with 0.1.0. Please hold off on ordering the lumber.</p>
-      <div class="drafting-board">
-        <a class="drawing" href="https://github.com/moqui/mr-home/blob/master/plan/initial-design.md">
-          <img src="/applications/home-plan.svg" width="500" height="240" loading="lazy" alt="Front elevation of a house with a rooftop antenna">
-          <div class="title-block">
-            <h3>IronStone HOME</h3>
-            <strong class="stamp">Coming soon</strong>
-            <p>Household apps for meals, chores and everything that needs fixing.</p>
-            <span>Read the plan ↗</span>
-          </div>
-        </a>
-        <a class="drawing" href="https://github.com/moqui/mr-three/blob/master/plan/concept.md">
-          <img src="/applications/three-plan.svg" width="500" height="240" loading="lazy" alt="Isometric drawing of a warehouse rack showing where a carton fits">
-          <div class="title-block">
-            <h3>IronStone THREE</h3>
-            <strong class="stamp">Coming soon</strong>
-            <p>Business applications in 3D, from warehouse racks to packing a box.</p>
-            <span>Read the plan ↗</span>
-          </div>
-        </a>
-      </div>
     </div>
   </section>
   <div class="wrap tour-end">

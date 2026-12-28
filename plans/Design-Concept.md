@@ -82,6 +82,8 @@ Use ordinary business language for navigation, prices, installation, permissions
 | MR BOSS | One rotary phone running sixteen departments. Both receivers are always busy. |
 | MR Moqui | A switchboard with a headset, connecting people, spreadsheets and software. “Bob’s on line two. And in cell B4.” |
 | MR PASS | A typewriter presenting a parcel on a silver tray. “Shall I gift-wrap the invoice, too?” |
+| MR THREE | A slide viewer with a parcel popping out of the picture. “It’s bigger than it looks. I checked.” |
+| MR HOME | A toaster with the house on its toast. “Dinner’s at six. Toast is whenever.” |
 | MR Marble | A terminal that types its own keys loose. “I was finished while you were looking for the mouse.” |
 | Mantle | Draw the shared business data and services as the physical foundation beneath the office. An inspection hatch reveals what the applications share. |
 | MR L10N | Mr Lion changes the signs, forms and labels. Show the same sample in selected global languages as packs become available. Spanish and Simplified Chinese are the first technical examples. More locales are planned before 0.1.0, including for users in Europe, the Middle East and India. |
@@ -94,10 +96,9 @@ Draw the history as a service record starting in 2001 with The Open for Business
 at ofbiz.org, now Apache OFBiz. Carry the record through Moqui Java and MR Moqui. Give the
 “25,000 mistakes” estimate a suitably official rubber stamp.
 
-**HOME and THREE each get a prominent “Coming soon” emblem.** Each gets a name, one line of
-intent and a link to its plan. Pin the house elevation and isometric warehouse drawing side by
-side in the design office. Keep both out of working department tours, package feature totals
-and demo invitations.
+**HOME and THREE join the cast.** Each gets a character, a department tour and real screens, marked
+as in development. Pin HOME’s planned apps to the board in the design office, each with a link to its design.
+Keep both out of package feature totals and demo invitations until the release and the demo include them.
 
 ## The other half of the exhibition is a shop
 

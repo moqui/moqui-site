@@ -32,6 +32,10 @@
 [hidden] {
   display: none !important;
 }
+/* assets/l10n.js waits for a translation before it shows the page. */
+.l10n-wait body {
+  visibility: hidden;
+}
 body {
   margin: 0;
   background: var(--paper);
@@ -176,9 +180,20 @@ nav a:not(.button):is(:hover, [aria-current]) {
 #menu {
   padding-block: 0.6rem 1rem;
 }
-.mast .utilities {
+#menu > nav { justify-content: flex-end; }
+.mast .utilities,
+.mast .utilities nav {
+  display: flex;
+  align-items: center;
   justify-content: flex-end;
   gap: 1.4rem;
+  font: inherit;
+}
+.mast .languages {
+  padding-left: 1.4rem;
+  border-left: 1px solid;
+}
+.mast .utilities {
   margin-bottom: 0.35rem;
   font: var(--mono);
   color: var(--teal);
@@ -553,8 +568,8 @@ dialog button {
 }
 .guides {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 2.5%;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1.5rem 1.6%;
   margin-top: 2rem;
 }
 .guides a {
@@ -579,7 +594,7 @@ dialog button {
   border: var(--rule);
   border-radius: 1em;
   box-shadow: 3px 3px var(--ink);
-  font: 650 clamp(1rem, 1.3vw, 1.18rem) / 1.22 Atkinson, sans-serif;
+  font: 650 clamp(1rem, 1.15vw, 1.1rem) / 1.22 Atkinson, sans-serif;
   text-wrap: balance;
   text-align: center;
 }
@@ -601,7 +616,7 @@ dialog button {
   border: var(--rule);
   padding: 0.45em 0;
   font: var(--display);
-  font-size: clamp(1.15rem, 1.65vw, 1.55rem);
+  font-size: clamp(1.05rem, 1.4vw, 1.3rem);
   text-align: center;
   letter-spacing: -0.035em;
 }
@@ -631,8 +646,7 @@ dialog button {
   }
 }
 .tour,
-.split,
-.plans {
+.split {
   display: grid;
   gap: 5%;
   grid-template-columns: 1fr 1fr;
@@ -715,13 +729,6 @@ figcaption {
   color: var(--teal);
   font-weight: 750;
 }
-.plans {
-  margin-top: 3.5rem;
-  border-top: var(--rule);
-  padding-top: 2rem;
-  font-size: 1rem;
-}
-.plans strong,
 .stamp {
   display: inline-block;
   padding: 0.23em 0.4em;
@@ -947,12 +954,12 @@ figcaption {
   text-transform: uppercase;
 }
 .hatch summary::after {
-  content: 'Open +';
+  content: var(--l10n-open, 'Open +');
   margin-left: auto;
   color: var(--yellow);
   white-space: nowrap;
 }
-.hatch[open] summary::after { content: 'Close −'; }
+.hatch[open] summary::after { content: var(--l10n-close, 'Close −'); }
 .underfloor {
   padding: clamp(1rem, 3vw, 2.5rem);
   background: radial-gradient(#ffffff18 1px, transparent 1px) 0 0 / 7px 7px;
@@ -1138,33 +1145,245 @@ figcaption {
   position: relative;
   aspect-ratio: 1536 / 1200;
 }
-.wiring img,
-.wiring svg {
-  position: absolute;
-  inset: 0;
+/* Cords: begin */
+/* The switchboard drawing. A circuit is outside until it has the class "in". */
+.wiring .switchboard-art {
+  --reel: 0.5s;
+  --wait: 0.25s;
+  display: block;
   width: 100%;
   height: auto;
+  overflow: visible;
 }
-.lamps {
-  fill: #14212bba;
+.wiring [data-circuit='office'],
+.wiring [data-over='office'] {
+  --cord: #1ba596;
 }
-.lamps .lit {
-  fill: #fff9a3;
-  filter: drop-shadow(0 0 18px #ffef56);
+.wiring [data-circuit='business'] {
+  --cord: #ff691f;
 }
-.clunk {
-  position: absolute;
-  top: 1%;
-  left: 1%;
+.wiring [data-circuit='development'],
+.wiring [data-over='development'] {
+  --cord: #f7a816;
+}
+.wiring [data-circuit='assist'] {
+  --cord: #fff0cc;
+}
+
+/* One cord is five strokes on the same path: ink, color, halftone, light side, shine */
+.wiring :is(.cord, .w) {
+  fill: none;
+}
+.wiring .i {
+  stroke: #0b0f12;
+  stroke-width: 41px;
+}
+/* A moving end is closed with ink. At rest the two halves of a loop join without it. */
+.wiring .cord .i {
+  transition: stroke-linecap 0s linear calc(var(--wait) + var(--reel));
+  transition-behavior: allow-discrete;
+}
+.wiring .in .cord .i,
+.wiring [data-circuit='office'].in ~ [data-over='office'] .i,
+.wiring [data-circuit='development'].in ~ [data-over='development'] .i {
+  stroke-linecap: square;
+  transition-delay: 0s;
+}
+.wiring .c,
+.wiring .m {
+  stroke: var(--cord);
+}
+.wiring .c,
+.wiring .d {
+  stroke-width: 28px;
+  stroke-linecap: square;
+}
+.wiring .m {
+  stroke-width: 19px;
+  stroke-linecap: square;
+  transform: translate(-3px, -3.5px);
+}
+.wiring .h {
+  stroke: #fff;
+  stroke-width: 4px;
+  stroke-linecap: round;
+  transform: translate(-5px, -6px);
+}
+.wiring .cord .h {
+  stroke-dasharray: 0.24 0.05 0.03 0.1 0.31 0.06 0.02 0.08 0.11 2.2;
+}
+.wiring .w .i {
+  stroke-width: 31px;
+}
+.wiring .w :is(.c, .d) {
+  stroke-width: 21px;
+}
+.wiring .w .m {
+  stroke-width: 14px;
+  transform: translate(-2px, -2px);
+}
+.wiring .w .h {
+  stroke-width: 3px;
+  transform: translate(-4px, -4px);
+}
+
+/* Outside: cords slide along their own paths, the plug rides on the end */
+.wiring .cord {
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset calc(var(--reel) * (var(--b, 1) - var(--a, 0))) linear calc(var(--wait) + var(--reel) * var(--a, 0));
+}
+.wiring .in .cord,
+.wiring [data-circuit='office'].in ~ [data-over='office'] .cord,
+.wiring [data-circuit='development'].in ~ [data-over='development'] .cord {
+  stroke-dashoffset: 1.05;
+  transition-delay: calc(var(--reel) * (1 - var(--b, 1)));
+}
+.wiring .plug {
+  offset-distance: 100%;
+  transition:
+    offset-distance var(--reel) linear var(--wait),
+    opacity 0.1s linear var(--wait);
+}
+.wiring .in .plug {
+  offset-distance: 0%;
   opacity: 0;
-  transform: rotate(-11deg);
-  font: var(--display);
-  font-size: clamp(1.35rem, 3vw, 3.2rem);
-  color: var(--yellow);
-  -webkit-text-stroke: 0.1em var(--ink);
-  paint-order: stroke fill;
-  text-shadow: 0.07em 0.1em var(--ink);
+  transition-delay: 0s, calc(var(--reel) - 0.1s);
 }
+.wiring .z,
+.wiring .s {
+  transition: opacity 0.15s linear calc(var(--wait) + var(--reel) - 0.1s);
+}
+.wiring .in :is(.z, .s) {
+  opacity: 0;
+  transition-delay: 0s;
+}
+.wiring .j {
+  transition: opacity 0.12s linear calc(var(--wait) - 0.13s);
+}
+.wiring .in .j,
+.wiring [data-circuit='office'].in ~ [data-over='office'] .j,
+.wiring [data-circuit='development'].in ~ [data-over='development'] .j {
+  opacity: 0;
+  transition-delay: var(--reel);
+}
+
+/* Inside: plugs go into the jacks, then the coil winds up */
+.wiring .in .q,
+.wiring .in .w {
+  opacity: 1;
+}
+.wiring .circuit > .in .q {
+  opacity: 0;
+  transition: opacity 0.12s linear;
+}
+.wiring .circuit.in > .in .q {
+  opacity: 1;
+  transition-delay: calc(var(--reel) - 0.1s + var(--k, 0) * 0.07s);
+}
+.wiring .circuit > .in .w {
+  visibility: hidden;
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1.05;
+  transition:
+    stroke-dashoffset 0.2s linear,
+    visibility 0s linear 0.2s;
+}
+.wiring .circuit.in > .in .w {
+  visibility: visible;
+  stroke-dashoffset: 0;
+  transition-delay: calc(var(--reel) + var(--k) * 0.07s), calc(var(--reel) + var(--k) * 0.07s);
+}
+
+/* Somebody else's box: its lights go out when nobody is plugged in */
+.wiring .icon {
+  fill: none;
+  stroke: #0b0f12;
+  stroke-width: 8px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.wiring .icon .k {
+  fill: var(--cord);
+}
+.wiring .icon .t {
+  stroke-width: 13px;
+}
+.wiring .icon .e {
+  fill: #0b0f12;
+  stroke: none;
+}
+.wiring .box * {
+  transition:
+    fill 0.15s linear calc(var(--wait) + var(--reel)),
+    stroke 0.15s linear calc(var(--wait) + var(--reel));
+}
+.wiring .circuit.in .box * {
+  transition-delay: 0s;
+}
+.wiring .circuit.in .box .b {
+  fill: #76868a;
+}
+.wiring .circuit.in .box .f {
+  fill: #22343b;
+}
+.wiring .circuit.in .box .icon :is(.l, .t, .k) {
+  stroke: #0b0f12;
+  fill: #4b5f66;
+}
+.wiring .circuit.in .box .icon :is(.l, .t) {
+  fill: none;
+}
+.wiring .circuit.in .box .icon .t {
+  stroke: #4b5f66;
+}
+
+/* The door turns edge-on around its hinge, then lands on the other side */
+.wiring :is(.door-open, .door-closed) {
+  transform-origin: 1222px 500px;
+}
+.wiring .door-open {
+  transition: transform 0.16s ease-out 0.14s;
+}
+.wiring .door-closed {
+  transform: scaleX(0);
+  visibility: hidden;
+  transition:
+    transform 0.14s ease-in,
+    visibility 0s linear 0.14s;
+}
+.wiring .closed .door-open {
+  transform: scaleX(0);
+  transition: transform 0.18s ease-in 1s;
+}
+.wiring .closed .door-closed {
+  transform: none;
+  visibility: visible;
+  transition:
+    transform 0.22s ease-out 1.18s,
+    visibility 0s linear 1.18s;
+}
+/* Everything is in: the rays and glints pop once the door has shut */
+.wiring .tada {
+  opacity: 0;
+  transform: scale(0.9);
+  transform-origin: 960px 480px;
+  transition: opacity 0.1s linear;
+}
+.wiring .closed .tada {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.12s linear 1.4s,
+    transform 0.25s cubic-bezier(0.3, 1.8, 0.6, 1) 1.4s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wiring .switchboard-art,
+  .wiring .switchboard-art * {
+    transition: none !important;
+  }
+}
+/* Cords: end */
 .outside {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1203,7 +1422,12 @@ figcaption {
   padding: 0.65rem 0.4rem;
   line-height: 1.25;
   border-bottom: 1px solid;
+  border-left: 0.55rem solid var(--cord);
 }
+[data-cord='office'] { --cord: #1ba596; }
+[data-cord='business'] { --cord: #ff691f; }
+[data-cord='development'] { --cord: #f7a816; }
+[data-cord='assist'] { --cord: #fff0cc; }
 .circuits button:disabled {
   grid-template-columns: 0 1fr;
   column-gap: 0;
@@ -1234,8 +1458,8 @@ figcaption {
   background: radial-gradient(circle at 0.74rem 50%, var(--knob, var(--paper)) 0.46rem, transparent 0.5rem) var(--ink);
 }
 .circuits button[aria-checked="true"]::before {
-  --knob: var(--yellow);
-  background-color: var(--teal);
+  --knob: var(--ink);
+  background-color: var(--cord);
   transform: scaleX(-1);
 }
 .master {
@@ -1586,15 +1810,22 @@ pre {
     padding: 1.5rem 5%;
   }
   .open #menu { display: block; }
-  .mast nav:not(.utilities) {
+  .mast #menu > nav {
     align-items: start;
     flex-direction: column;
     font-size: 1.1rem;
   }
-  .mast .utilities {
+  .mast .utilities,
+  .mast .utilities nav {
     justify-content: start;
     flex-wrap: wrap;
     gap: 0.8rem 1.2rem;
+  }
+  .mast .languages {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .mast .utilities {
     padding-bottom: 1rem;
     margin-bottom: 1rem;
     border-bottom: 1px solid;
@@ -1652,9 +1883,12 @@ pre {
     font-size: 0.9rem;
   }
 }
+@media (max-width: 1000px) {
+  .guides { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 @media (max-width: 760px) {
   .guides {
-    gap: 0;
+    gap: 1rem 0;
   }
   .nameplate {
     width: 96%;
@@ -1665,15 +1899,14 @@ pre {
     display: none;
   }
   /* One shared line of dialogue, pointing back to the speaker. */
-  .guides a:nth-child(1) { --seat: 0; }
-  .guides a:nth-child(2) { --seat: 1; }
-  .guides a:nth-child(3) { --seat: 2; }
-  .guides a:nth-child(4) { --seat: 3; }
+  .guides a:nth-child(3n + 1) { --seat: 0; }
+  .guides a:nth-child(3n + 2) { --seat: 1; }
+  .guides a:nth-child(3n) { --seat: 2; }
   .guides .speaking .quip {
     display: grid;
     place-items: center;
     order: 1;
-    width: 400%;
+    width: 300%;
     align-self: flex-start;
     left: calc(-100% * var(--seat));
     margin: 1rem 0 0;
@@ -1682,12 +1915,11 @@ pre {
   }
   .quip::before {
     top: -0.46em;
-    left: calc(12.5% + 25% * var(--seat) - 0.46em);
+    left: calc(100% / 6 + 100% / 3 * var(--seat) - 0.46em);
     transform: rotate(45deg);
   }
   .intro,
-  .split,
-  .plans {
+  .split {
     grid-template-columns: 1fr;
     gap: 2rem;
   }
@@ -1770,4 +2002,42 @@ pre {
     word-spacing: 5em;
     line-height: 1.1;
   }
+}
+
+/* A note for readers of a translation. */
+:root:lang(en) .translated {
+  display: none;
+}
+.translated { margin-top: 1.2rem; }
+
+/* Spanish runs longer than English. Let headings wrap and long words break. */
+:lang(es) .intro h1 {
+  white-space: normal;
+  text-wrap: balance;
+  font-size: clamp(2.7rem, 4.35vw, 4.1rem);
+}
+:lang(es) :is(h1, h2, h3, .nameplate, .scene) {
+  line-height: 1.08;
+  hyphens: auto;
+}
+:lang(es) .mast nav { font-size: 0.98rem; }
+
+/* The bundled fonts have no Chinese. Name the systems' own, and set them without the display type's tight spacing. */
+:root:lang(zh) {
+  --han: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', 'Noto Sans CJK SC', sans-serif;
+  --display: 900 1em/1.18 Archivo, var(--han);
+  --mono: 700 0.9rem/1.45 Mono, var(--han);
+}
+:lang(zh) :is(body, .quip, .speech) {
+  font-family: Atkinson, var(--han);
+}
+:lang(zh) :is(h1, h2, h3, .brand, .label, .nameplate, .scene, .stamp, .outside span, #parts h3) {
+  letter-spacing: 0;
+}
+:lang(zh) h1 { font-size: clamp(2.9rem, 4.7vw, 4.4rem); }
+:lang(zh) .intro h1 { white-space: normal; }
+:lang(zh) em { font-style: normal; }
+@media (max-width: 760px) {
+  :lang(es) .intro h1 { font-size: min(9.6vw, 4rem); }
+  :lang(zh) .intro h1 { font-size: min(10.5vw, 4.4rem); }
 }

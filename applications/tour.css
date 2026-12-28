@@ -20,8 +20,9 @@
 }
 .directory .guides {
   display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   margin: 0;
-  gap: 2%;
+  gap: 1.2rem 2%;
   max-width: 48rem;
 }
 .directory .guides a {
@@ -131,6 +132,26 @@
   --trim: var(--teal);
   --panel: #fffdf5;
 }
+/* The town's own limewash and ironstone, and a kitchen with the oven on. */
+.village {
+  --surface: #f4e8ce;
+  --text: #243734;
+  --accent: #8a4a30;
+  --trim: #ab694c;
+  --panel: #fffaf0;
+}
+.hearth {
+  --surface: #4a2018;
+  --text: #fff1dc;
+  --accent: #ffc66b;
+  --trim: #f0673a;
+  --panel: #63301f;
+}
+.status {
+  margin-top: 1rem;
+  max-width: 75ch;
+}
+.hearth .stamp { color: var(--accent); }
 .chapter .label {
   color: var(--accent);
   margin-bottom: 0.85rem;
@@ -213,7 +234,7 @@
   cursor: zoom-in;
 }
 .walk li > a::after {
-  content: 'View full screen ↗';
+  content: var(--l10n-full-screen, 'View full screen ↗');
   display: block;
   font: var(--mono);
   padding: 0.6rem 0.9rem;
@@ -315,6 +336,9 @@
 .terminal .monitor { border-radius: 0; }
 .warm .monitor { box-shadow: 5px 5px #d8b897; }
 
+/* A phone picture keeps its shape beside the wide ones. */
+.walk li img[width="390"] { width: min(100%, 24rem); margin-inline: auto; }
+
 /* Sign shop. The same invoice number on three signs. */
 .extras {
   display: grid;
@@ -330,7 +354,7 @@
   height: auto;
   max-width: 28rem;
 }
-.extras p:not(.label), .design-office h2 + p {
+.extras p:not(.label) {
   margin-top: 1rem;
   max-width: 68ch;
   text-wrap: pretty;
@@ -366,19 +390,20 @@
 .translations span:nth-child(2) { transform: rotate(-2deg); background: var(--yellow); }
 .translations span:last-child { transform: rotate(1deg); background: #a6dfcf; }
 
-/* Two pinned prints on a shared drafting board. */
-.design-office {
-  background: #f8e3ba;
-  border-block: var(--rule);
-}
+/* The blueprint of what HOME has no lumber for yet. */
+.design-office { margin-block: 2.5rem 0; }
+.design-office h3 { font-size: clamp(1.5rem, 2.3vw, 2.1rem); }
+.design-office h3 + p { margin-top: 0.6rem; }
 .drafting-board {
   --wood: #dc9c50;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(1.5rem, 4vw, 4rem);
-  margin-top: 2.3rem;
-  padding: clamp(2rem, 4vw, 4rem);
+  grid-template-columns: 5fr 6fr;
+  gap: clamp(1.5rem, 3vw, 3rem);
+  align-items: center;
+  margin-top: 1.5rem;
+  padding: clamp(2rem, 3.4vw, 3.2rem);
   position: relative;
+  color: var(--ink);
   border: 3px solid;
   border-radius: 6px;
   box-shadow: 5px 6px var(--ink), inset 0 0 0 7px var(--wood), inset 0 0 0 9px var(--ink);
@@ -394,17 +419,12 @@
     repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 40px);
 }
 .drawing {
-  container-type: inline-size;
-  display: flex;
-  flex-direction: column;
   position: relative;
   background: #164872;
-  text-decoration: none;
   border: var(--rule);
   box-shadow: 3px 5px #70441e88;
   transform: rotate(-1.5deg);
 }
-.drawing + .drawing { transform: rotate(1.4deg); }
 .drawing::before {
   content: '';
   position: absolute;
@@ -418,6 +438,7 @@
   box-shadow: 2px 4px #0b2636aa;
 }
 .drawing img {
+  display: block;
   width: 100%;
   height: auto;
   background-image:
@@ -427,29 +448,20 @@
   outline: 1px solid #d5f3ffb3;
   outline-offset: -10px;
 }
-.title-block {
-  flex: 1;
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 0.7rem;
-  align-items: center;
-  padding: clamp(1.1rem, 2vw, 1.7rem);
-  border-top: var(--rule);
+.drafting-board ul {
+  list-style: none;
+  margin: 0;
+  padding: clamp(1rem, 2vw, 1.6rem);
   background: var(--paper);
+  border: var(--rule);
+  box-shadow: 3px 5px #70441e88;
 }
-.title-block h3 { font-size: clamp(1.35rem, 2vw, 1.9rem); }
-.title-block .stamp { margin: 0; transform: rotate(-6deg); letter-spacing: 0.045em; }
-.title-block p, .title-block > span { grid-column: 1 / -1; }
-.title-block p { text-wrap: pretty; }
-.title-block > span {
-  color: var(--teal);
-  font-weight: 750;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-  align-self: end;
+.drafting-board li + li {
+  margin-top: 0.6rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid #142b3444;
 }
-.drawing:is(:hover, :focus-visible) { box-shadow: 5px 7px var(--ink); }
-.drawing:is(:hover, :focus-visible) .title-block > span { text-decoration-thickness: 3px; }
+.drafting-board li a { color: var(--teal); margin-right: 0.35em; }
 .tour-end {
   display: flex;
   justify-content: space-between;
@@ -459,19 +471,14 @@
   padding-block: 2.5rem;
 }
 .tour-end p { font-size: 1.25rem; }
-@container (max-width: 24rem) {
-  .title-block { grid-template-columns: 1fr; }
-  .title-block .stamp { grid-row: 1; justify-self: start; transform: rotate(-3deg); }
-}
 @media (max-width: 820px) {
   .extras { display: block; }
   .lion { width: min(80%, 20rem); margin: 1.7rem auto 0; }
   .translations { justify-content: center; }
-  .drafting-board { grid-template-columns: 1fr; max-width: 37rem; margin-inline: auto; gap: 2.25rem; }
+  .drafting-board { grid-template-columns: 1fr; gap: 1.5rem; }
 }
 @media (max-width: 560px) {
   .drafting-board { padding: 2.5rem 1.3rem 1.65rem; }
-  .title-block { font-size: 1.02rem; }
   .tour-end .button { font-size: 1rem; }
 }
 @media (max-width: 370px) {
@@ -501,7 +508,7 @@
   }
   .directory h1 { font-size: 11vw; }
   .directory .nameplate { width: 100%; }
-  .directory .guides { gap: 1%; }
+  .directory .guides { gap: 1rem 1%; }
   .directory .guides a { font-size: 0.75rem; }
   .chapter .label { align-items: baseline; }
   .directory-list dl { display: block; }

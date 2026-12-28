@@ -11,7 +11,7 @@ function openDesk(docs) {
   let matches = [];
 
   for (const repo of new Set(docs.map(doc => doc.repo))) repository.add(new Option(repo, repo));
-  all.textContent = 'All ' + docs.length;
+  all.textContent = t('All {n}', { n: docs.length });
   const normalize = text => text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
   // The desk calls the "Calc mode" chapter "CalcGrid spreadsheets". Accept both names.
   const labels = new Map([...document.querySelectorAll('.manuals a')].map(a => [
@@ -92,12 +92,12 @@ function openDesk(docs) {
     history.replaceState(null, '', url);
     if (results.hidden) return;
     find(normalize(text));
-    count.textContent = matches.length + (matches.length === 1 ? ' document' : ' documents');
+    count.textContent = tn(matches.length, '{n} document', '{n} documents');
     list.replaceChildren();
     showMore();
     if (!matches.length) {
       const empty = document.createElement('li');
-      empty.textContent = 'No matches. Try a shorter title, a section heading or a different repository.';
+      empty.textContent = t('No matches. Try a shorter title, a section heading or a different repository.');
       list.append(empty);
     }
   }
@@ -126,7 +126,7 @@ function openDesk(docs) {
   };
   for (const button of form.querySelectorAll('.suggestions button')) {
     button.onclick = () => {
-      input.value = button === all ? '' : button.textContent;
+      input.value = button === all ? '' : button.dataset.q || button.textContent;
       repository.value = '';
       form.requestSubmit();
     };
@@ -147,5 +147,5 @@ fetch('/docs/catalog.json')
   .then(response => response.json())
   .then(openDesk)
   .catch(() => {
-    document.querySelector('#fallback').prepend('Search is unavailable. ');
+    document.querySelector('#fallback').prepend(t('Search is unavailable.') + ' ');
   });

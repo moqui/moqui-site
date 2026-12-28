@@ -6,7 +6,7 @@ function setupReader(reader, screens) {
 
   function setZoom(actual) {
     viewport.classList.toggle('zoomed', actual);
-    zoom.textContent = actual ? 'Fit to window' : 'Actual size';
+    zoom.textContent = actual ? t('Fit to window') : t('Actual size');
     // Start at the drawer's left edge so the approval controls are visible on phones.
     const drawer = actual && screens[currentScreen].item.id === 'assist';
     viewport.scrollTo(drawer ? viewport.scrollWidth / 2 : 0, 0);

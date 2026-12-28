@@ -41,6 +41,7 @@ main p { text-wrap: pretty; }
   color: var(--paper);
   padding-inline: 1.3rem;
   font-weight: 750;
+  white-space: nowrap;
 }
 .lookup button:hover { background: var(--ink); }
 .lookup button:focus-visible { outline-color: var(--ink); }

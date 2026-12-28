@@ -71,6 +71,9 @@ else:
     index('mr-moqui', ROOT, [ROOT / 'runtime/components/dev/dev-aide/book/README.md'])
     for repo in ('mr-boss', 'mr-mantle', 'mr-marble', 'mr-pass', 'mr-l10n'):
         index(repo, ADDONS / repo, manuals(ADDONS / repo))
+    # These two have no docs/README.md yet.
+    index('mr-three', ADDONS / 'mr-three', [ADDONS / 'mr-three' / name for name in ('README.md', 'docs/Viewers.md', 'docs/Village.md')])
+    index('mr-home', ADDONS / 'mr-home', [ADDONS / 'mr-home/README.md'])
     catalog.extend(doc for doc in previous if doc['repo'] in APPS)
 
 (HERE / 'catalog.json').write_text('[\n' + ',\n'.join(

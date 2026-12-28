@@ -12,7 +12,8 @@ const examples = {
   'smithy-repository': ['Gitoxide'],
   'smithy-review': ['Similar'],
   'comms-inbox': ['IMAP', 'Lettre', 'mail-parser', 'mail-auth'],
-  'chat-single-room': ['str0m', 'Opus-rs', 'SFrame', 'Tokio XMPP'],
+  'chat-single-room': ['str0m', 'Opus-rs', 'SFrame', 'xmpp-rs'],
+  'three-racks': ['Three.js'],
   'marble-dashboard': ['PostgreSQL', 'rust_decimal', 'Jiff'],
 };
 tools.hidden = false;
@@ -30,15 +31,15 @@ for (const group of groups) {
       dialog.querySelector('h2').textContent = project.textContent;
       dialog.querySelector('p').textContent = project.dataset.note;
       const { license, driver, fork, termsUrl } = project.dataset;
-      dialog.querySelector('.notice').textContent = 'Project terms · ' + license;
+      dialog.querySelector('.notice').textContent = t('Project terms · {terms}', { terms: license });
       const links = dialog.querySelector('.project-links');
       links.replaceChildren();
-      for (const [url, label] of [[project.href, 'Visit project'], [driver, 'Rust driver'],
-        [fork, driver ? 'Moqui driver fork' : 'Moqui fork'], [termsUrl, 'License details']]) {
+      for (const [url, label] of [[project.href, t('Visit project ↗')], [driver, t('Rust driver ↗')],
+        [fork, driver ? t('Moqui driver fork ↗') : t('Moqui fork ↗')], [termsUrl, t('License details ↗')]]) {
         if (!url) continue;
         const link = document.createElement('a');
         link.href = url;
-        link.textContent = label + ' ↗';
+        link.textContent = label;
         links.append(link);
       }
       const example = dialog.querySelector('.example');
@@ -47,24 +48,26 @@ for (const group of groups) {
       example.hidden = !image && !wiki;
       if (wiki) {
         example.href = 'https://github.com/moqui/mr-moqui/blob/master/docs/ui/Qvt-Client.md#collaborative-editing';
-        example.textContent = 'How shared editing works ↗';
+        example.textContent = t('How shared editing works ↗');
       } else if (image) {
         example.href = '/assets/screens/' + image + '.png';
-        example.textContent = 'View related screen →';
+        example.textContent = t('View related screen →');
       }
       dialog.showModal();
     };
   }
 }
+// Find “edicion” in “edición”, too.
+const plain = (text) => text.trim().toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
 function filter() {
-  const term = search.value.trim().toLowerCase();
+  const term = plain(search.value);
   let total = 0;
   for (const group of groups) {
     const name = group.querySelector('h3').textContent;
     const active = !department.value || department.value === name;
     let matches = 0;
     for (const item of group.querySelectorAll('a')) {
-      const text = [item.textContent, item.dataset.note, name].join(' ').toLowerCase();
+      const text = plain([item.textContent, item.dataset.note, name].join(' '));
       item.hidden = !active || !text.includes(term);
       if (!item.hidden) matches++;
     }
@@ -72,7 +75,7 @@ function filter() {
     total += matches;
   }
   empty.hidden = total > 0;
-  tools.querySelector('output').value = total + (total === 1 ? ' project' : ' projects');
+  tools.querySelector('output').value = tn(total, '{n} project', '{n} projects');
 }
 search.oninput = department.onchange = filter;
 empty.querySelector('button').onclick = () => {
@@ -149,7 +152,7 @@ function showStep(index, playEffect = true) {
   for (const paragraph of perspectives) {
     paragraph.textContent = caption.dataset[paragraph.dataset.view] || caption.textContent;
   }
-  reader.querySelector('output').value = 'Step ' + (current + 1) + ' / ' + panels.length;
+  reader.querySelector('output').value = t('Step {n} / {total}', { n: current + 1, total: panels.length });
   prev.disabled = current === 0;
   next.disabled = current === panels.length - 1;
   if (playEffect) popEffect(panels[current].querySelector('.sfx'));
@@ -164,25 +167,32 @@ next.onclick = () => showStep(current + 1);
 reader.hidden = false;
 showStep(0, false);
 
-// Each switch controls one lamp, in order across the cabinet.
+// Each switch moves the cords of its color between the boxes outside and the cabinet.
 const circuits = [...document.querySelectorAll('.circuits button')];
-const lamps = document.querySelectorAll('.lamps circle');
+const wiring = document.querySelector('.wiring');
+const cords = wiring.querySelector('svg');
+const tangled = wiring.getAttribute('aria-label');
 const master = document.querySelector('.master button');
 const bringAll = master.textContent;
 const count = document.querySelector('.master output');
-const clunk = document.querySelector('.clunk');
 const inHouse = new Set();
 
-function updateBoard(playEffect = false) {
-  circuits.forEach((button, index) => {
+function updateBoard() {
+  for (const button of circuits) {
     const on = inHouse.has(button);
     button.setAttribute('aria-checked', String(on));
     button.setAttribute('aria-description', button.querySelector(on ? 'span:last-child' : 'span').textContent);
-    lamps[index].classList.toggle('lit', on);
-  });
-  count.value = inHouse.size + ' of ' + circuits.length + ' in-house';
-  master.textContent = inHouse.size === circuits.length ? 'Reset switches' : bringAll;
-  if (playEffect) popEffect(clunk);
+    cords.querySelector('[data-circuit="' + button.dataset.cord + '"]').classList.toggle('in', on);
+  }
+  const all = inHouse.size === circuits.length;
+  cords.classList.toggle('closed', all);
+  wiring.setAttribute('aria-label', all
+    ? t('The switchboard cabinet is closed and tidy. The four boxes outside are dark and unplugged. Only the internet and phone lines leave the cabinet.')
+    : inHouse.size
+      ? t('Some patch cords are coiled inside the switchboard cabinet, and their boxes outside are dark. The others still spill out.')
+      : tangled);
+  count.value = t('{n} of {total} in-house', { n: inHouse.size, total: circuits.length });
+  master.textContent = all ? t('Reset switches') : bringAll;
 }
 
 for (const button of circuits) {
@@ -192,14 +202,14 @@ for (const button of circuits) {
   button.onclick = () => {
     if (inHouse.has(button)) inHouse.delete(button);
     else inHouse.add(button);
-    updateBoard(inHouse.has(button));
+    updateBoard();
   };
 }
 master.onclick = () => {
   const on = inHouse.size < circuits.length;
   if (on) circuits.forEach((button) => inHouse.add(button));
   else inHouse.clear();
-  updateBoard(on);
+  updateBoard();
 };
 document.querySelector('.patches p').hidden = false;
 master.parentElement.hidden = false;

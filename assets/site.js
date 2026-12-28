@@ -1,11 +1,11 @@
 // Shared navigation for the static MR pages. Keep the Java viewer independent.
 const pages = [
-  ['applications', 'Applications'],
-  ['technology', 'Technology'],
-  ['open-source', 'Open Source'],
-  ['docs', 'Docs'],
-  ['project', 'Project'],
-  ['get', 'Get MR Moqui'],
+  ['applications', t('Applications')],
+  ['technology', t('Technology')],
+  ['open-source', t('Open Source')],
+  ['docs', t('Docs')],
+  ['project', t('Project')],
+  ['get', t('Get MR Moqui')],
 ];
 const logo =
   '<a class="brand" href="/"><img src="/java/img/MoquiEmblem.png" alt="" width="46" height="37">MR Moqui</a>';
@@ -19,19 +19,29 @@ const links = pages
     },
   )
   .join('');
+// Each language is a link to this page. The scripts read their text as they load, so the page loads again.
+const languages = `<nav class="languages" aria-label="${t('Language')}">` + Object.entries(l10n.names).map(([code, name]) => {
+  const url = new URL(location.href);
+  url.searchParams.set('lang', code);
+  const address = (url.pathname + url.search + url.hash).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  return `<a href="${address}" lang="${l10n.tags[code]}" hreflang="${l10n.tags[code]}"${code === l10n.locale ? ' aria-current="true"' : ''}>${name}</a>`;
+}).join('') + '</nav>';
 header.innerHTML = `
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="skip" href="#main">${t('Skip to content')}</a>
   <div class="wrap mast">
     ${logo}
-    <button id="toggle" aria-expanded="false" aria-controls="menu">Menu ☰</button>
+    <button id="toggle" aria-expanded="false" aria-controls="menu">${t('Menu ☰')}</button>
     <div id="menu">
-      <nav class="utilities" aria-label="Community and editions">
-        <a href="https://github.com/moqui/mr-moqui">Source ↗</a>
-        <a href="https://forum.moqui.org/">Forum ↗</a>
-        <a href="https://demo.moqui.org/">Demo ↗</a>
-        <a href="/java/">Moqui Java ↗</a>
-      </nav>
-      <nav aria-label="Main">${links}</nav>
+      <div class="utilities">
+        <nav aria-label="${t('Community and editions')}">
+          <a href="https://github.com/moqui/mr-moqui">${t('Source ↗')}</a>
+          <a href="https://forum.moqui.org/">${t('Forum ↗')}</a>
+          <a href="https://demo.moqui.org/">${t('Demo ↗')}</a>
+          <a href="/java/">Moqui Java ↗</a>
+        </nav>
+        ${languages}
+      </div>
+      <nav aria-label="${t('Main')}">${links}</nav>
     </div>
   </div>`;
 const toggle = header.querySelector('#toggle');
@@ -55,27 +65,27 @@ header.onkeydown = (event) => {
 document.querySelector('footer').innerHTML = `
   <div class="wrap">
     ${logo}
-    <nav aria-label="Resources">
-      <h2>Resources</h2>
-      <a href="/docs/">Documentation</a>
-      <a href="/apps/">Phone apps</a>
-      <a href="https://demo.moqui.org/">Live demo ↗</a>
-      <a href="/get/#shop">Local Shop demo</a>
-      <a href="/technology/#repos">Repositories</a>
-      <a href="/open-source/#notices">Third-party credits</a>
+    <nav aria-label="${t('Resources')}">
+      <h2>${t('Resources')}</h2>
+      <a href="/docs/">${t('Documentation')}</a>
+      <a href="/apps/">${t('Phone apps')}</a>
+      <a href="https://demo.moqui.org/">${t('Live demo ↗')}</a>
+      <a href="/get/#shop">${t('Local Shop demo')}</a>
+      <a href="/technology/#repos">${t('Repositories')}</a>
+      <a href="/open-source/#notices">${t('Third-party credits')}</a>
     </nav>
-    <nav aria-label="Project">
-      <h2>Project</h2>
-      <a href="/project/#contribute">Contribute</a>
-      <a href="https://github.com/moqui/mr-moqui">Source</a>
-      <a href="https://github.com/moqui/mr-moqui/blob/master/SECURITY.md">Security</a>
-      <a href="https://github.com/moqui/mr-moqui/blob/master/LICENSE.md">License</a>
+    <nav aria-label="${t('Project')}">
+      <h2>${t('Project')}</h2>
+      <a href="/project/#contribute">${t('Contribute')}</a>
+      <a href="https://github.com/moqui/mr-moqui">${t('Source')}</a>
+      <a href="https://github.com/moqui/mr-moqui/blob/master/SECURITY.md">${t('Security')}</a>
+      <a href="https://github.com/moqui/mr-moqui/blob/master/LICENSE.md">${t('License')}</a>
     </nav>
-    <nav aria-label="Help">
-      <h2>Help</h2>
-      <a href="https://forum.moqui.org/">Forum</a>
-      <a href="/project/#community">Support</a>
-      <a href="/docs/#migration">Java migration</a>
+    <nav aria-label="${t('Help')}">
+      <h2>${t('Help')}</h2>
+      <a href="https://forum.moqui.org/">${t('Forum')}</a>
+      <a href="/project/#community">${t('Support')}</a>
+      <a href="/docs/#migration">${t('Java migration')}</a>
       <a href="/java/">Moqui Java ↗</a>
     </nav>
   </div>`;

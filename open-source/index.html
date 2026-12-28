@@ -6,10 +6,15 @@
   <title>Open Source · MR Moqui</title>
   <meta name="description" content="Meet the people and projects behind MR Moqui. Explore open source credits, Rust and browser packages, license notices, and Moqui’s forks.">
   <link rel="icon" href="/favicon.ico">
-  <link rel="stylesheet" href="/assets/site.css?v=demo">
+  <link rel="alternate" hreflang="en" href="https://moqui.org/open-source/?lang=en">
+  <link rel="alternate" hreflang="es" href="https://moqui.org/open-source/?lang=es">
+  <link rel="alternate" hreflang="zh-Hans" href="https://moqui.org/open-source/?lang=zh">
+  <link rel="alternate" hreflang="x-default" href="https://moqui.org/open-source/">
+  <script src="/assets/l10n.js" data-l10n="open-source credits"></script>
+  <link rel="stylesheet" href="/assets/site.css?v=l10n">
   <link rel="stylesheet" href="/open-source/parts.css">
-  <script src="/assets/site.js?v=demo" defer></script>
-  <script src="/open-source/parts.js?v=credits" defer></script>
+  <script src="/assets/site.js?v=l10n" defer></script>
+  <script src="/open-source/parts.js?v=l10n" defer></script>
 </head>
 <body>
 <header><a href="/">MR Moqui</a> · <a href="/java/">Moqui Java</a></header>
@@ -46,7 +51,7 @@
           <article id="invoice" hidden>
             <p class="serial">Job 02 / Accounting</p>
             <h2>One copy for Bob.</h2>
-            <p>PostgreSQL keeps the invoice. MR Moqui fills in the print template and Chromium turns the HTML into a PDF. PDF.js lets someone read it without finding the office printer.</p>
+            <p>PostgreSQL keeps the invoice. MR Moqui fills in the print template and Chromium turns the HTML into a PDF. PDF.js draws the preview, so nobody has to walk to the office printer to see it.</p>
             <div class="crew">
               <a href="https://www.postgresql.org/"><img src="/assets/logos/postgresql.svg" alt="">PostgreSQL</a>
               <a href="https://www.chromium.org/"><img src="/assets/logos/chromium.png" alt="">Chromium</a>
@@ -92,7 +97,7 @@
     <div class="wrap spread">
       <p class="label"><i></i> 01 / Development snapshot</p>
       <h2 id="index-title">The parts index.</h2>
-      <p>Explore the <a href="/#credits">100 homepage credits</a> or look through the package records. Open a row for sources, versions and license information.</p>
+      <p>Explore the <a href="/#credits">homepage credits</a> or look through the package records. Open a row for sources, versions and license information.</p>
       <div id="catalog" hidden>
         <div class="modes" role="group" aria-label="Index view">
           <button type="button" aria-pressed="true">Featured projects <span></span></button>
@@ -101,7 +106,7 @@
         <div id="filters">
           <label><span>Search the index</span><input type="search" placeholder="Project, package, license…" autocomplete="off"></label>
           <label><span>Department</span><select id="department"><option value="">All departments</option></select></label>
-          <label hidden><span>Source</span><select id="source"><option value="">All sources</option></select></label>
+          <label hidden><span data-l10n-ctx="origin">Source</span><select id="source"><option value="">All sources</option></select></label>
           <label hidden><span>Role</span><select id="role"><option value="">All roles</option></select></label>
           <button id="clear" type="button">Reset</button>
         </div>
@@ -122,7 +127,7 @@
         <summary>What does this inventory count?</summary>
         <p>These are development sources across platforms, optional features and build tools. Your installation uses a subset. This snapshot describes the source trees before 0.1.0. A release can have different contents.</p>
         <p>Rust and npm entries combine identical packages and versions across the listed lockfiles. Direct means a local crate or build manifest requests the package. Indirect means another dependency needs it. Desktop lists version requirements from its manifest because its build generates the application.</p>
-        <p>Browser files are separate records. A single bundle can include several packages and licenses. The program list covers PostgreSQL, MySQL, OpenSearch, Chromium and FFmpeg. The external MySQL server and its Rust driver have separate entries.</p>
+        <p>Browser files are separate records. A single bundle can include several packages and licenses. The program list covers PostgreSQL, pgvector, MySQL, OpenSearch, Chromium and FFmpeg. The external MySQL server and its Rust driver have separate entries. Artwork lists the model packs behind the 3D town in MR THREE.</p>
         <div id="inputs"></div>
         <p><a href="https://github.com/moqui/mr-moqui/blob/master/docs/Build-Test.md#packages">Compare packages and features ↗</a> · <a href="README.md">How to rebuild the index</a></p>
       </details>
@@ -136,17 +141,17 @@
       <article>
         <h3>IronCalc</h3>
         <p>CalcGrid needs to read a block of cells at once. Moqui follows a version of IronCalc with that capability and has offered its speed and memory improvements back to the project.</p>
-        <a href="https://github.com/ironcalc/ironcalc">Upstream</a> · <a href="https://github.com/moqui/IronCalc">Moqui fork</a> · <a href="https://github.com/moqui/mr-moqui/blob/master/plans/archive/IronCalc-DB.md">Design notes ↗</a>
+        <span><a href="https://github.com/ironcalc/ironcalc">Upstream</a> · <a href="https://github.com/moqui/IronCalc">Moqui fork</a> · <a href="https://github.com/moqui/mr-moqui/blob/master/plans/archive/IronCalc-DB.md">Design notes ↗</a></span>
       </article>
       <article>
         <h3>QuickJS-Oxide</h3>
         <p>This Rust implementation of a QuickJS-compatible engine runs server scripts. The Moqui fork lets threads share compiled code, so the same script can serve many requests.</p>
-        <a href="https://github.com/pocket-nexus/quickjs-oxide">Upstream</a> · <a href="https://github.com/moqui/quickjs-oxide">Moqui fork</a> · <a href="https://github.com/moqui/mr-moqui/blob/master/plans/archive/Script-Engine-Oxide.md">Design notes ↗</a>
+        <span><a href="https://github.com/pocket-nexus/quickjs-oxide">Upstream</a> · <a href="https://github.com/moqui/quickjs-oxide">Moqui fork</a> · <a href="https://github.com/moqui/mr-moqui/blob/master/plans/archive/Script-Engine-Oxide.md">Design notes ↗</a></span>
       </article>
       <article>
         <h3>Back upstream</h3>
         <p>Once a release includes the change, the build can use the published crate again. That’s what happened with rsipstack, the SIP library behind telephone calls, in version 0.8.5.</p>
-        <a href="https://github.com/restsend/rsipstack">Upstream project ↗</a> · <a href="https://github.com/moqui/mr-moqui/blob/master/docs/Build-Test.md#forks">All fork notes ↗</a>
+        <span><a href="https://github.com/restsend/rsipstack">Upstream project ↗</a> · <a href="https://github.com/moqui/mr-moqui/blob/master/docs/Build-Test.md#forks">All fork notes ↗</a></span>
       </article>
     </div>
     <a href="/technology/#repos" class="more">Find a repository or send a patch →</a>
