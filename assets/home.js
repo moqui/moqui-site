@@ -214,3 +214,47 @@ master.onclick = () => {
 document.querySelector('.patches p').hidden = false;
 master.parentElement.hidden = false;
 updateBoard();
+
+// The last word of the headline goes around the departments. It stays on the first one for who asks for less motion.
+const roll = document.querySelector('.roll');
+const lessMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const departments = [roll.textContent, t('office.##run'), t('home.##run'), t('docks.##run'), t('factory.##run'),
+  t('books.##run'), t('phones.##run'), t('code.##run'), t('town.##run'), t('show.##run')];
+let turn = 0;
+
+function take(word, effect) {
+  const element = document.createElement('span');
+  element.className = 'take ' + effect;
+  element.ariaHidden = 'true';
+  // Three colors trail the word itself.
+  element.append(...['i', 'i', 'i', 'b'].map((tag) => {
+    const copy = document.createElement(tag);
+    copy.textContent = word;
+    return copy;
+  }));
+  return element;
+}
+
+const said = document.createElement('span');
+said.className = 'said';
+said.textContent = departments[0];
+roll.replaceChildren(said, take(departments[0], ''));
+
+const hold = document.createElement('button');
+hold.type = 'button';
+hold.className = 'hold';
+hold.ariaPressed = 'false';
+hold.ariaLabel = hold.title = t('Pause the headline');
+hold.innerHTML = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/><path d="M2.5 1 11 6 2.5 11z"/></svg>';
+hold.onclick = () => { hold.ariaPressed = String(hold.ariaPressed !== 'true'); };
+document.querySelector('.intro .label').append(hold);
+
+setInterval(() => {
+  if (document.hidden || lessMotion.matches || hold.ariaPressed === 'true') return;
+  turn = (turn + 1) % departments.length;
+  for (const old of roll.querySelectorAll('.take')) {
+    if (old.classList.contains('out')) old.remove();
+    else old.className = 'take out';
+  }
+  roll.append(take(departments[turn], 'in'));
+}, 3000);

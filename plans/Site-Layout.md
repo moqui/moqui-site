@@ -35,10 +35,15 @@ controls. Offer direct links to the tours, documentation and downloads for retur
 
 ### 1. The entire office, in one picture
 
-> **Run the shop. Run the office. Own the server.**
+> **Run the shop. Own the system.**
 >
 > From orders and accounting to email, video calls and code hosting. MR Moqui brings it all
 > together in one system built with Rust and JavaScript.
+
+The last word of the first line changes every three seconds: shop, office, home, docks, factory, books, phones,
+code, town and show. Choose short words, so that the line stays off the picture and fits a phone. The old word shrinks
+to a line like a switched-off picture tube, and the new one sweeps in with a trail of color, as titles did in 1970s
+television commercials. A button pauses it, and it stays on *shop* for visitors who ask for less motion.
 
 The mounted phone and its cord lead to the [measurement details](#package-measurements)
 on Get MR Moqui. The specification plate in “Under the hood” gives the Linux server
