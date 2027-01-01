@@ -51,6 +51,6 @@ function tn(n, one, other, values = {}) {
   // Written while the head is read, these deferred scripts run in this order and before the page's own.
   const files = ['common', ...document.currentScript.dataset.l10n.split(' ').filter(Boolean)];
   for (const src of [...files.map((name) => l10n.locale + '/' + name + '.js'), 'apply.js']) {
-    document.write('<script defer src="/assets/l10n/' + src + '?v=2"><\/script>');
+    document.write('<script defer src="/assets/l10n/' + src + '?v=3"><\/script>');
   }
 })();

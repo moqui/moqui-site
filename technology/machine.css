@@ -197,6 +197,8 @@ main code { font: 650 0.91em/1.4 Mono, monospace; overflow-wrap: anywhere; }
   font-size: 1.08rem;
 }
 .approval .stamp { margin-bottom: 1.25rem; }
+.approval .plain { grid-column: 1 / -1; max-width: none; margin: 2.6rem 0 0; }
+.approval .plain p { max-width: 80ch; }
 /* Deployment drawings use the same cable, sheet metal and type as the console. */
 .equipment { position: absolute; }
 .wiring {

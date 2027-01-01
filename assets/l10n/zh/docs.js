@@ -24,7 +24,7 @@ l10n.add({
  "Clear": "清除",
  "Show more ↓": "显示更多 ↓",
  "Back to search ↑": "返回搜索 ↑",
- "<b>Before 0.1.0</b> Use a development machine with demo data only. Keep it off the public internet and leave real credentials and business records out.": "<b>0.1.0 之前</b> 请只在开发机器上使用，并且只用演示数据。不要放到公共互联网上，也不要放入真实凭据和业务记录。",
+ "<b>Before 0.1.0</b> Use a development machine with demo data only. Keep it off the public internet and leave real credentials and business records out. <a>What to expect</a>": "<b>0.1.0 之前</b> 请只在开发机器上使用，并且只用演示数据。不要放到公共互联网上，也不要放入真实凭据和业务记录。<a>使用须知</a>",
  "01 / Start here": "01 / 从这里开始",
  "Get to the sign‑in screen.": "先走到登录界面。",
  "The quick start on GitHub includes the demo login. Install the apps before you load the sample data to try the tools in the <a>office tour</a>.": "GitHub 上的快速入门包含演示登录信息。要试用<a>办公室导览</a>里的工具，请先安装应用，再加载示例数据。",

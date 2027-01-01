@@ -50,6 +50,14 @@ The Moqui Java site lives under /java/ and uses its own theme, navigation and cd
   shipment, Marble order and both sides of the invoice. Check IDs and amounts against the
   captions, alt text and Mantle diagram. The site never contacts the demo server.
   `assets/reader.js` and `assets/reader.css` support both the comic and the Applications tour.
+- **The customization example.** `moq-before.webp` and `moq-after.webp` are BOSS’s Sales › Accounts on demo data, without
+  and with the `biziwork` component of mr-moqui’s [Moq your apps](https://github.com/moqui/mr-moqui/blob/master/docs/dev/Customizing.md),
+  at 1080 × 640 and twice the pixels, both cropped to the same 1254 × 474 at 162, 400. Change the page and the guide together.
+- **The ō of “mōq”.** The site’s text writes the word with it, and `./moq`, as typed, without. None of the fonts has the
+  letter, so their copies in `assets/fonts/` have it added: each font’s own o under its own macron. After replacing one,
+  run `python3 assets/fonts/macron.py` (fontTools and brotli). The fonts are under the OFL, with no reserved font name.
+- **Builds by others.** `/distributions/` takes rows by pull request. Check that the name and the app id are the maker’s
+  own, and nothing else: the page says we check nothing.
 - The cords in the switchboard are an inline SVG in `index.html`. `assets/home.js` sets a class on each color as its
   switch turns, and the style sheet moves the cords.
 - **Links to the live demo.** `demo.moqui.org`, `demo-shop.moqui.org` and `demo-community.moqui.org` run MR Moqui

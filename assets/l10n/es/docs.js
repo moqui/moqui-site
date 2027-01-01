@@ -24,7 +24,7 @@ l10n.add({
  "Clear": "Borrar",
  "Show more ↓": "Mostrar más ↓",
  "Back to search ↑": "Volver a la búsqueda ↑",
- "<b>Before 0.1.0</b> Use a development machine with demo data only. Keep it off the public internet and leave real credentials and business records out.": "<b>Antes de la 0.1.0</b> Use solo una máquina de desarrollo con datos de demostración. Manténgala fuera de la internet pública y no incluya credenciales ni registros de negocio reales.",
+ "<b>Before 0.1.0</b> Use a development machine with demo data only. Keep it off the public internet and leave real credentials and business records out. <a>What to expect</a>": "<b>Antes de la 0.1.0</b> Use solo una máquina de desarrollo con datos de demostración. Manténgala fuera de la internet pública y no incluya credenciales ni registros de negocio reales. <a>Qué esperar</a>",
  "01 / Start here": "01 / Empezar",
  "Get to the sign‑in screen.": "Llegue a la pantalla de inicio de sesión.",
  "The quick start on GitHub includes the demo login. Install the apps before you load the sample data to try the tools in the <a>office tour</a>.": "El inicio rápido en GitHub incluye las credenciales de demostración. Instale las aplicaciones antes de cargar los datos de muestra para probar las herramientas de la <a>recorrido por la oficina</a>.",

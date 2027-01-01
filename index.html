@@ -3,29 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>MR Moqui · Open source business applications</title>
-  <meta name="description" content="Explore MR Moqui, a Rust framework and open source applications for business, commerce, communication and development.">
+  <title>MR Moqui · Mōq your apps. Own the system.</title>
+  <meta name="description" content="MR Moqui is a Rust framework with open source applications to start from and change, for business, commerce, communication and development.">
   <link rel="icon" href="/favicon.ico">
   <link rel="alternate" hreflang="en" href="https://moqui.org/?lang=en">
   <link rel="alternate" hreflang="es" href="https://moqui.org/?lang=es">
   <link rel="alternate" hreflang="zh-Hans" href="https://moqui.org/?lang=zh">
   <link rel="alternate" hreflang="x-default" href="https://moqui.org/">
   <script src="/assets/l10n.js" data-l10n="home credits"></script>
-  <link rel="stylesheet" href="/assets/site.css?v=roll">
-  <link rel="preload" href="/assets/fonts/archivo-black.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css?v=moq">
+  <link rel="preload" href="/assets/fonts/archivo-black.woff2?v=moq" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/reader.css">
   <script src="/assets/reader.js" defer></script>
-  <script src="/assets/site.js?v=l10n" defer></script>
-  <script src="/assets/home.js?v=roll" defer></script>
+  <script src="/assets/site.js?v=moq" defer></script>
+  <script src="/assets/home.js?v=moq" defer></script>
 </head>
 <body>
 <header><a href="/get/">Get MR Moqui</a> · <a href="/java/">Moqui Java</a></header>
 <main id="main">
   <section class="wrap intro">
     <div>
-      <p class="label"><i></i> Open source business software</p>
-      <h1>Run the <span class="roll">shop.</span><br><em>Own the system.</em></h1>
-      <p class="lead">From orders and accounting to email, video calls and code hosting. MR Moqui brings it all together in one system built with Rust and JavaScript.</p>
+      <p class="label"><i></i> Open source, made to be changed</p>
+      <h1>Mōq your <span class="roll">apps.</span><br><em>Own the system.</em></h1>
+      <p class="lead">Start with working apps, from orders and accounting to email, video calls and code hosting. Change what doesn’t fit. It’s all one system, built with Rust and JavaScript.</p>
       <div class="actions">
         <a class="button orange" href="#office">Explore the office <span>↓</span></a>
         <a href="https://github.com/moqui/mr-moqui" class="source"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg> View source</a>
@@ -48,16 +48,73 @@
       </a>
     </figure>
   </section>
+  <section class="wrap spread moq" id="moq" aria-labelledby="moq-title">
+    <div>
+      <p class="label"><i></i> Alterations</p>
+      <h2 id="moq-title">Doesn’t fit? Mōq it.</h2>
+      <p>Biziwork’s delivery van is on each street one day a week. BOSS has never heard of the van. Two small files add the day to its list of accounts.</p>
+      <p>They live in a component of Biziwork’s own. BOSS stays as it came, ready for the next upgrade. A screen, a rule or a whole new app goes in the same way.</p>
+      <a class="more" href="https://github.com/moqui/mr-moqui/blob/master/docs/dev/Customizing.md">Mōq your apps, step by step →</a>
+    </div>
+    <article class="entry" aria-label="Dictionary entry">
+      <p><dfn translate="no">mōq</dfn> <span translate="no">\mōk\</span> <i>verb</i></p>
+      <p>To make something by customizing or extending what’s already there. Rhymes with “woke”.</p>
+      <p><q>She mōqed the stockroom screen, and now it knows about the van.</q></p>
+      <p translate="no"><b>mōqing</b> · <b>mōqable</b> · <b>mōqability</b></p>
+      <p>MR Moqui aspires to mōqability.</p>
+      <p>See also <code>./moq</code>, the script named for it.</p>
+    </article>
+    <div class="alteration">
+      <div class="patterns">
+        <p class="file" translate="no">biziwork/entity/BiziworkEntities.xml</p>
+        <pre tabindex="0">&lt;extend-entity entity-name=<i>"Party"</i> package=<i>"mantle.party"</i>&gt;
+  &lt;field name=<i>"deliveryDay"</i> type=<i>"text-short"</i>/&gt;
+&lt;/extend-entity&gt;</pre>
+        <p class="file" translate="no">biziwork/screen-extend/<wbr>mr-boss/screen/<wbr>Sales/Accounts/Accounts.xml</p>
+        <pre tabindex="0">&lt;form-list name=<i>"AccountList"</i>&gt;
+  &lt;field name=<i>"deliveryDay"</i>&gt;
+    &lt;conditional-field title=<i>"Delivery day"</i>
+        condition=<i>"deliveryDay"</i>&gt;
+      &lt;status-chip text=<i>"${deliveryDay}"</i> color=<i>"primary"</i>/&gt;
+    &lt;/conditional-field&gt;
+    &lt;default-field title=<i>"Delivery day"</i>&gt;
+      &lt;display text=<i>"Ask"</i>/&gt;
+    &lt;/default-field&gt;
+  &lt;/field&gt;
+  …
+&lt;/form-list&gt;</pre>
+        <p class="aside">The parts that matter. The guide has both files whole, and how the new column takes the place of Kind.</p>
+      </div>
+      <div class="fitting">
+        <figure>
+          <figcaption>Before</figcaption>
+          <img src="/assets/screens/moq-before.webp" width="1254" height="474" loading="lazy" alt="The Accounts list in BOSS with columns for the account, role, kind and organization">
+        </figure>
+        <figure class="after">
+          <figcaption>After</figcaption>
+          <img src="/assets/screens/moq-after.webp" width="1254" height="474" loading="lazy" alt="The same list with a Delivery day column in place of Kind, which says Tuesday, Tuesday, Monday and Ask">
+        </figure>
+      </div>
+    </div>
+  </section>
   <section id="credits" class="dark">
     <div class="wrap">
       <div class="inventory-head">
         <div class="burst" aria-hidden="true">WOW!</div>
         <div>
           <h2>Thank you, open source!</h2>
-          <p>Meet 105 of the projects behind MR Moqui. Pick a name to see what it does.</p>
+          <p>MR Moqui is one layer in a tall stack. Most of the height is other people’s work.</p>
         </div>
         <a href="#office">Skip to the tour ↓</a>
       </div>
+      <ol class="stack">
+        <li><b>Your apps</b> <span>What you change and what you add</span></li>
+        <li><b translate="no">BOSS, PASS, Marble, HOME, THREE</b> <span>Apps to start from</span></li>
+        <li><b translate="no">Mantle</b> <span>Business data and services</span></li>
+        <li><b translate="no">MR Moqui</b> <span>The framework</span></li>
+        <li><b>Everyone else’s open source</b> <span>A database, a language, a browser engine, fonts, codecs, ciphers and well over a thousand other packages we didn’t have to write</span></li>
+      </ol>
+      <p class="meet">Meet 105 of the projects at the bottom. Pick a name to see what it does.</p>
       <div class="tools" hidden>
         <label class="search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg><input type="search" aria-label="Search projects" placeholder="Find a project or feature…"></label>
         <select aria-label="Filter by department"><option value="">All departments</option></select>
@@ -527,7 +584,7 @@
   </section>
   <section class="wrap spread end" id="builds" aria-labelledby="builds-title">
     <p class="label"><i></i> MR Moqui / Development preview</p>
-    <h2 id="builds-title">Take one home.</h2>
+    <h2 id="builds-title">Take one apart.</h2>
     <p>Three builds. Same big red button.</p>
     <ul class="lineup">
       <li>
@@ -558,7 +615,10 @@
         </a>
       </li>
     </ul>
-    <p class="preview">Try it locally with demo data. Keep this preview off the public internet.</p>
+    <div class="plain">
+      <p><strong>These are development builds, for trying MR Moqui and building on it.</strong> Use demo data and keep them off the public internet. There is no company behind MR Moqui and no assurance that it is fit or safe for your use. <a href="/project/#expect">What to expect</a></p>
+      <p><strong>None of them has a production signature.</strong> Do not trust a production-signed app, in any app store, that claims to be Moqui or MR Moqui. It is not ours. For a signed app, <a href="https://github.com/moqui/mr-moqui/blob/master/docs/Signed-Builds.md">sign your own build</a> or see <a href="/distributions/">builds by others</a>.</p>
+    </div>
     <a class="button orange" href="/get/">Get MR Moqui <span>→</span></a>
     <p class="fine">Modern Rust Multi-Organizational Query-User Interface<br>Everything between the query and the user. As originally intended, apparently.</p>
   </section>

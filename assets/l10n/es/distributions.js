@@ -1,0 +1,23 @@
+l10n.add({
+ "Builds by others · MR Moqui": "Versiones de terceros · MR Moqui",
+ "Builds and distributions of MR Moqui that other people make, sign and support under their own names.": "Versiones y distribuciones de MR Moqui que otras personas hacen, firman y mantienen con su propio nombre.",
+ "Distributions": "Distribuciones",
+ "Builds by <em>others.</em>": "Versiones <em>de terceros.</em>",
+ "The project signs no MR Moqui app for production. If you want a signed app, an installer or somebody to call, it comes from whoever makes it, under their own name and signature.": "El proyecto no firma ninguna aplicación de MR Moqui para producción. Si quiere una aplicación firmada, un instalador o alguien a quien llamar, eso viene de quien la hace, con su propio nombre y su propia firma.",
+ "<strong>We do not check, test or endorse anything on this page.</strong> A listing says only that its maker asked to be here. Before you install a build, check its signature against the fingerprint the maker publishes on their own site, and ask them how updates and security fixes reach you.": "<strong>No revisamos, probamos ni respaldamos nada de esta página.</strong> Estar en la lista solo significa que el autor de la versión pidió estar aquí. Antes de instalar una versión, compare su firma con la huella digital que su autor publica en su propio sitio, y pregúntele cómo le llegarán las actualizaciones y las correcciones de seguridad.",
+ "Distributions of MR Moqui by others": "Distribuciones de MR Moqui de terceros",
+ "Maker": "Autor",
+ "Contact": "Contacto",
+ "Systems": "Sistemas",
+ "App id": "Id de aplicación",
+ "Signing fingerprint": "Huella digital de la firma",
+ "Nobody has listed a build yet.": "Nadie ha incluido una versión en la lista todavía.",
+ "List yours": "Agregue la suya",
+ "Add a row in a pull request to <a>moqui/moqui-site</a>. We take a listing when it has:": "Agregue una fila con una solicitud de extracción a <a>moqui/moqui-site</a>. La aceptamos si tiene:",
+ "A name of your own. “Based on MR Moqui” is fine in the description. Moqui or MR Moqui as the name of the app is not.": "Un nombre propio. “Basada en MR Moqui” está bien en la descripción. Moqui o MR Moqui como nombre de la aplicación, no.",
+ "An app id of your own, and nothing under <code/>.": "Un id de aplicación propio, y nada bajo <code/>.",
+ "The SHA-256 fingerprint of your signing certificate or key, here and on your own site.": "La huella digital SHA-256 de su certificado o clave de firma, aquí y en su propio sitio.",
+ "A way to reach you, for support and for security reports.": "Una forma de contactarle, para soporte y para informes de seguridad.",
+ "A link to the source and license notices of what you include.": "Un enlace al código fuente y a los avisos de licencia de lo que incluye.",
+ "The guide to <a>signing your own build</a> covers Android, macOS and Linux. To change the apps first, start with <a2>Mōq your apps</a2>.": "La guía para <a>firmar su propia versión</a> cubre Android, macOS y Linux. Para cambiar antes las aplicaciones, empiece por <a2>Adaptar sus aplicaciones</a2>."
+});

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Builds by others · MR Moqui</title>
+  <meta name="description" content="Builds and distributions of MR Moqui that other people make, sign and support under their own names.">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="alternate" hreflang="en" href="https://moqui.org/distributions/?lang=en">
+  <link rel="alternate" hreflang="es" href="https://moqui.org/distributions/?lang=es">
+  <link rel="alternate" hreflang="zh-Hans" href="https://moqui.org/distributions/?lang=zh">
+  <link rel="alternate" hreflang="x-default" href="https://moqui.org/distributions/">
+  <script src="/assets/l10n.js" data-l10n="distributions"></script>
+  <link rel="stylesheet" href="/assets/site.css?v=moq">
+  <script src="/assets/site.js?v=moq" defer></script>
+</head>
+<body>
+<header><a href="/">MR Moqui</a> · <a href="/java/">Moqui Java</a></header>
+<main class="wrap spread page" id="main">
+  <p class="label"><i></i>Distributions</p>
+  <h1>Builds by <em>others.</em></h1>
+  <p>The project signs no MR Moqui app for production. If you want a signed app, an installer or somebody to call, it comes from whoever makes it, under their own name and signature.</p>
+  <div class="plain">
+    <p><strong>We do not check, test or endorse anything on this page.</strong> A listing says only that its maker asked to be here. Before you install a build, check its signature against the fingerprint the maker publishes on their own site, and ask them how updates and security fixes reach you.</p>
+  </div>
+  <div class="table-wrap">
+  <table class="builds" aria-label="Distributions of MR Moqui by others">
+    <thead>
+      <tr><th scope="col">Maker</th><th scope="col">Contact</th><th scope="col">Systems</th><th scope="col">App id</th><th scope="col">Signing fingerprint</th></tr>
+    </thead>
+    <tbody>
+      <!-- One row for each maker, in alphabetical order. The first takes the place of this one. -->
+      <tr><td colspan="5">Nobody has listed a build yet.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <h2>List yours</h2>
+  <p>Add a row in a pull request to <a href="https://github.com/moqui/moqui-site">moqui/moqui-site</a>. We take a listing when it has:</p>
+  <ul>
+    <li>A name of your own. “Based on MR Moqui” is fine in the description. Moqui or MR Moqui as the name of the app is not.</li>
+    <li>An app id of your own, and nothing under <code>org.moqui</code>.</li>
+    <li>The SHA-256 fingerprint of your signing certificate or key, here and on your own site.</li>
+    <li>A way to reach you, for support and for security reports.</li>
+    <li>A link to the source and license notices of what you include.</li>
+  </ul>
+  <p>The guide to <a href="https://github.com/moqui/mr-moqui/blob/master/docs/Signed-Builds.md">signing your own build</a> covers Android, macOS and Linux. To change the apps first, start with <a href="https://github.com/moqui/mr-moqui/blob/master/docs/dev/Customizing.md">Mōq your apps</a>.</p>
+</main>
+<footer><a href="/java/">Moqui Java</a></footer>
+</body>
+</html>

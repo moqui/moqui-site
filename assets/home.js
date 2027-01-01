@@ -215,11 +215,12 @@ document.querySelector('.patches p').hidden = false;
 master.parentElement.hidden = false;
 updateBoard();
 
-// The last word of the headline goes around the departments. It stays on the first one for who asks for less motion.
+// The last word of the headline starts on the apps and goes around the departments. It stays on the first one for who
+// asks for less motion.
 const roll = document.querySelector('.roll');
 const lessMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const departments = [roll.textContent, t('office.##run'), t('home.##run'), t('docks.##run'), t('factory.##run'),
-  t('books.##run'), t('phones.##run'), t('code.##run'), t('town.##run'), t('show.##run')];
+const departments = [roll.textContent, t('shop.##moq'), t('office.##moq'), t('home.##moq'), t('docks.##moq'),
+  t('tools.##moq'), t('code.##moq'), t('town.##moq'), t('show.##moq')];
 let turn = 0;
 
 function take(word, effect) {

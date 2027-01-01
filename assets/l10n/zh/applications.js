@@ -7,6 +7,7 @@ l10n.add({
  "A day at <br/><em>Biziwork.</em>": "Biziwork <br/><em>的一天。</em>",
  "Grab a visitor’s badge. We’ll follow Bob’s shipping question from the inbox to the loading dock, stop by the <a>software workshop</a>, take a walk through <a2>a town made of apps</a2> and still be <a3>home</a3> for dinner.": "领一张访客证。我们跟着 Bob 的发货问题，从收件箱走到装货月台，顺路看看<a>软件工坊</a>，在<a2>应用搭成的小镇</a2>里逛一圈，还赶得上<a3>回家</a3>吃晚饭。",
  "Rather look around yourself? Choose <b>See it live</b> where a picture has it and sign in with <b2>Test Login</b2>. The <a>live demo</a> has sample records of its own and starts fresh every night.": "想自己转转？图片旁有<b>在线查看</b>的，点进去，用 <b2>Test Login</b2> 登录即可。<a>在线演示</a>有自己的示例记录，每晚重置一新。",
+ "Biziwork is a demo, and these apps are a start. Keep what fits your business and <a>mōq the rest</a>.": "Biziwork 是演示，这些应用是起点。适合您业务的就留下，<a>其余的自己改</a>。",
  "Looking for Android downloads? <a>Browse phone apps →</a>": "在找 Android 下载？<a>浏览手机应用 →</a>",
  "Jump to a department": "直达部门",
  "<span>MR Moqui</span> Office ↓": "<span>MR Moqui</span> 办公室 ↓",

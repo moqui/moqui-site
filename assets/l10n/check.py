@@ -14,7 +14,7 @@ HERE = Path(__file__).resolve().parent
 SITE = HERE.parents[1]
 LOCALES = ('es', 'zh')
 PAGES = {'home': 'index.html', '404': '404.html', **{name: name + '/index.html' for name in (
-    'applications', 'technology', 'open-source', 'docs', 'project', 'get', 'apps')}}
+    'applications', 'technology', 'open-source', 'docs', 'project', 'get', 'apps', 'distributions')}}
 SCRIPTS = {'common': ['assets/site.js', 'assets/reader.js', 'assets/l10n/apply.js'], 'home': ['assets/home.js'],
            'applications': ['applications/tour.js'], 'get': ['get/setup.js'], 'docs': ['docs/desk.js'],
            'open-source': ['open-source/parts.js']}

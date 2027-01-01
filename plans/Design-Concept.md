@@ -9,10 +9,31 @@ Working direction for moqui.org and the default IronStone PASS Shop experience. 
 whole office and the one cord that runs it. Start with recognizable work. Let people discover what
 they could run themselves by following that work through the system.
 
-Our first audience is the person at a small or midsize business who wears several hats, sometimes
-including IT. A developer should be able to follow any interesting detail down to the implementation.
+**It is software to change.** The apps are working ones to start from, and the site shows a change early,
+with its code and the screen before and after. Our first audience is whoever will make that change: a developer,
+or the person at a small or midsize business who wears several hats, IT among them. Anyone should be able to
+follow an interesting detail down to the implementation.
 Leave the door open for adventurous households. Mail, calendars, calls, files and other existing
 capabilities already give them a reason to look.
+
+### Mōq
+
+*Mōq* is a verb, to make by customizing or extending, and it rhymes with “woke”. The site’s text writes it with the *ō*
+to hint at that, in every form: *mōqed*, *mōqing*, *mōqable*, *mōqability*. Only the script is `./moq`, as it is typed, and
+file names and addresses follow it. Use the word a handful of times: the headline, the customization section with its
+dictionary card, a line on Technology and on Applications, and the links to the guide. Let the reader work out the rest of
+the joke. Every language keeps the English word in its headlines, with the rest translated as if it were *make*. In running
+text Spanish and Chinese use their own ordinary words for it (*moquear* is a runny nose), and the card explains the English
+one.
+
+### What we do not say
+
+MR Moqui has no company behind it, and the site gives no assurance for one. Say what was done and where to check it.
+Never “production ready”, “out of the box”, “an alternative to” a product, or that the software is safe or enough for
+somebody’s use. Our builds have development signatures only, and the warning about production-signed apps stands
+wherever the site offers a build. These texts are plain: no jokes, and no *mōq* in them. The core text is at
+`/project/#expect` and follows
+[Read this first](https://github.com/moqui/mr-moqui#read-this-first) in the mr-moqui README; change both together.
 
 ## The office of the future, as imagined in the 1970s
 
@@ -133,6 +154,6 @@ cover where these pieces live.
 ## How to judge the design
 
 In a first review, show the homepage and Shop side by side at desktop and phone widths. Can someone
-identify what MR Moqui does, follow the cord, find a real screen, name a project that helped make it
+identify what MR Moqui does, tell that it is theirs to change, follow the cord, find a real screen, name a project that helped make it
 possible, and tell what they can try today? Can a shopper find and order an item without learning
 our terminology? If a joke gets in the way of either task, move it to the illustration margins.

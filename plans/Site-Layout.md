@@ -14,7 +14,7 @@ them easy to find on mobile. Show the current edition clearly on both sites.
 
 | Section | Landing page and routes into the material |
 | --- | --- |
-| [Home](#homepage) · `/` | The whole office, its remarkably small package, the open source projects behind it and one order through the system. |
+| [Home](#homepage) · `/` | The whole office, one change made to it, the open source projects under it and one order through the system. |
 | Applications · `/applications/` | Start by job. Link to BOSS and its 16 apps, PASS and its public services, Marble ERP, language packs and the Shop demo. Include THREE and HOME, marked as in development, and the drafting board of HOME’s planned apps. |
 | Technology · `/technology/` | System diagram, framework, Mantle, Rust and JavaScript, screens and clients, development tools, AI and approvals, security, deployment and integrations. |
 | Open Source · `/open-source/` | Explore projects by capability, package and role. Show upstream links, license notices, ports, forks, contributions and the complete inventory for a selected release. |
@@ -22,28 +22,34 @@ them easy to find on mobile. Show the current edition clearly on both sites.
 | Project · `/project/` | History from OFBiz, philosophy, people, community, services, contribution process, release status, roadmap, plans and security reporting. |
 | Get MR Moqui · `/get/` | Current status, quick start, packages by platform, release notes, source archives, checksums, requirements and optional services. |
 
+`/distributions/` lists builds that others make, sign and support, added by pull request as Java’s service providers are.
+We do not check or endorse them, and the page says so. An entry needs a name and an app id of its own.
+
 The footer groups documentation, local Shop setup, repositories and credits under Resources.
-Project covers contributing, source, security and licensing. Help leads to the forum, support,
+It also links Builds by others (`/distributions/`).
+Project covers what to expect, contributing, source, security and licensing. Help leads to the forum, support,
 Java migration and the preserved Java site. Identify which edition a
 provider, add-on, demo or download supports before listing it on the MR site.
 
 ## Homepage
 
-The first screen answers **what can I do with this?** and **how small is the download?**
+The first screen answers **what can I do with this?** and the next one **how do I make it mine?**
 The rest of the page demonstrates how much of the work can stay together on a system the visitor
 controls. Offer direct links to the tours, documentation and downloads for returning visitors.
 
 ### 1. The entire office, in one picture
 
-> **Run the shop. Own the system.**
+> **Mōq your apps. Own the system.**
 >
-> From orders and accounting to email, video calls and code hosting. MR Moqui brings it all
-> together in one system built with Rust and JavaScript.
+> Start with working apps, from orders and accounting to email, video calls and code hosting. Change what
+> doesn’t fit. It’s all one system, built with Rust and JavaScript.
 
-The last word of the first line changes every three seconds: shop, office, home, docks, factory, books, phones,
-code, town and show. Choose short words, so that the line stays off the picture and fits a phone. The old word shrinks
+The ō hints at how the word is said, here and in all of the site’s text. The site’s fonts had none, so their copies here
+have one added ([README](../README.md)).
+The last word of the first line changes every three seconds: apps, shop, office, home, docks, tools, code, town
+and show. Choose short words, so that the line stays off the picture and fits a phone. The old word shrinks
 to a line like a switched-off picture tube, and the new one sweeps in with a trail of color, as titles did in 1970s
-television commercials. A button pauses it, and it stays on *shop* for visitors who ask for less motion.
+television commercials. A button pauses it, and it stays on *apps* for visitors who ask for less motion.
 
 The mounted phone and its cord lead to the [measurement details](#package-measurements)
 on Get MR Moqui. The specification plate in “Under the hood” gives the Linux server
@@ -52,9 +58,16 @@ showing the actual download size, executable and runtime JavaScript.
 
 **Explore the office** jumps to the department tour. **Get MR Moqui** opens the appropriate
 release state. Give **Visit the demo shop** a visible place here as soon as the demo is available.
-Let the opening of the thank-you spread peek into view on larger screens.
+Let the opening of the next spread peek into view on larger screens.
+
+**Doesn’t fit? Mōq it.** comes right after. One real change to a BOSS screen, made in a component beside it, shown as
+its two files and the list before and after. It is the example of mr-moqui’s `docs/dev/Customizing.md`. Keep the two the
+same. A dictionary card beside it says what *mōq* means.
 
 ### 2. WOW! Thank you, open source!
+
+A drawing of the stack opens the spread: the visitor’s apps on top, then the apps to start from, Mantle and the
+framework as thin layers, and everyone else’s open source as the tall one that carries them.
 
 Give all **featured projects** (105 in December 2026) space on the homepage in a typeset illustrated parts inventory.
 Group them by what they help people do. Show the names directly, with selected logos and a few
@@ -157,11 +170,14 @@ Date that calculation to 2026. Tell the AI-assisted development story in the aut
 checking the timeline and costs before publication. Link to the preserved Java site, project
 history, design archive and source.
 
-### 8. Take one home
+### 8. Take one apart
 
 End with the featured package, its measured size and contents, supported platforms and the next
 step. Offer source and documentation alongside it. Repeat the Shop invitation when available.
 
+- **Always** say, in the plain box under the builds, that they are development builds with no production signature, that
+  a production-signed app claiming to be Moqui or MR Moqui is not ours, and that nobody gives an assurance for them. Link
+  to *What to expect*, to signing one’s own build and to builds by others.
 - **Before 0.1.0** lead with local evaluation from source on a development machine, demo data only,
   no real credentials or public exposure. Use screenshots and the illustrated Shop walkthrough.
 - **At release** use verified release artifacts and their actual status. Enable live demo links

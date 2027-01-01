@@ -11,9 +11,9 @@
   <link rel="alternate" hreflang="zh-Hans" href="https://moqui.org/technology/?lang=zh">
   <link rel="alternate" hreflang="x-default" href="https://moqui.org/technology/">
   <script src="/assets/l10n.js" data-l10n="technology"></script>
-  <link rel="stylesheet" href="/assets/site.css?v=roll">
-  <link rel="stylesheet" href="/technology/machine.css?v=pause">
-  <script src="/assets/site.js?v=l10n" defer></script>
+  <link rel="stylesheet" href="/assets/site.css?v=moq">
+  <link rel="stylesheet" href="/technology/machine.css?v=moq">
+  <script src="/assets/site.js?v=moq" defer></script>
 </head>
 <body>
 <header><a href="/">MR Moqui</a> · <a href="/java/">Moqui Java</a></header>
@@ -23,7 +23,7 @@
       <p class="label"><i></i> Technology / Machine room</p>
       <h1 id="machine-title">Inside the <em>machine.</em></h1>
       <p>Remember <a href="/applications/#marble">invoice 55401</a>? Accounting wants it in a browser. MR Marble insists on a terminal. Bob would like a PDF.</p>
-      <p><b>One invoice. One set of business rules.</b> Three perfectly reasonable requests.</p>
+      <p><b>One invoice. One set of business rules.</b> Three perfectly reasonable requests. Need a fourth? Mōq one.</p>
     </div>
     <fieldset>
       <legend>Select an output</legend>
@@ -181,7 +181,7 @@
     <div class="wrap spread">
       <p class="label"><i></i> 01 / Source inspection</p>
       <h2 id="print-title">Who told the printer?</h2>
-      <p class="summary">Bob’s PDF starts in Marble ERP. Mantle supplies the business records and rules that Marble shares with BOSS and PASS. The Rust framework runs the whole job, from checking access to reading the database.</p>
+      <p class="summary">Bob’s PDF starts in Marble ERP. Mantle supplies the business records and rules that Marble shares with BOSS and PASS. The Rust framework runs the whole job, from checking access to reading the database. All of it stands on <a href="/#credits">other people’s open source</a>.</p>
       <div class="paperwork">
         <div>
           <h3>Ask for the invoice</h3>
@@ -219,6 +219,7 @@
       <p>Open <a href="https://github.com/moqui/mr-moqui/blob/master/docs/tools/Dev-AIDE.md">Dev AIDE</a> on a development instance. Search for <code>InvoicePrintInfo</code>, follow the call from the screen to the service, edit a template and reload it while the server runs.</p>
       <p>In a Moqui component, XML defines screens, services and entities. The framework compiles XML actions to JavaScript. Its <a href="https://github.com/moqui/quickjs-oxide">QuickJS-Oxide</a> engine runs those actions alongside handwritten scripts on the server.</p>
       <p>Rust handles <a href="https://github.com/moqui/mr-moqui/blob/master/docs/logic/Services.md">transactions</a>. If one service records a payment and a second service fails to apply it, the framework rolls back both changes when they share a transaction.</p>
+      <p>To <a href="https://github.com/moqui/mr-moqui/blob/master/docs/dev/Customizing.md">mōq</a> is to make something by customizing or extending what’s there, and everything here is meant for it. Your fields, screens and rules go in a component of their own, and the apps they change stay as they came. The script that builds and runs it all answers to <code>./moq</code>.</p>
     </div>
     <figure>
       <a href="/assets/screens/dev-aide.png"><img src="/assets/screens/dev-aide.png" width="1440" height="810" loading="lazy" alt="Dev AIDE with the component tree, Git controls and addons.xml open in the editor"></a>
@@ -246,6 +247,12 @@
         <p>For sensitive account changes, such as adding a second factor or creating an access token, MR Moqui checks how recently you signed in. Leave for a long lunch and you may have to sign in again.</p>
         <p><a href="https://github.com/moqui/mr-moqui/blob/master/docs/security/Recent-Auth.md">Recent sign-in ↗</a> · <a href="https://github.com/moqui/mr-moqui/blob/master/SECURITY.md">Report a security issue ↗</a></p>
       </aside>
+      <div class="plain" id="claims">
+        <h3>What we do not claim</h3>
+        <p>We have done a lot of security work and publish it, for you to check. We do not claim it is enough. Finding vulnerabilities now depends on the AI doing the looking. The most capable models for it are restricted, and we do not have access to them. Assume there are holes that someone better equipped can find.</p>
+        <p>No company stands behind MR Moqui, and nobody outside the project has certified it. Whether it is safe for your use is your decision.</p>
+        <p><a href="/project/#expect">What to expect</a> · <a href="https://github.com/moqui/mr-moqui/blob/master/docs/security/Attack-Surface.md">Attack surface ↗</a> · <a href="https://github.com/moqui/mr-moqui/blob/master/docs/security/Threat-Model.md">Threat model ↗</a> · <a href="https://github.com/moqui/mr-moqui/blob/master/docs/security/proofs/README.md">Security proofs ↗</a></p>
+      </div>
     </div>
   </section>
 
@@ -350,6 +357,7 @@
             <li><a href="https://github.com/moqui/mr-moqui#quick-start">Quick start</a></li>
             <li><a href="https://github.com/moqui/mr-moqui/blob/master/docs/Build-Test.md">Build-Test · builds, packages &amp; tests</a></li>
             <li><a href="https://github.com/moqui/mr-moqui/blob/master/docs/Run-Deploy.md">Run-Deploy · servers &amp; configuration</a></li>
+            <li><a href="https://github.com/moqui/mr-moqui/blob/master/docs/Signed-Builds.md">Sign your own builds</a></li>
             <li><a href="https://github.com/moqui/mr-moqui/blob/master/ReleaseNotes.md">Release notes</a></li>
             <li><a href="https://github.com/moqui/mr-moqui/blob/master/plans/README.md">Development plans</a></li>
             <li><a href="https://github.com/moqui/mr-moqui/blob/master/docs/dev/Moqui-Java-Migration.md">Moving from Moqui Java</a></li>
@@ -359,6 +367,7 @@
           <h3>Write a component</h3>
           <ul>
             <li><a href="https://github.com/moqui/mr-moqui/blob/master/docs/README.md#dev-developing-on-mr-moqui">Dev guides</a></li>
+            <li><a href="https://github.com/moqui/mr-moqui/blob/master/docs/dev/Customizing.md">Mōq your apps</a></li>
             <li><a href="https://github.com/moqui/mr-moqui/blob/master/docs/dev/Practices-App-Dev.md">Application practices</a></li>
             <li><a href="https://github.com/moqui/mr-moqui/blob/master/docs/dev/Practices-Rust.md">Rust practices</a></li>
             <li><a href="https://github.com/moqui/mr-moqui/blob/master/docs/dev/Native-Components.md">Native Rust components</a></li>

@@ -11,9 +11,9 @@
   <link rel="alternate" hreflang="zh-Hans" href="https://moqui.org/get/?lang=zh">
   <link rel="alternate" hreflang="x-default" href="https://moqui.org/get/">
   <script src="/assets/l10n.js" data-l10n="get"></script>
-  <link rel="stylesheet" href="/assets/site.css?v=roll">
+  <link rel="stylesheet" href="/assets/site.css?v=moq">
   <link rel="stylesheet" href="/get/setup.css?v=l10n">
-  <script src="/assets/site.js?v=l10n" defer></script>
+  <script src="/assets/site.js?v=moq" defer></script>
   <script src="/get/setup.js" defer></script>
 </head>
 <body>
@@ -217,6 +217,11 @@ cd mr-moqui
           <p>See the <a href="https://github.com/moqui/mr-moqui/blob/master/docs/Build-Test.md#android-app">Android guide</a> for the Tauri CLI and debug sign-in.</p>
         </section>
       </div>
+      <div class="plain" id="signing">
+        <h3>About signatures</h3>
+        <p>Our builds of MR Moqui have development signatures only. We do not sign any for production, and no app store has one from us. Do not trust a production-signed app, in any app store, that claims to be Moqui or MR Moqui. It is not ours.</p>
+        <p>To hand out a signed app, <a href="https://github.com/moqui/mr-moqui/blob/master/docs/Signed-Builds.md">sign your own build</a> under your own name and app id. There is a list of <a href="/distributions/">builds by others</a>, which we do not check. <a href="/project/#expect">What to expect</a> has the rest.</p>
+      </div>
     </div>
   </div>
 
@@ -262,7 +267,7 @@ cd mr-moqui
       </div>
       <div>
         <h3>Release desk</h3>
-        <p>0.1.0 is still in development. We’ll post the release downloads, final sizes and checksums here when they’re ready.</p>
+        <p>0.1.0 is still in development. We’ll post the release downloads, final sizes and checksums here when they’re ready. They will be development builds, for trying MR Moqui and building on it.</p>
         <span><a href="/project/#status">Project status →</a> · <a href="https://github.com/moqui/mr-moqui/blob/master/ReleaseNotes.md">Release notes ↗</a></span>
       </div>
     </div>

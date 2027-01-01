@@ -12,7 +12,9 @@ function openDesk(docs) {
 
   for (const repo of new Set(docs.map(doc => doc.repo))) repository.add(new Option(repo, repo));
   all.textContent = t('All {n}', { n: docs.length });
-  const normalize = text => text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  // Accents do not count: “moq” finds “mōq”.
+  const normalize = text => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
   // The desk calls the "Calc mode" chapter "CalcGrid spreadsheets". Accept both names.
   const labels = new Map([...document.querySelectorAll('.manuals a')].map(a => [
     a.href.replace(/^(https:\/\/github\.com\/moqui\/[^/#]+)#/, '$1/blob/master/README.md#'), a.textContent

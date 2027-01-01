@@ -4,7 +4,7 @@ l10n.add({
  "Android / Development previews": "Android / 开发预览版",
  "Android apps <em>you control.</em>": "<em>由您掌控的</em> Android 应用",
  "You own your phone. You should be able to own and change the apps on it, too.": "手机是您的，手机上的应用也该归您所有，由您修改。",
- "We’re building full-featured alternatives to Big Tech apps that give you more privacy and control. Dictate a message offline. Run your own communications server. Choose which services get your data.": "我们正在打造功能完整的应用，替代科技巨头的产品，给您更多隐私和控制权。离线口述消息，运行自己的通信服务器，由您决定哪些服务能拿到您的数据。",
+ "Privacy and control come first in all of them. Dictate a message offline. Run your own communications server. Choose which services get your data.": "它们都把隐私和控制权放在首位。离线口述消息，运行自己的通信服务器，由您决定哪些服务能拿到您的数据。",
  "You can read the source code for all five apps, change how they work and build your own versions.": "五款应用的源代码您都可以阅读，也可以改变它们的工作方式，构建自己的版本。",
  "Mobile · Desktop · Server": "手机 · 桌面 · 服务器",
  "MR Code is a soft fork of T3 Code designed to run like MR Moqui, from your desktop to your own Kubernetes nodes. It keeps the familiar T3 interface and adds support for infrastructure you control.": "MR Code 是 T3 Code 的软派生（soft fork），运行方式与 MR Moqui 一样，从您的桌面到您自己的 Kubernetes 节点都可以。它保留了熟悉的 T3 界面，并增加了对您自有基础设施的支持。",
@@ -19,10 +19,10 @@ l10n.add({
  "Your MR Moqui server · ARM64": "您的 MR Moqui 服务器 · ARM64",
  "MR Phone brings calls, messages and contacts together in one polished Android app. Use your SIM for calls and texts, make internet calls through SIP, or message people through any chat provider your MR Moqui server supports. You decide whether to sync SIM texts to your server.": "MR Phone 把通话、消息和联系人放进同一款精心打磨的 Android 应用。您可以用 SIM 卡打电话、发短信，通过 SIP 拨打网络电话，也可以通过您的 MR Moqui 服务器所支持的任何聊天服务给人发消息。SIM 短信是否同步到服务器，由您决定。",
  "Offline maps · ARM64": "离线地图 · ARM64",
- "MR Map is a private alternative to Google Maps. Search by street address, business name or trailhead. Download the area before you leave. Get driving directions to the trailhead and follow the trail offline in the backcountry.": "MR Map 是注重隐私的 Google 地图替代品。可按街道地址、商家名称或步道起点搜索。出发前先下载该区域的地图，然后按驾车路线开到步道起点，进了山野也能离线沿步道行走。",
+ "MR Map is a map and directions app that works offline. Search by street address, business name or trailhead. Download the area before you leave. Get driving directions to the trailhead and follow the trail offline in the backcountry.": "MR Map 是能离线使用的地图和导航应用。可按街道地址、商家名称或步道起点搜索。出发前先下载该区域的地图，然后按驾车路线开到步道起点，进了山野也能离线沿步道行走。",
  "By default, your phone searches the map locally. When it needs more detail, it requests map tiles from Overture without sending your search terms.": "默认情况下，手机在本地搜索地图。需要更多细节时，它会向 Overture 请求地图瓦片，但不会发送您的搜索词。",
  "Offline typing and dictation · ARM64": "离线打字与口述 · ARM64",
  "Mr. Keyboard and Mr. Voice": "Mr. Keyboard 与 Mr. Voice",
- "Mr. Keyboard is a privacy-first alternative to Gboard. Swipe to type, undo an unwanted correction or dictate a message in English. Words appear as you speak. Pause mid-sentence and pick up where you left off.": "Mr. Keyboard 是隐私优先的 Gboard 替代品。您可以滑动输入，撤销不想要的更正，或用英语口述消息，边说边出字。一句话说到一半可以暂停，之后再接着说。",
+ "Mr. Keyboard is a private keyboard for typing and talking. Swipe to type, undo an unwanted correction or dictate a message in English. Words appear as you speak. Pause mid-sentence and pick up where you left off.": "Mr. Keyboard 是注重隐私的键盘，能打字也能听写。您可以滑动输入，撤销不想要的更正，或用英语口述消息，边说边出字。一句话说到一半可以暂停，之后再接着说。",
  "Typing and speech recognition run on your phone. You can customize the FUTO keyboard code for personal use under the <a>FUTO license</a>.": "打字和语音识别都在您的手机上运行。您可以依照 <a>FUTO 许可证</a>，为个人用途定制 FUTO 键盘的代码。"
 });

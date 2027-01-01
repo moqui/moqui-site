@@ -69,6 +69,7 @@ document.querySelector('footer').innerHTML = `
       <h2>${t('Resources')}</h2>
       <a href="/docs/">${t('Documentation')}</a>
       <a href="/apps/">${t('Phone apps')}</a>
+      <a href="/distributions/">${t('Builds by others')}</a>
       <a href="https://demo.moqui.org/">${t('Live demo ↗')}</a>
       <a href="/get/#shop">${t('Local Shop demo')}</a>
       <a href="/technology/#repos">${t('Repositories')}</a>
@@ -76,6 +77,7 @@ document.querySelector('footer').innerHTML = `
     </nav>
     <nav aria-label="${t('Project')}">
       <h2>${t('Project')}</h2>
+      <a href="/project/#expect">${t('What to expect')}</a>
       <a href="/project/#contribute">${t('Contribute')}</a>
       <a href="https://github.com/moqui/mr-moqui">${t('Source')}</a>
       <a href="https://github.com/moqui/mr-moqui/blob/master/SECURITY.md">${t('Security')}</a>

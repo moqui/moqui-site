@@ -11,9 +11,9 @@
   <link rel="alternate" hreflang="zh-Hans" href="https://moqui.org/project/?lang=zh">
   <link rel="alternate" hreflang="x-default" href="https://moqui.org/project/">
   <script src="/assets/l10n.js" data-l10n="project"></script>
-  <link rel="stylesheet" href="/assets/site.css?v=roll">
+  <link rel="stylesheet" href="/assets/site.css?v=moq">
   <link rel="stylesheet" href="/project/history.css">
-  <script src="/assets/site.js?v=l10n" defer></script>
+  <script src="/assets/site.js?v=moq" defer></script>
 </head>
 <body>
 <header><a href="/get/">Get MR Moqui</a> · <a href="/java/">Moqui Java</a></header>
@@ -43,6 +43,7 @@
 
   <nav class="directory" aria-label="Project sections">
     <div class="wrap">
+      <a href="#expect">What to expect</a>
       <a href="#status">Release status</a>
       <a href="#testing">Field tests</a>
       <a href="#community">Community</a>
@@ -52,6 +53,25 @@
     </div>
   </nav>
 
+  <section class="wrap people" id="expect" aria-labelledby="expect-title">
+    <p class="label"><i></i>Plain terms</p>
+    <h2 id="expect-title">What to expect.</h2>
+    <p class="question">MR Moqui is a framework, and applications built on it, for you to customize. It is not a finished product and there is no company behind it.</p>
+    <div class="columns">
+      <div>
+        <h3>No assurances</h3>
+        <p>Volunteers make this. There is no vendor, support desk, warranty or certification. If you run it as it comes, whether it is fit and safe for your use is your decision and your responsibility.</p>
+        <h3>Security: homework, not a promise</h3>
+        <p>We have done a lot of security work and <a href="https://github.com/moqui/mr-moqui/blob/master/docs/security/Attack-Surface.md">publish it</a>. We do not claim it is enough. Finding vulnerabilities now depends on the AI doing the looking, the most capable models for it are restricted, and we do not have access to them. Assume there are holes that someone better equipped can find.</p>
+      </div>
+      <div>
+        <h3>No production-signed apps from us</h3>
+        <p>Our builds of MR Moqui have development signatures only. Do not trust a production-signed app, in any app store, that claims to be Moqui or MR Moqui. It is not ours. For a signed app, <a href="https://github.com/moqui/mr-moqui/blob/master/docs/Signed-Builds.md">build and sign your own</a>, or use a <a href="/distributions/">third party’s</a>, under their name and signature.</p>
+        <h3>One layer in a stack</h3>
+        <p>It stands on a great deal of <a href="/#credits">other people’s open source</a>, and is there for others to <a href="https://github.com/moqui/mr-moqui/blob/master/docs/dev/Customizing.md">build on</a>.</p>
+      </div>
+    </div>
+  </section>
   <section class="dark" id="status" aria-labelledby="release">
     <div class="wrap workbench">
       <div>
@@ -202,7 +222,7 @@
       </div>
       <aside id="security">
         <h3>Security reports</h3>
-        <p>Send sensitive reports privately to the Moqui Board at <a href="mailto:moqui-board@googlegroups.com">moqui-board@googlegroups.com</a>. The <a href="https://github.com/moqui/mr-moqui/blob/master/SECURITY.md#reporting-a-vulnerability">security policy</a> explains what changes at 0.1.0.</p>
+        <p>Send sensitive reports privately to the Moqui Board at <a href="mailto:moqui-board@googlegroups.com">moqui-board@googlegroups.com</a>. The <a href="https://github.com/moqui/mr-moqui/blob/master/SECURITY.md#reporting-a-vulnerability">security policy</a> explains what changes at 0.1.0, and <a href="https://github.com/moqui/mr-moqui/blob/master/SECURITY.md#what-we-do-not-claim">what we do not claim</a>.</p>
       </aside>
     </div>
   </section>

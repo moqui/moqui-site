@@ -1,0 +1,23 @@
+l10n.add({
+ "Builds by others · MR Moqui": "其他人的版本 · MR Moqui",
+ "Builds and distributions of MR Moqui that other people make, sign and support under their own names.": "由其他人以自己的名义制作、签名和支持的 MR Moqui 版本与发行版。",
+ "Distributions": "发行版",
+ "Builds by <em>others.</em>": "其他人的<em>版本。</em>",
+ "The project signs no MR Moqui app for production. If you want a signed app, an installer or somebody to call, it comes from whoever makes it, under their own name and signature.": "本项目不为任何 MR Moqui 应用做正式签名。如果您需要签名的应用、安装程序或可以打电话找的人，要由制作者提供，用他们自己的名称和签名。",
+ "<strong>We do not check, test or endorse anything on this page.</strong> A listing says only that its maker asked to be here. Before you install a build, check its signature against the fingerprint the maker publishes on their own site, and ask them how updates and security fixes reach you.": "<strong>本页的任何内容我们都不检查、不测试，也不背书。</strong>列在这里只说明制作者提出了申请。安装之前，请把它的签名与制作者在自己网站上公布的指纹核对，并问清楚更新和安全修复如何送到您手里。",
+ "Distributions of MR Moqui by others": "其他人的 MR Moqui 发行版",
+ "Maker": "制作者",
+ "Contact": "联系方式",
+ "Systems": "系统",
+ "App id": "应用 ID",
+ "Signing fingerprint": "签名指纹",
+ "Nobody has listed a build yet.": "还没有人登记版本。",
+ "List yours": "登记您的版本",
+ "Add a row in a pull request to <a>moqui/moqui-site</a>. We take a listing when it has:": "请向 <a>moqui/moqui-site</a> 提交拉取请求，添加一行。满足以下条件我们就收录：",
+ "A name of your own. “Based on MR Moqui” is fine in the description. Moqui or MR Moqui as the name of the app is not.": "您自己的名称。说明里写“基于 MR Moqui”没问题，但应用不能取名 Moqui 或 MR Moqui。",
+ "An app id of your own, and nothing under <code/>.": "您自己的应用 ID，不能用 <code/> 开头。",
+ "The SHA-256 fingerprint of your signing certificate or key, here and on your own site.": "签名证书或签名密钥的 SHA-256 指纹，这里和您自己的网站上都要有。",
+ "A way to reach you, for support and for security reports.": "联系您的方式，用于支持和安全报告。",
+ "A link to the source and license notices of what you include.": "所含内容的源代码和许可声明的链接。",
+ "The guide to <a>signing your own build</a> covers Android, macOS and Linux. To change the apps first, start with <a2>Mōq your apps</a2>.": "<a>为自己的构建签名</a>的指南涵盖 Android、macOS 和 Linux。想先修改应用，请从<a2>改造您的应用</a2>开始。"
+});

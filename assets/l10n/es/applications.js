@@ -7,6 +7,7 @@ l10n.add({
  "A day at <br/><em>Biziwork.</em>": "Un día en <br/><em>Biziwork.</em>",
  "Grab a visitor’s badge. We’ll follow Bob’s shipping question from the inbox to the loading dock, stop by the <a>software workshop</a>, take a walk through <a2>a town made of apps</a2> and still be <a3>home</a3> for dinner.": "Tome una credencial de visitante. Seguiremos la pregunta de Bob sobre un envío desde la bandeja de entrada hasta el muelle de carga, pasaremos por el <a>taller de software</a>, daremos una vuelta por <a2>un pueblo hecho de aplicaciones</a2> y aun así llegaremos a <a3>casa</a3> para la cena.",
  "Rather look around yourself? Choose <b>See it live</b> where a picture has it and sign in with <b2>Test Login</b2>. The <a>live demo</a> has sample records of its own and starts fresh every night.": "¿Prefiere explorar por su cuenta? Elija <b>Ver en vivo</b> en las imágenes que lo tengan e inicie sesión con <b2>Test Login</b2>. La <a>demostración en vivo</a> tiene sus propios registros de muestra y empieza de cero cada noche.",
+ "Biziwork is a demo, and these apps are a start. Keep what fits your business and <a>mōq the rest</a>.": "Biziwork es una demostración, y estas aplicaciones son un comienzo. Quédese con lo que le sirva a su negocio y <a>adapte lo demás</a>.",
  "Looking for Android downloads? <a>Browse phone apps →</a>": "¿Busca descargas para Android? <a>Ver las aplicaciones para teléfono →</a>",
  "Jump to a department": "Ir a un departamento",
  "<span>MR Moqui</span> Office ↓": "<span>MR Moqui</span> Oficina ↓",
